@@ -11,9 +11,9 @@ The question: when a small local RAG pipeline answers wrong, how often was the a
 - Questions: the first 200 of the reranker post's seeded sample (seed 20261115), so they are the same 200 questions it scored.
 - Reader: `Qwen/Qwen2.5-1.5B-Instruct`, fp32, greedy, 16 new tokens at most, 4 CPU threads. The prompt asks for the shortest phrase from the context, or the exact words "not in the context". Mean prompt 615 tokens, mean 13.4 s per question under load.
 - A hit: a retrieved chunk fully contains a gold answer span (the same strict rule as the chunk-size and reranker posts).
-- Correct: token F1 of at least 0.5 against any gold answer, using the official SQuAD v1.1 normalisation. That is the "F1 at 0.5" rule from the exact-match post, which passes some wrong answers and fails some right ones; both are checked by hand below.
-- Two side arms: the reader with no context at all (closed book, 145 of the 200 questions ran), and the reader with only the gold chunk, run on the 40 questions the pipeline got wrong although the answer was in its context.
-- Hand labels: every one of the 75 answers marked wrong has a category and a one-line note in `labels.tsv`. The 21 answers that passed on F1 without matching exactly are read in `grader_check_labels.tsv`. **One reader made these labels, in one pass, with no second reader and no agreement score. That reader was an AI model (Claude), not a person.** If you disagree with a row, change it and rerun `analyze.py`: the tallies in `results/analysis.txt` are recomputed from the files.
+- Correct: token F1 of at least 0.5 against any gold answer, using the official SQuAD v1.1 normalisation. That is the "F1 at 0.5" rule from the exact-match post, which passes some wrong answers and fails some right ones; both are checked by the labels below.
+- Two side arms: the reader with no context at all (closed book, 145 of the 200 questions ran), and the reader with only the gold chunk, run on the 40 questions the pipeline got wrong although the answer was in its context. The 5-of-30 result leaves out the 10 of those 40 that the labels count as right answers, and the 4 wrong F1 passes were not run. Both arms are graded by F1 alone, with no labels read.
+- Labels: every one of the 75 answers marked wrong has a category and a one-line note in `labels.tsv`. The 21 answers that passed on F1 without matching exactly are read in `grader_check_labels.tsv`. **One reader made these labels, in one pass, with no second reader and no agreement score. That reader was an AI model (Claude), not a person.** If you disagree with a row, change it and rerun `analyze.py`: the tallies in `results/analysis.txt` are recomputed from the files.
 - Intervals are 95% Wilson intervals on proportions.
 
 ## Files
@@ -22,7 +22,7 @@ The question: when a small local RAG pipeline answers wrong, how often was the a
 - `retrieve.py`: rebuilds the retriever and writes `results/retrieved.json` (top 8 chunk ids per question, the gold chunk ids and the rank of the first hit) and `results/chunks.json` (the chunk text).
 - `read.py`: the reader arms (`rag`, `closed`, `oracle`). Resumable, one JSON line per question. `run_all.sh`: runs the three arms in a row; I used it for the first two and then stopped the closed-book arm, so it is here as a record, not the command to rerun.
 - `analyze.py`: grading, the confusion table, the failure dump for labelling, the tallies. Writes `results/analysis.txt`, `analysis.json`, `failures.json` and `grader_check.json`.
-- `labels.tsv`, `grader_check_labels.tsv`: the hand labels.
+- `labels.tsv`, `grader_check_labels.tsv`: the labels (made by Claude).
 - `results/reader_rag.jsonl`, `reader_closed.jsonl`, `reader_oracle.jsonl`: every raw reader answer. `results/run.log`, `oracle.log`, `uptime_*.txt`: logs and load averages.
 
 ## Run it again
