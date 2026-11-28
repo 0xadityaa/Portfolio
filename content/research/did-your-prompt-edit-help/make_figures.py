@@ -36,15 +36,15 @@ def save(name, s):
 
 
 # ---- figure 1: fixed and broken per edit -------------------------------------------------------------------------
-rows = [("defs", "Add definitions"), ("persona", "Add a persona"), ("whitespace", "Extra whitespace"),
+rows = [("defs", "Add definitions"), ("persona", "Add a persona"), ("whitespace", "Whitespace only"),
         ("terse", "Cut to a stub")]
 CX, K = 300, 2.4  # axis x and pixels per case
 s = head(290, "Cases fixed and broken against the baseline prompt on 300 articles. Adding definitions fixed 13 and broke 6, "
               "net plus 7. Adding a persona fixed 8 and broke 2. Extra whitespace fixed 4 and broke 1. Cutting the "
               "prompt to a stub fixed 6 and broke 59.")
-s += title("A 2-point win still breaks cases", "Cases fixed and broken against the baseline, 300 articles.")
+s += title("Even a whitespace edit flips cases", "Cases fixed and broken against the baseline, 300 articles.")
 s += text(CX - 8, 98, "broken", .3, 13, MUTED, "end") + text(CX + 8, 98, "fixed", .3, 13, MUTED)
-s += text(462, 98, "net", .3, 13, MUTED, "end") + text(536, 98, "McNemar p", .3, 13, MUTED, "end")
+s += text(440, 98, "net", .3, 13, MUTED, "end") + text(536, 98, "McNemar p", .3, 13, MUTED, "end")
 s += (f'<path class="a-draw" pathLength="1" style="--d:.15s;--t:.5s" d="M{CX} 104V262" stroke="{MUTED}" '
       f'stroke-width="1.5" stroke-linecap="round" fill="none"/>')
 for i, (key, label) in enumerate(rows):
@@ -60,7 +60,7 @@ for i, (key, label) in enumerate(rows):
           f'rx="2" fill="{CLAY}"/>')
     s += text(CX - bw - 6, y + 19, str(e["broken"]), d + .3, 15, CLAY, "end", m=True)
     s += text(CX + fw + 6, y + 19, str(e["fixed"]), d + .3, 15, INK, m=True)
-    s += text(462, y + 19, f'{e["net"]:+d}', d + .4, 15, INK, "end", m=True)
+    s += text(440, y + 19, f'{e["net"]:+d}', d + .4, 15, INK, "end", m=True)
     p = e["p"]
     s += text(536, y + 19, "&lt;0.001" if p < 0.001 else f"{p:.2f}", d + .4, 15, INK, "end", m=True)
 save("prompt-edit-flips.svg", s)
@@ -73,7 +73,7 @@ py = lambda p: Y0 - p * (Y0 - Y1)
 s = head(300, "Chance that a McNemar test calls the edit real, against the number of test cases. Adding definitions reaches "
               "80 percent at about 1,000 cases and is at 28 percent with 300. Adding a persona reaches 93 percent at "
               "1,000 cases. Cutting the prompt to a stub is caught 98 percent of the time with only 100 cases.")
-s += title("Calling a 2-point win takes 1,000 cases", "Share of test sets where McNemar rejects at 5%, flips as measured.")
+s += title("Calling a 2-point change takes 1,000 cases", "Share of test sets where McNemar rejects at 5%, flips as measured.")
 for f in (0, .5, 1):
     s += (f'<path class="a-fade" style="--d:.3s;--t:.5s" d="M{X0} {py(f):.1f}H{X1}" stroke="{LINE}" stroke-width="1" '
           f'stroke-dasharray="3 4"/>')
