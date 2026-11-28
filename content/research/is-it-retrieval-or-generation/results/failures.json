@@ -1,0 +1,2529 @@
+[
+ {
+  "i": 1,
+  "id": "5725cf3238643c19005acd65",
+  "article": "Amazon_rainforest",
+  "question": "Who discovered this and where did they come from?",
+  "gold_answers": [
+   "Michael Heckenberger and colleagues of the University of Florida"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 21,
+  "reader_answer": "Richard Leakey and Kamoya Kimeu",
+  "f1": 0.15,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "Carl Linnaeus in Sweden.",
+  "gold_passage": "previously been supposed. In the region of the Xingu tribe, remains of some of these large settlements in the middle of the Amazon forest were found in 2003 by Michael Heckenberger and colleagues of the University of Florida. Among those were evidence of roads, bridges and large plazas.  The region is home to about 2.5 million insect species, tens of thousands of plants, and some 2",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 1021,
+    "is_gold_chunk": false,
+    "starts": "such as Homo habilis (1.8 and 2.5 million years ago) and Homo erectus (1.8 million to 350,000 years ago) are p"
+   },
+   {
+    "rank": 2,
+    "chunk": 1066,
+    "is_gold_chunk": false,
+    "starts": "osymbiosis\u2014when a eukaryotic cell engulfed a photosynthesizing cyanobacterium that became a permanent resident"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 2,
+  "id": "5728d6f02ca10214002da910",
+  "article": "Civil_disobedience",
+  "question": "How has civil disobedience evolved in current times?",
+  "gold_answers": [
+   "become utterly debased",
+   "code-word describing the activities of muggers, arsonists, draft evaders",
+   "utterly debased"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 12,
+  "reader_answer": "In modern times, some activists commit civil disobedience collectively refusing to sign bail until",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "Activists use nonviolent protests to challenge injustices globally.",
+  "gold_passage": "ces during the campaign for a free India.  It has been argued that the term \"civil disobedience\" has always suffered from ambiguity and in modern times, become utterly debased. Marshall Cohen notes, \"It has been used to describe everything from bringing a test-case in the federal courts to taking aim at a federal official. Indeed, fo",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 799,
+    "is_gold_chunk": false,
+    "starts": "One of its earliest massive implementations was brought about by Egyptians against the British occupation in t"
+   },
+   {
+    "rank": 2,
+    "chunk": 806,
+    "is_gold_chunk": false,
+    "starts": "In modern times, some activists who commit civil disobedience as a group collectively refuse to sign bail unti"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 6,
+  "id": "5726847f708984140094c8ab",
+  "article": "Newcastle_upon_Tyne",
+  "question": "What genre of music is Lindisfarne classified as?",
+  "gold_answers": [
+   "folk-rock"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 21,
+  "reader_answer": "not in the context",
+  "f1": 0.0,
+  "abstained": true,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "Alternative rock",
+  "gold_passage": " folk-rock group with a strong Tyneside connection. Their most famous song, \"Fog on the Tyne\" (1971), was covered by Geordie ex-footballer Paul Gascoigne in 1990. Venom, ",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 585,
+    "is_gold_chunk": false,
+    "starts": "ance Movement during the early 1880s and coincides with the annual race week at High Gosforth Park. Newcastle "
+   },
+   {
+    "rank": 2,
+    "chunk": 86,
+    "is_gold_chunk": false,
+    "starts": "many south Italian churches preserve works from France alongside their native pieces.  Normandy was the site o"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 7,
+  "id": "56d7261e0d65d214001983e1",
+  "article": "Super_Bowl_50",
+  "question": "Who knocked the ball out of Manning's hands on the next play?",
+  "gold_answers": [
+   "Ealy"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 2,
+  "reader_answer": "DeMarcus Ware",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "T. J. Ward",
+  "oracle_correct": false,
+  "closed_answer": "Broncos' linebacker.",
+  "gold_passage": "ep possession.  There would be no more scoring in the third quarter, but early in the fourth, the Broncos drove to the Panthers 41-yard line. On the next play, Ealy knocked",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 25,
+    "is_gold_chunk": false,
+    "starts": "the ball out of Manning's hand as he was winding up for a pass, and then recovered it for Carolina on the 50-y"
+   },
+   {
+    "rank": 2,
+    "chunk": 24,
+    "is_gold_chunk": true,
+    "starts": "left, Newton was sacked by DeMarcus Ware as time expired in the half.  The Panthers seemed primed to score on "
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 8,
+  "id": "5728ed94ff5b5019007da97e",
+  "article": "Civil_disobedience",
+  "question": "What is the most important item for civil disobedience to follow through?",
+  "gold_answers": [
+   "protest should be maintained all the way",
+   "spirit of protest",
+   "the spirit of protest should be maintained all the way"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 13,
+  "reader_answer": "pleading guilty",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "Nonviolent resistance training.",
+  "gold_passage": "stice. But that is different than the notion that they must go to jail as part of a rule connected with civil disobedience. The key point is that the spirit of protest should be maintained all the way, whether it is done by remaining in jail, or by evading it. To accept jail penitently as an accession to 'the rules' is to switch suddenly to a spirit of subse",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 799,
+    "is_gold_chunk": false,
+    "starts": "One of its earliest massive implementations was brought about by Egyptians against the British occupation in t"
+   },
+   {
+    "rank": 2,
+    "chunk": 810,
+    "is_gold_chunk": false,
+    "starts": ". Other civil disobedients who favor the existence of government still don't believe in the legitimacy of thei"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 16,
+  "id": "5726e179dd62a815002e93af",
+  "article": "Pharmacy",
+  "question": "What do clinical pharmacists specialize in?",
+  "gold_answers": [
+   "various disciplines of pharmacy"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 5,
+  "reader_answer": "HIV/AIDS, infectious disease, critical care, emergency medicine, toxicology,",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "Specialize in medication therapy management.",
+  "gold_passage": "cy and sometimes followed by another residency in a specific area. Those pharmacists are often referred to as clinical pharmacists and they often specialize in various disciplines of pharmacy. For example, there are pharmacists who specialize in hematology/oncology,",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 760,
+    "is_gold_chunk": false,
+    "starts": "began inside hospitals and clinics. Clinical pharmacists often collaborate with physicians and other healthcar"
+   },
+   {
+    "rank": 2,
+    "chunk": 759,
+    "is_gold_chunk": false,
+    "starts": "HIV/AIDS, infectious disease, critical care, emergency medicine, toxicology, nuclear pharmacy, pain management"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 19,
+  "id": "5726e3c4dd62a815002e9404",
+  "article": "Pharmacy",
+  "question": "What do the services given by pharmacists provide?",
+  "gold_answers": [
+   "direct patient care services that optimizes the use of medication and promotes health, wellness, and disease prevention",
+   "optimizes the use of medication and promotes health, wellness, and disease prevention"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 4,
+  "reader_answer": "advice and a range of services that are now performed solely by other specialist practitioners",
+  "f1": 0.27,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "Prescription medication dispensing and advice.",
+  "gold_passage": "s and patient safety, make it imperative that hospital pharmacies perform at the highest level possible.  Pharmacists provide direct patient care services that optimizes the use of medication and promotes health, wellness, and disease prevention. Clinical pharmacists care for patients in all health care settings, but the clinical pharmacy movement initially",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 764,
+    "is_gold_chunk": false,
+    "starts": ". Unlike a traditional community pharmacy where prescriptions for any common medication can be brought in and "
+   },
+   {
+    "rank": 2,
+    "chunk": 753,
+    "is_gold_chunk": false,
+    "starts": "The word pharmacy is derived from its root word pharma which was a term used since the 15th\u201317th centuries. Ho"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 20,
+  "id": "5726de7a5951b619008f80ac",
+  "article": "Victoria_and_Albert_Museum",
+  "question": "Approximately how many items are in the glass collection of the V&A?",
+  "gold_answers": [
+   "over 6000"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 6,
+  "reader_answer": "4.5 million",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "100,000 items.",
+  "gold_passage": "ustreware from Spain. The collection of Iznik pottery from Turkey is the largest in the world.  The glass collection covers 4000 years of glass making, and has over 6000 items from Africa, Britain, Europe, America and Asia. The earliest glassware on display comes from Ancient Egypt and continues through the Ancient Roman, Medie",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 640,
+    "is_gold_chunk": false,
+    "starts": "'s diamond jubilee.  The sculpture collection at the V&A is the most comprehensive holding of post-classical E"
+   },
+   {
+    "rank": 2,
+    "chunk": 600,
+    "is_gold_chunk": false,
+    "starts": "The Victoria and Albert Museum (often abbreviated as the V&A), London, is the world's largest museum of decora"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 24,
+  "id": "56f8507fa6d7ea1400e1754c",
+  "article": "Martin_Luther",
+  "question": "What were the protesters doing with Christ's counsel?",
+  "gold_answers": [
+   "ignoring",
+   "ignoring Christ's counsel"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "ignoring Christ's counsel to \"Render unto Caesar the things that are Caesar's",
+  "f1": 0.43,
+  "abstained": false,
+  "oracle_answer": "ignoring Christ's counsel to \"Render unto Caesar the things that are Caesar's",
+  "oracle_correct": false,
+  "closed_answer": "Protesting under Christ's guidance.",
+  "gold_passage": " choosing violence over lawful submission to the secular government, they were ignoring Christ's counsel to \"Render unto Caesar the things that are Caesar's\"; St. Paul had written in his epistle to the Romans 13:1\u20137 that all authorities are appointed by God and th",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 195,
+    "is_gold_chunk": true,
+    "starts": "choosing violence over lawful submission to the secular government, they were ignoring Christ's counsel to \"Re"
+   },
+   {
+    "rank": 2,
+    "chunk": 811,
+    "is_gold_chunk": false,
+    "starts": "have done no wrong. I may have violated some specific laws, but I am guilty of doing no wrong. I therefore ple"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 25,
+  "id": "572656e4dd62a815002e81fa",
+  "article": "European_Union_law",
+  "question": "What type of vote must the Parliament have to either block or suggest changes to the Commission's proposals?",
+  "gold_answers": [
+   "a Commission proposal",
+   "a majority"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "majority of all MEPs (not just those present)",
+  "f1": 0.22,
+  "abstained": false,
+  "oracle_answer": "majority of all MEPs",
+  "oracle_correct": false,
+  "closed_answer": "A qualified majority vote is required.",
+  "gold_passage": " procedure\" that applies for most EU acts. The essence is there are three readings, starting with a Commission proposal, where the Parliament must vote by a majority of all MEPs (not just those present) to block or suggest changes, and the Council must vote by qualified majority to approve changes, but by unanimity to block",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 417,
+    "is_gold_chunk": true,
+    "starts": "procedure\" that applies for most EU acts. The essence is there are three readings, starting with a Commission "
+   },
+   {
+    "rank": 2,
+    "chunk": 411,
+    "is_gold_chunk": false,
+    "starts": "main executive body of the European Union. Article 17(1) of the Treaty on European Union states the Commission"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 27,
+  "id": "57268c01dd62a815002e8914",
+  "article": "Ctenophora",
+  "question": "When was ctenophore mnemiopsis leidyi introduced into The Black Sea and the Sea of Azov?",
+  "gold_answers": [
+   "in the late 1980s",
+   "late 1980s",
+   "the late 1980s"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 3,
+  "reader_answer": "1991 to 1993",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "2005",
+  "gold_passage": "rvae of some sea anemones are parasites on ctenophores, as are the larvae of some flatworms that parasitize fish when they reach adulthood.  On the other hand, in the late 1980s the Western Atlantic ctenophore Mnemiopsis leidyi was accidentally introduced into the Black Sea and Sea of Azov via the ballast tanks of ships, and has been b",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 492,
+    "is_gold_chunk": false,
+    "starts": "to invade new territories (although this was not predicted until after it so successfully colonized the Black "
+   },
+   {
+    "rank": 2,
+    "chunk": 475,
+    "is_gold_chunk": false,
+    "starts": "to find. In bays where they occur in very high numbers, predation by ctenophores may control the populations o"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 28,
+  "id": "5728f9882ca10214002dab5c",
+  "article": "Immune_system",
+  "question": "Pattern recognition receptors recognize components present in broad groups of what?",
+  "gold_answers": [
+   "microorganisms"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 3,
+  "reader_answer": "pathogens",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "Pathogens",
+  "gold_passage": "esponse is usually triggered when microbes are identified by pattern recognition receptors, which recognize components that are conserved among broad groups of microorganisms, or when damaged, injured or stressed cells send out alarm signals, many of which (but not all) are recognized by the same receptors as those that recognize pa",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 790,
+    "is_gold_chunk": false,
+    "starts": "D calcidiol, are dendritic cells, keratinocytes and macrophages.  Pattern recognition receptors are proteins u"
+   },
+   {
+    "rank": 2,
+    "chunk": 781,
+    "is_gold_chunk": false,
+    "starts": "'unconventional' T cell subsets bearing invariant TCRs, such as CD1d-restricted Natural Killer T cells, \u03b3\u03b4 T c"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 29,
+  "id": "5727705f5951b619008f89f5",
+  "article": "American_Broadcasting_Company",
+  "question": "What production company produced the animated series The Flintstones for ABC?",
+  "gold_answers": [
+   "Hanna-Barbera"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "William Hanna and Joseph Barbera",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "Hanna-Barbera",
+  "oracle_correct": true,
+  "closed_answer": "Warner Bros. Animation",
+  "gold_passage": "ue of $15.5 million, a third of the revenue pulled in by CBS at the same period. To catch up, ABC followed up The Flintstones with another animated series from Hanna-Barbera, The Jetsons, which debuted on September 23, 1962 as the first television series to be broadcast in color on the network. On April 1, 1963, ABC debuted the soa",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 706,
+    "is_gold_chunk": true,
+    "starts": "Night Movie, which debuted a year behind its competitors and was initially presented in black-and-white. Despi"
+   },
+   {
+    "rank": 2,
+    "chunk": 662,
+    "is_gold_chunk": false,
+    "starts": "had received its license prior to the freeze, made its debut on May 5, 1949. On May 7, 1949, Billboard reveale"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 32,
+  "id": "56be59683aeaaa14008c905a",
+  "article": "Super_Bowl_50",
+  "question": "How many teams have won 15 regular season games since the 16-game schedule was adopted?",
+  "gold_answers": [
+   "7",
+   "seventh"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "ten",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "ten",
+  "oracle_correct": false,
+  "closed_answer": "4",
+  "gold_passage": "est regular season in franchise history, becoming the seventh team to win at least 15 regular season games since the league expanded to a 16-game schedule in 1978. Carolina started the season 14\u20130, not only setting franchise records for the best start and the longest single-season winning streak, but also posting the be",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 3,
+    "is_gold_chunk": true,
+    "starts": "seeds from both conferences met in the Super Bowl. The Carolina Panthers became one of only ten teams to have "
+   },
+   {
+    "rank": 2,
+    "chunk": 0,
+    "is_gold_chunk": false,
+    "starts": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) fo"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 33,
+  "id": "5725b9db38643c19005acbe1",
+  "article": "Ctenophora",
+  "question": "What are Ctenophora commonly known as?",
+  "gold_answers": [
+   "comb jellies"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "combs",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "combs",
+  "oracle_correct": false,
+  "closed_answer": "Comb jellies",
+  "gold_passage": "Ctenophora (/t\u1d7b\u02c8n\u0252f\u0259r\u0259/; singular ctenophore, /\u02c8t\u025bn\u0259f\u0254\u02d0r/ or /\u02c8ti\u02d0n\u0259f\u0254\u02d0r/; from the Greek \u03ba\u03c4\u03b5\u03af\u03c2 kteis 'comb' and \u03c6\u03ad\u03c1\u03c9 pher\u014d 'carry'; commonly known as comb jellies) is a phylum of animals that live in marine waters worldwide. Their most distinctive feature is the \u2018combs\u2019 \u2013 groups of cilia which they use for swimming \u2013 the",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 472,
+    "is_gold_chunk": true,
+    "starts": "Ctenophora (/t\u1d7b\u02c8n\u0252f\u0259r\u0259/; singular ctenophore, /\u02c8t\u025bn\u0259f\u0254\u02d0r/ or /\u02c8ti\u02d0n\u0259f\u0254\u02d0r/; from the Greek \u03ba\u03c4\u03b5\u03af\u03c2 kteis 'comb' a"
+   },
+   {
+    "rank": 2,
+    "chunk": 477,
+    "is_gold_chunk": false,
+    "starts": "Like sponges and cnidarians, ctenophores have two main layers of cells that sandwich a middle layer of jelly-l"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 35,
+  "id": "5726f868dd62a815002e9687",
+  "article": "Pharmacy",
+  "question": "What are examples of clinical services that pharmacists can provide?",
+  "gold_answers": [
+   "the thorough analysis of all medication (prescription, non-prescription, and herbals) currently being taken by an individual",
+   "thorough analysis of all medication (prescription, non-prescription, and herbals) currently being taken by an individual",
+   "thorough analysis of all medication (prescription, non-prescription, and herbals) currently being taken by an individual."
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 21,
+  "reader_answer": "direct patient care services that optimizes the use of medication and promotes health, wellness",
+  "f1": 0.22,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "Prescribing medications, disease management counseling, medication therapy management.",
+  "gold_passage": null,
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 759,
+    "is_gold_chunk": false,
+    "starts": "HIV/AIDS, infectious disease, critical care, emergency medicine, toxicology, nuclear pharmacy, pain management"
+   },
+   {
+    "rank": 2,
+    "chunk": 764,
+    "is_gold_chunk": false,
+    "starts": ". Unlike a traditional community pharmacy where prescriptions for any common medication can be brought in and "
+   }
+  ],
+  "has_gold_chunk": false
+ },
+ {
+  "i": 36,
+  "id": "5733f410d058e614000b6663",
+  "article": "French_and_Indian_War",
+  "question": "What was the goal of Braddock's expedition?",
+  "gold_answers": [
+   "dislodge the French"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "take Fort Duquesne",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "dislodge the French",
+  "oracle_correct": true,
+  "closed_answer": "To capture Fort Duquesne.",
+  "gold_passage": "ached England in August. After several months of negotiations, the government of the Duke of Newcastle decided to send an army expedition the following year to dislodge the French. They chose Major General Edward Braddock to lead the expedition. Word of the British military plans leaked to France well before Braddock's departure for Nort",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 1271,
+    "is_gold_chunk": true,
+    "starts": "Contrecoeur that Jumonville had been killed by British musket fire.  News of the two battles reached England i"
+   },
+   {
+    "rank": 2,
+    "chunk": 1272,
+    "is_gold_chunk": false,
+    "starts": ", the format of the congress and many specifics of the plan became the prototype for confederation during the "
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 38,
+  "id": "57108c95b654c5140001f979",
+  "article": "Huguenot",
+  "question": "What city north of New York was settled by Huguenots?",
+  "gold_answers": [
+   "New Rochelle"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 3,
+  "reader_answer": "Charleston",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "New Orleans",
+  "gold_passage": "of the country, but rather, formed three societies or congregations; one in the city of New York, another 21 miles north of New York in a town which they named New Rochelle, and a third further upstate in New Paltz. The \"Huguenot Street Historic District\" in New Paltz has been designated a National Historic Landmark site and conta",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 278,
+    "is_gold_chunk": false,
+    "starts": "land directly across from Manhattan on Long Island for a permanent settlement and chose the harbor at the end "
+   },
+   {
+    "rank": 2,
+    "chunk": 277,
+    "is_gold_chunk": false,
+    "starts": "first organised group of Huguenots set sail from the Netherlands to the Dutch East India Company post at the C"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 39,
+  "id": "56e12477e3433e1400422c60",
+  "article": "Nikola_Tesla",
+  "question": "When was the article published?",
+  "gold_answers": [
+   "20 December 1914"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 2,
+  "reader_answer": "1900",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "1900",
+  "oracle_correct": false,
+  "closed_answer": "The article was published on [insert date].",
+  "gold_passage": " Discovery are the great Forces which will lead to the Consummation of the War\" (20 December 1914). Tesla believed that the League of Nations was not a remedy for the times and issues.[citation needed]  Tesla was raised an Orthodox Christian. Later in his l",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 1060,
+    "is_gold_chunk": false,
+    "starts": "request the U.S. National Academy of Sciences arranged for its National Research Council to set up a special i"
+   },
+   {
+    "rank": 2,
+    "chunk": 126,
+    "is_gold_chunk": true,
+    "starts": "Discovery are the great Forces which will lead to the Consummation of the War\" (20 December 1914). Tesla belie"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 42,
+  "id": "57280e1aff5b5019007d9bec",
+  "article": "Jacksonville,_Florida",
+  "question": "The area where Jacksonville currently sits has been inhabited for how many years?",
+  "gold_answers": [
+   "thousands",
+   "thousands of years"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 3,
+  "reader_answer": "2500 BC",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "150 years",
+  "gold_passage": "ple from Jacksonville may be called \"Jacksonvillians\" or \"Jaxsons\" (also spelled \"Jaxons\").  The area of the modern city of Jacksonville has been inhabited for thousands of years. On Black Hammock Island in the national Timucuan Ecological and Historic Preserve, a University of North Florida team discovered some of the oldest r",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 866,
+    "is_gold_chunk": false,
+    "starts": "Jacksonville is the largest city by population in the U.S. state of Florida, and the largest city by area in t"
+   },
+   {
+    "rank": 2,
+    "chunk": 868,
+    "is_gold_chunk": false,
+    "starts": "dating to 2500 BC. In the 16th century, the beginning of the historical era, the region was inhabited by the M"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 43,
+  "id": "57290ee2af94a219006aa003",
+  "article": "Kenya",
+  "question": "How long would this coalition last?",
+  "gold_answers": [
+   "end of the current Parliament",
+   "until the end of the current Parliament or if either of the parties withdraws from the deal before then"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 10,
+  "reader_answer": "not in the context",
+  "f1": 0.0,
+  "abstained": true,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "I'm sorry, but you didn't provide a specific coalition to ask about its",
+  "gold_passage": "stipulated that the cabinet would include a vice-president and two deputy Prime Ministers. After debates, it was passed by Parliament, the coalition would hold until the end of the current Parliament or if either of the parties withdraws from the deal before then.  The new office of the PM will have power and authority to co-ordinate and supervise the functions of the Government and will be occupied by an elected",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 1189,
+    "is_gold_chunk": false,
+    "starts": "Islamist coalition in 1989 it was led by Abbassi Madani, and a charismatic Islamist young preacher, Ali Belhad"
+   },
+   {
+    "rank": 2,
+    "chunk": 1244,
+    "is_gold_chunk": false,
+    "starts": "July 2008 meeting in Dallas, Texas, remains unresolved.  The Judicial Council is the highest court in the deno"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 51,
+  "id": "572825a92ca10214002d9f02",
+  "article": "Civil_disobedience",
+  "question": "What was the outcome of living in the California Redwood tree?",
+  "gold_answers": [
+   "preventing it from being cut down",
+   "successfully preventing it from being cut down"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "738 days",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "738 days",
+  "oracle_correct": false,
+  "closed_answer": "Dying.",
+  "gold_passage": "tion to the sick) while openly breaking the law. Julia Butterfly Hill lived in Luna, a 180-foot (55 m)-tall, 600-year-old California Redwood tree for 738 days, successfully preventing it from being cut down.  In cases where the criminalized behavior is pure speech, civil disobedience can consist simply of engaging in the forbidden speech. An example would be WBAI'",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 807,
+    "is_gold_chunk": true,
+    "starts": "acts open to the charge of ineffectiveness and absurdity.\" Bedau also notes, though, that the very harmlessnes"
+   },
+   {
+    "rank": 2,
+    "chunk": 497,
+    "is_gold_chunk": false,
+    "starts": "Fresno (/\u02c8fr\u025bzno\u028a/ FREZ-noh), the county seat of Fresno County, is a city in the U.S. state of California. As "
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 52,
+  "id": "57290ee2af94a219006aa002",
+  "article": "Kenya",
+  "question": "How was it determined how many from each camp would be appointed?",
+  "gold_answers": [
+   "depending on each party's strength in Parliament",
+   "each party's strength in Parliament"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 3,
+  "reader_answer": "not in the context",
+  "f1": 0.25,
+  "abstained": true,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "By lottery or random selection process.",
+  "gold_passage": "overnment in which Odinga would become Kenya's second Prime Minister. Under the deal, the president would appoint cabinet ministers from both PNU and ODM camps depending on each party's strength in Parliament. The agreement stipulated that the cabinet would include a vice-president and two deputy Prime Ministers. After debates, it was passed by Parliament, the coali",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 1247,
+    "is_gold_chunk": false,
+    "starts": "Order of Elders. Likewise each deacon in full connection is a member of their Annual Conference Order of Deaco"
+   },
+   {
+    "rank": 2,
+    "chunk": 730,
+    "is_gold_chunk": false,
+    "starts": "was seen as an affront and insult to Genghis Khan. Outraged, Genghis Khan planned one of his largest invasion "
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 54,
+  "id": "57286ead2ca10214002da34a",
+  "article": "Yuan_dynasty",
+  "question": "When did Temur rule?",
+  "gold_answers": [
+   "1294 to 1307",
+   "from 1294 to 1307"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 7,
+  "reader_answer": "1332",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "1256-1405",
+  "gold_passage": "s, Zhenjin's third son, with the support of his mother K\u00f6kejin and the minister Bayan, succeeded the throne and ruled as Tem\u00fcr Khan, or Emperor Chengzong, from 1294 to 1307. Tem\u00fcr Khan decided to maintain and continue",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 995,
+    "is_gold_chunk": false,
+    "starts": "9 and designed to undertake \"a number of tasks relating to the transmission of Confucian high culture to the M"
+   },
+   {
+    "rank": 2,
+    "chunk": 994,
+    "is_gold_chunk": false,
+    "starts": "Two Capitals. Afterwards, Tugh Tem\u00fcr abdicated in favour of his brother Kusala, who was backed by Chagatai Kha"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 55,
+  "id": "5726e37ef1498d1400e8eed8",
+  "article": "Victoria_and_Albert_Museum",
+  "question": "Approximately how many items are in the costume collection of the V&A?",
+  "gold_answers": [
+   "over 14,000",
+   "over 14,000 outfits"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 3,
+  "reader_answer": "22,000",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "100,000 items.",
+  "gold_passage": " Gill, Stanley Spencer, John Piper, Graham Sutherland, Lucian Freud and David Hockney.  The costume collection is the most comprehensive in Britain, containing over 14,000 outfits plus accessories, mainly dating from 1600 to the present. Costume sketches, design notebooks, and other works on paper are typically held by the Word a",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 640,
+    "is_gold_chunk": false,
+    "starts": "'s diamond jubilee.  The sculpture collection at the V&A is the most comprehensive holding of post-classical E"
+   },
+   {
+    "rank": 2,
+    "chunk": 600,
+    "is_gold_chunk": false,
+    "starts": "The Victoria and Albert Museum (often abbreviated as the V&A), London, is the world's largest museum of decora"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 57,
+  "id": "5725c3a9ec44d21400f3d506",
+  "article": "European_Union_law",
+  "question": "What is one supplementary source of European Union law?",
+  "gold_answers": [
+   "international law"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "case law by the Court of Justice",
+  "f1": 0.25,
+  "abstained": false,
+  "oracle_answer": "case law by the Court of Justice",
+  "oracle_correct": false,
+  "closed_answer": "Court of Justice of the European Union",
+  "gold_passage": "urt of Justice is the highest court able to interpret European Union law. Supplementary sources of European Union law include case law by the Court of Justice, international law and general principles of European Union law.  Although the European",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 406,
+    "is_gold_chunk": true,
+    "starts": "European Union law is a body of treaties and legislation, such as Regulations and Directives, which have direc"
+   },
+   {
+    "rank": 2,
+    "chunk": 407,
+    "is_gold_chunk": false,
+    "starts": "Union does not have a codified constitution, like every political body it has laws which \"constitute\" its basi"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 58,
+  "id": "5728dddc2ca10214002da9d4",
+  "article": "Civil_disobedience",
+  "question": "What is sometimes more effective than civil disobedience at times?",
+  "gold_answers": [
+   "assisting in fabricating evidence or committing perjury",
+   "covert lawbreaking",
+   "fabricating evidence or committing perjury"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 9,
+  "reader_answer": "coercion",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "Nonviolent resistance.",
+  "gold_passage": "lawbreaking. If a lawyer wishes to help a client overcome legal obstacles to securing her or his natural rights, he might, for instance, find that assisting in fabricating evidence or committing perjury is more effective than open disobedience. This assumes that common morality does not have a prohibition on deceit in such situations. The Fully Informed Jury A",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 808,
+    "is_gold_chunk": false,
+    "starts": "Wise up or die.\"  Some forms of civil disobedience, such as illegal boycotts, refusals to pay taxes, draft dod"
+   },
+   {
+    "rank": 2,
+    "chunk": 799,
+    "is_gold_chunk": false,
+    "starts": "One of its earliest massive implementations was brought about by Egyptians against the British occupation in t"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 61,
+  "id": "57108073b654c5140001f926",
+  "article": "Huguenot",
+  "question": "Where did these uprisings take place?",
+  "gold_answers": [
+   "mainly in southwestern France",
+   "southwestern France"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 21,
+  "reader_answer": "Thuringia",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "Various locations around the world.",
+  "gold_passage": "re on the defensive, and the government increasingly applied pressure. A series of three small civil wars known as the Huguenot rebellions broke out, mainly in southwestern France, between 1621 and 1629. revolted against royal authority. The uprising occurred a decade following the death of Henry IV, a Huguenot before converting to Catho",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 194,
+    "is_gold_chunk": false,
+    "starts": "lets against the Church and the hierarchy, often worded with \"liberal\" phraseology, now led many peasants to b"
+   },
+   {
+    "rank": 2,
+    "chunk": 46,
+    "is_gold_chunk": false,
+    "starts": ", the Ghetto held out for almost a month. When the fighting ended, almost all survivors were massacred, with o"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 62,
+  "id": "5729686d1d046914007793c5",
+  "article": "Chloroplast",
+  "question": "How many base pairs are there in Synechococcus DNA?",
+  "gold_answers": [
+   "150,000",
+   "three million"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "about a million base pairs long",
+  "f1": 0.29,
+  "abstained": false,
+  "oracle_answer": "about a million base pairs",
+  "oracle_correct": false,
+  "closed_answer": "4 million",
+  "gold_passage": "ophores cannot survive outside their host. Chromatophore DNA is about a million base pairs long, containing around 850 protein encoding genes\u2014far less than the three million base pair Synechococcus genome, but much larger than the approximately 150,000 base pair genome of the more assimilated chloroplast. Chromatophores have transf",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 1077,
+    "is_gold_chunk": true,
+    "starts": "chloroplast was serial secondary endosymbiosis rather than tertiary endosymbiosis\u2014the endosymbiont was a green"
+   },
+   {
+    "rank": 2,
+    "chunk": 1078,
+    "is_gold_chunk": false,
+    "starts": "About 0.3\u20130.8% of the nuclear DNA in Paulinella is from the chromatophore, compared with 11\u201314% from the chlor"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 67,
+  "id": "5730126ba23a5019007fcd0b",
+  "article": "Islamism",
+  "question": "Which leaders did the Islamic extremists attack?",
+  "gold_answers": [
+   "\"apostate\" leaders of Muslim states,",
+   "apostate"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "Anwar Sadat",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "Anwar Sadat",
+  "oracle_correct": false,
+  "closed_answer": "ISIS",
+  "gold_passage": "le for the assassination of Anwar Sadat in 1981. Unlike earlier anti-colonial movements the extremist group directed its attacks against what it believed were \"apostate\" leaders of Muslim states, leaders who held secular leanings or who had introduced or promoted Western/foreign ideas and practices into Islamic societies. Its ",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 1185,
+    "is_gold_chunk": true,
+    "starts": "ideas became increasingly radical during his imprisonment prior to his execution in 1966, the leadership of th"
+   },
+   {
+    "rank": 2,
+    "chunk": 367,
+    "is_gold_chunk": false,
+    "starts": "largely Sunni Muslim nation headed by a near absolutist monarchy. In the wake of the Iranian revolution the Sa"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 69,
+  "id": "5727ff083acd2414000df1ac",
+  "article": "Economic_inequality",
+  "question": "What is the level of inequality in underdeveloped countries?",
+  "gold_answers": [
+   "low",
+   "relatively equal",
+   "relatively equal distributions of wealth"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 7,
+  "reader_answer": "not in the context",
+  "f1": 0.0,
+  "abstained": true,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "Severe",
+  "gold_passage": "d that levels of economic inequality are in large part the result of stages of development. According to Kuznets, countries with low levels of development have relatively equal distributions of wealth. As a country develops, it acquires more capital, which leads to the owners of this capital having more wealth and income and introduci",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 901,
+    "is_gold_chunk": false,
+    "starts": "levels of growth. He found that inequality is associated with higher levels of redistributive taxation, which "
+   },
+   {
+    "rank": 2,
+    "chunk": 894,
+    "is_gold_chunk": false,
+    "starts": "high-end consumption, and even a lower level of economic growth when human capital is neglected for high-end c"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 73,
+  "id": "57274e145951b619008f87e9",
+  "article": "Private_school",
+  "question": "Where is Galaxy Public School located?",
+  "gold_answers": [
+   "Kathmandu"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 10,
+  "reader_answer": "not in the context",
+  "f1": 0.0,
+  "abstained": true,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "Galaxy Public School is located in Bangalore, India.",
+  "gold_passage": " Technically, these would be categorized as private schools, but many of them have the name \"Public School\" appended to them, e.g., the Galaxy Public School in Kathmandu. Most of the middle-class families send their children to such schools, which might be in their own",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 246,
+    "is_gold_chunk": false,
+    "starts": "College, Pepperdine University, University of Redlands, University of San Diego, and the University of Souther"
+   },
+   {
+    "rank": 2,
+    "chunk": 954,
+    "is_gold_chunk": false,
+    "starts": "The University of Chicago (UChicago, Chicago, or U of C) is a private research university in Chicago. The univ"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 74,
+  "id": "57295b5b1d04691400779315",
+  "article": "Chloroplast",
+  "question": "What do red algal chloroplasts have that green chloroplasts don't?",
+  "gold_answers": [
+   "phycobilisomes"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "chlorophyll b",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "chlorophyll b",
+  "oracle_correct": false,
+  "closed_answer": "Red algal chloroplasts contain phycocyanin instead of chloroph",
+  "gold_passage": "heir host organisms are commonly known as the green algae and land plants. They differ from glaucophyte and red algal chloroplasts in that they have lost their phycobilisomes, and contain chlorophyll b instead. Most green chloroplasts are (obviously) green, though some aren't, like some forms of H\u00e6matococcus pluvialis, due to access",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 1070,
+    "is_gold_chunk": true,
+    "starts": ".  The chloroplastidan chloroplasts, or green chloroplasts, are another large, highly diverse primary chloropl"
+   },
+   {
+    "rank": 2,
+    "chunk": 1068,
+    "is_gold_chunk": false,
+    "starts": "one of three chloroplast lineages\u2014the glaucophyte chloroplast lineage, the rhodophyte, or red algal chloroplas"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 76,
+  "id": "57060df252bb891400689821",
+  "article": "Southern_California",
+  "question": "Other than San Bernardino, what is the name of the other city that maintains the districts including University Town?",
+  "gold_answers": [
+   "Downtown Riverside",
+   "Riverside"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "San Bernardino-Riverside",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "San Bernardino-Riverside",
+  "oracle_correct": false,
+  "closed_answer": "Pasadena",
+  "gold_passage": "entral business districts (CBD) include Downtown Los Angeles, Downtown San Diego, Downtown San Bernardino, Downtown Bakersfield, South Coast Metro and Downtown Riverside.  Within the Los Angeles Area are the major business districts of Downtown Burbank, Downtown Santa Monica, Downtown Glendale and Downtown Long Beach. Los Angel",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 243,
+    "is_gold_chunk": true,
+    "starts": "and Hollywood (film, television, and music). Other industries include software, automotive, ports, finance, to"
+   },
+   {
+    "rank": 2,
+    "chunk": 244,
+    "is_gold_chunk": true,
+    "starts": "and Downtown Riverside.  Orange County is a rapidly developing business center that includes Downtown Santa An"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 77,
+  "id": "56d9ca0adc89441400fdb823",
+  "article": "Super_Bowl_50",
+  "question": "How many of the following three fourth quarter drives after the field goal makng the score 16-10 ended in punts?",
+  "gold_answers": [
+   "The next three drives",
+   "three"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "3",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "3",
+  "oracle_correct": false,
+  "closed_answer": "4",
+  "gold_passage": "rd reception by Devin Funchess and a 12-yard run by Stewart then set up Gano's 39-yard field goal, cutting the Panthers deficit to one score at 16\u201310. The next three drives of the game would end in punts.  With 4:51 left in regulation, Carolina got the ball on their own 24-yard line with a chance to mount a game-winning dri",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 25,
+    "is_gold_chunk": true,
+    "starts": "the ball out of Manning's hand as he was winding up for a pass, and then recovered it for Carolina on the 50-y"
+   },
+   {
+    "rank": 2,
+    "chunk": 24,
+    "is_gold_chunk": false,
+    "starts": "left, Newton was sacked by DeMarcus Ware as time expired in the half.  The Panthers seemed primed to score on "
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 78,
+  "id": "57274712708984140094dbb0",
+  "article": "Private_school",
+  "question": "What region does use the term 'private schools' to refer to universities?",
+  "gold_answers": [
+   "North America"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "not in the context",
+  "f1": 0.0,
+  "abstained": true,
+  "oracle_answer": "not in the context",
+  "oracle_correct": false,
+  "closed_answer": "North America",
+  "gold_passage": "generally restricted to primary and secondary educational levels; it is almost never used of universities and other tertiary institutions. Private education in North America covers the whole gamut of educational activity, ranging from pre-school to tertiary level institutions. Annual tuition fees at K-12 schools range from nothing ",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 830,
+    "is_gold_chunk": true,
+    "starts": "Private schools, also known as independent schools, non-governmental, or nonstate schools, are not administere"
+   },
+   {
+    "rank": 2,
+    "chunk": 831,
+    "is_gold_chunk": false,
+    "starts": "schools\", boarding schools and day schools. Tuition at private secondary schools varies from school to school "
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 79,
+  "id": "56f86d30a6d7ea1400e17606",
+  "article": "Martin_Luther",
+  "question": "Which Germans could understand the language Luther used?",
+  "gold_answers": [
+   "both northern and southern Germans",
+   "northern and southern"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 3,
+  "reader_answer": "everyday Germans",
+  "f1": 0.29,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "The German nobility and clergy.",
+  "gold_passage": "have to say, 'Faith alone justifies us, and not works'.\"  Luther's translation used the variant of German spoken at the Saxon chancellery, intelligible to both northern and southern",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 204,
+    "is_gold_chunk": false,
+    "starts": "Germans. He intended his vigorous, direct language to make the Bible accessible to everyday Germans, \"for we a"
+   },
+   {
+    "rank": 2,
+    "chunk": 202,
+    "is_gold_chunk": false,
+    "starts": "all devoured. For I acknowledge none of them to be really a book of mine, except perhaps the Bondage of the Wi"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 81,
+  "id": "572695285951b619008f774b",
+  "article": "European_Union_law",
+  "question": "Which TFEU article defines the ordinary legislative procedure that applies for majority of EU acts?",
+  "gold_answers": [
+   "TFEU article 294"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 4,
+  "reader_answer": "Article 4",
+  "f1": 0.4,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "Article 29",
+  "gold_passage": "ulation of the EU: currently this means around 74 per cent, or 260 of the 352 votes. This is critical during the legislative process.  To make new legislation, TFEU article 294 defines the \"ordinary legislative",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 417,
+    "is_gold_chunk": false,
+    "starts": "procedure\" that applies for most EU acts. The essence is there are three readings, starting with a Commission "
+   },
+   {
+    "rank": 2,
+    "chunk": 411,
+    "is_gold_chunk": false,
+    "starts": "main executive body of the European Union. Article 17(1) of the Treaty on European Union states the Commission"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 85,
+  "id": "5728e5f43acd2414000e0173",
+  "article": "Civil_disobedience",
+  "question": "How can you protest against the government in an individual way?",
+  "gold_answers": [
+   "Threatening government officials",
+   "engaging in the forbidden speech",
+   "forbidden speech",
+   "speech"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 3,
+  "reader_answer": "find that assisting in fabricating evidence or committing perjury is more effective than open",
+  "f1": 0.11,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "Write to your elected representatives or join a peaceful demonstration.",
+  "gold_passage": "I's broadcasting the track \"Filthy Words\" from a George Carlin comedy album, which eventually led to the 1978 Supreme Court case of FCC v. Pacifica Foundation. Threatening government officials is another classic way of expressing defiance toward the government and unwillingness to stand for its policies. For example, Joseph Haas was arrested for alle",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 803,
+    "is_gold_chunk": false,
+    "starts": "the proper relationship between the individual and the government?  Some theories of civil disobedience hold t"
+   },
+   {
+    "rank": 2,
+    "chunk": 802,
+    "is_gold_chunk": false,
+    "starts": "by Thoreau's political philosophy pitching the conscience vs. the collective. The individual is the final judg"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 86,
+  "id": "5711119cb654c5140001fae4",
+  "article": "Huguenot",
+  "question": "What general religious belief did the nations that received Huguenot refugees have in common?",
+  "gold_answers": [
+   "Protestant"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 13,
+  "reader_answer": "Protestantism",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "Christianity",
+  "gold_passage": "ing families still living in the region. Some members of this community emigrated to the United States in the 1890s.  The bulk of Huguenot \u00e9migr\u00e9s relocated to Protestant European nations such as England, Wales, Scotland, Denmark, Sweden, Switzerland, the Dutch Republic, the Electorate of Brandenburg and Electorate of the Palati",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 282,
+    "is_gold_chunk": false,
+    "starts": "the south shore of Staten Island along the New York Harbor, for which the current neighborhood of Huguenot was"
+   },
+   {
+    "rank": 2,
+    "chunk": 286,
+    "is_gold_chunk": false,
+    "starts": "country of hundreds of thousands of Protestants, many of whom became intellectuals, doctors and business leade"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 87,
+  "id": "5729e6313f37b319004785ac",
+  "article": "Amazon_rainforest",
+  "question": "Where did the water in the Amazon Basin flow towards when moving west?",
+  "gold_answers": [
+   "Pacific",
+   "the Pacific"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "Atlantic",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "the Pacific",
+  "oracle_correct": true,
+  "closed_answer": "The Amazon River flowed towards the Atlantic Ocean.",
+  "gold_passage": "azon was split along the middle of the continent by the Purus Arch. Water on the eastern side flowed toward the Atlantic, while to the west water flowed toward the Pacific across the Amazonas Basin. As the Andes Mountains rose, however, a large basin was created that enclosed a lake; now known as the Solim\u00f5es Basin. Within the la",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 461,
+    "is_gold_chunk": true,
+    "starts": "dinosaurs and the wetter climate may have allowed the tropical rainforest to spread out across the continent. "
+   },
+   {
+    "rank": 2,
+    "chunk": 462,
+    "is_gold_chunk": false,
+    "starts": "000 years through the Last Glacial Maximum (LGM) and subsequent deglaciation. Analyses of sediment deposits fr"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 91,
+  "id": "57286bf84b864d19001649d3",
+  "article": "University_of_Chicago",
+  "question": "What is the name of the Pulitzer Prize novelist who was also a university alumni? ",
+  "gold_answers": [
+   "Philip Roth"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 3,
+  "reader_answer": "Saul Bellow",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "J.D. Salinger",
+  "gold_passage": "ormer World Bank President Paul Wolfowitz.  In literature, author of the New York Times bestseller Before I Fall Lauren Oliver, Pulitzer Prize winning novelist Philip Roth",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 974,
+    "is_gold_chunk": false,
+    "starts": ", Canadian-born Pulitzer Prize and Nobel Prize for Literature winning writer Saul Bellow, political philosophe"
+   },
+   {
+    "rank": 2,
+    "chunk": 976,
+    "is_gold_chunk": false,
+    "starts": ". American economist, social theorist, political philosopher, and author Thomas Sowell is also an alumnus.  Ot"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 93,
+  "id": "572fc41f947a6a140053cc81",
+  "article": "Scottish_Parliament",
+  "question": "What is also decided by the Presiding Officer?",
+  "gold_answers": [
+   "amount of time for which they are allowed to speak",
+   "the amount of time for which they are allowed to speak"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "the Parliamentary Bureau",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "who speaks in chamber debates",
+  "oracle_correct": false,
+  "closed_answer": "The Speaker of a legislative body.",
+  "gold_passage": "presentations to the Presiding Officer to nominate speakers.  The Presiding Officer (or Deputy Presiding Officer) decides who speaks in chamber debates and the amount of time for which they are allowed to speak. Normally, the Presiding Officer tries to achieve a balance between different viewpoints and political parties when selecting members to speak. Typically, mini",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 1158,
+    "is_gold_chunk": true,
+    "starts": "beliefs according to the Scottish census. Invitations to address Parliament in this manner are determined by t"
+   },
+   {
+    "rank": 2,
+    "chunk": 1155,
+    "is_gold_chunk": false,
+    "starts": "Presiding Officer and operates the electronic voting equipment and chamber clocks.  As a member of the Scottis"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 95,
+  "id": "56e0d54a7aa994140058e76a",
+  "article": "Nikola_Tesla",
+  "question": "Where was the  Continental Edison Company located?",
+  "gold_answers": [
+   "France",
+   "in France"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "Budapest",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "Budapest",
+  "oracle_correct": false,
+  "closed_answer": "New York City",
+  "gold_passage": "rfected a telephone repeater or amplifier, which was never patented nor publicly described.  In 1882, Tesla began working for the Continental Edison Company in France, designing and making improvements to electrical equipment. In June 1884, he relocated to New York City:57\u201360 where he was hired by Thomas Edison to work at hi",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 93,
+    "is_gold_chunk": true,
+    "starts": "a required subject; and he was illiterate in Czech, another required subject. Tesla did, however, attend lectu"
+   },
+   {
+    "rank": 2,
+    "chunk": 87,
+    "is_gold_chunk": false,
+    "starts": "Nikola Tesla (Serbian Cyrillic: \u041d\u0438\u043a\u043e\u043b\u0430 \u0422\u0435\u0441\u043b\u0430; 10 July 1856 \u2013 7 January 1943) was a Serbian American inventor, "
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 99,
+  "id": "572940973f37b319004781a5",
+  "article": "Intergovernmental_Panel_on_Climate_Change",
+  "question": "What did the IPCC say was mistaken?",
+  "gold_answers": [
+   "the date"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "making it seem like climate change is more serious by overstating the impact",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "The IPCC said the date of 2035 was mistaken.",
+  "oracle_correct": false,
+  "closed_answer": "IPCC said human-caused global warming is a myth.",
+  "gold_passage": "uel consumption, industrial production and so on.  This projection was not included in the final summary for policymakers. The IPCC has since acknowledged that the date is incorrect, while reaffirming that the conclusion in the final summary was robust. They expressed regret for \"the poor application of well-established IPCC p",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 1056,
+    "is_gold_chunk": true,
+    "starts": "While the preparation of the assessment reports is a major IPCC function, it also supports other activities, s"
+   },
+   {
+    "rank": 2,
+    "chunk": 1050,
+    "is_gold_chunk": false,
+    "starts": "The Intergovernmental Panel on Climate Change (IPCC) is a scientific intergovernmental body under the auspices"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 100,
+  "id": "57283dbeff5b5019007d9fc6",
+  "article": "Doctor_Who",
+  "question": "How many times has Doctor Who won the Hugo for Best Dramatic Presentation?",
+  "gold_answers": [
+   "six"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 2,
+  "reader_answer": "6",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "5",
+  "oracle_correct": false,
+  "closed_answer": "4",
+  "gold_passage": "f Vincent van Gogh.  It has won the Short Form of the Hugo Award for Best Dramatic Presentation, the oldest science fiction/fantasy award for films and series, six",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 952,
+    "is_gold_chunk": false,
+    "starts": "times (every year since 2006, except for 2009, 2013 and 2014). The winning episodes were \"The Empty Child\"/\"Th"
+   },
+   {
+    "rank": 2,
+    "chunk": 951,
+    "is_gold_chunk": true,
+    "starts": "\"The Greatest UK Science Fiction and Fantasy Television Series Ever\". Also, in the 100 Greatest Kids' TV shows"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 102,
+  "id": "56e12477e3433e1400422c5e",
+  "article": "Nikola_Tesla",
+  "question": "The issues of what era did Tesla's article talk about?",
+  "gold_answers": [
+   "post-World War I"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 3,
+  "reader_answer": "the times and issues",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "The 19th century.",
+  "gold_passage": "future would be run by \"Queen Bees.\" He believed that women would become the dominant sex in the future.  Tesla made predictions about the relevant issues of a post-World War I environment in a printed article, \"Science and",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 126,
+    "is_gold_chunk": false,
+    "starts": "Discovery are the great Forces which will lead to the Consummation of the War\" (20 December 1914). Tesla belie"
+   },
+   {
+    "rank": 2,
+    "chunk": 108,
+    "is_gold_chunk": false,
+    "starts": "\"1... 2... 3...\". Reporters treated it as a sensational story and jumped to the conclusion Tesla was hearing s"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 103,
+  "id": "572fd47fa23a5019007fca55",
+  "article": "Scottish_Parliament",
+  "question": "What party forms the Scottish Parliament?",
+  "gold_answers": [
+   "The party, or parties, that hold the majority of seats in the Parliament",
+   "hold the majority of seats"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "the Scottish Government",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "Scottish Government",
+  "oracle_correct": false,
+  "closed_answer": "The Scottish Parliament is formed by the Scottish National Party (SNP).",
+  "gold_passage": "ds: \"The Bill for this Act of the Scottish Parliament was passed by the Parliament on [Date] and received royal assent on [Date]\".  The party, or parties, that hold the majority of seats in the Parliament forms the Scottish Government. In contrast to many other parliamentary systems, Parliament elects a First Minister from a number of candidate",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 1166,
+    "is_gold_chunk": true,
+    "starts": "of the Parliament. Acts of the Scottish Parliament do not begin with a conventional enacting formula. Instead "
+   },
+   {
+    "rank": 2,
+    "chunk": 1152,
+    "is_gold_chunk": false,
+    "starts": "1979 Scottish devolution referendum to establish a devolved Scottish Assembly failed. Although the vote was 51"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 107,
+  "id": "570d3468b3d812140066d544",
+  "article": "Victoria_(Australia)",
+  "question": "When has Toyota said it will close its Victoria plant?",
+  "gold_answers": [
+   "2017"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "February 2014",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "February 2014",
+  "oracle_correct": false,
+  "closed_answer": "2019",
+  "gold_passage": "1st century will mean that Australia will no longer be a base for the global car industry, with Toyota's statement in February 2014 outlining a closure year of 2017. Holden's announcement occurred in May 2013, followed by Ford's decision in December of the same year (Ford's Victorian plants\u2014in Broadmeadows and Geelong\u2014will",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 266,
+    "is_gold_chunk": true,
+    "starts": "schools must comply with government-set curriculum standards. In addition, Victoria has four government select"
+   },
+   {
+    "rank": 2,
+    "chunk": 268,
+    "is_gold_chunk": false,
+    "starts": "again at Falls Creek on 3 July 1970. Temperature extremes for the state are listed in the table below:  Rail t"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 111,
+  "id": "572a0bf96aef051400155205",
+  "article": "Immune_system",
+  "question": "How many classes of immune hypersensitivity are there?",
+  "gold_answers": [
+   "four",
+   "four classes",
+   "four classes (Type I \u2013 IV)"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 2,
+  "reader_answer": "4",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "Four",
+  "oracle_correct": true,
+  "closed_answer": "Four",
+  "gold_passage": "ens, so the immune system no longer attacks the tumor cells.  Hypersensitivity is an immune response that damages the body's own tissues. They are divided into four classes (Type I \u2013 IV) based on the mechanisms involved and the time course of the hypersensitive reaction. Type I hypersensitivity is an immediate or anaphylactic reaction, often as",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 793,
+    "is_gold_chunk": false,
+    "starts": "Symptoms can range from mild discomfort to death. Type I hypersensitivity is mediated by IgE, which triggers d"
+   },
+   {
+    "rank": 2,
+    "chunk": 792,
+    "is_gold_chunk": true,
+    "starts": "humoral\" theories of immunity. According to the cellular theory of immunity, represented in particular by Elie"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 112,
+  "id": "56f827caa6d7ea1400e1743c",
+  "article": "Martin_Luther",
+  "question": "Besides declaring Luther to be an outlaw and banning his works, what else was decided?",
+  "gold_answers": [
+   "arrest",
+   "his arrest",
+   "requiring his arrest"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "banning his literature",
+  "f1": 0.4,
+  "abstained": false,
+  "oracle_answer": "banning his literature",
+  "oracle_correct": false,
+  "closed_answer": "The Diet of Worms decision excluded Martin Luther from further participation in church affairs.",
+  "gold_passage": "ne Luther's fate. The Emperor presented the final draft of the Edict of Worms on 25 May 1521, declaring Luther an outlaw, banning his literature, and requiring his arrest: \"We want him to be apprehended and punished as a notorious heretic.\" It also made it a crime for anyone in Germany to give Luther food or shelter. It permitte",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 189,
+    "is_gold_chunk": true,
+    "starts": "do no other\". Recent scholars consider the evidence for these words to be unreliable, since they were inserted"
+   },
+   {
+    "rank": 2,
+    "chunk": 175,
+    "is_gold_chunk": false,
+    "starts": "Martin Luther (/\u02c8lu\u02d0\u03b8\u0259r/ or /\u02c8lu\u02d0\u00f0\u0259r/; German: [\u02c8ma\u0250\u032fti\u02d0n \u02c8l\u028at\u0250] ( listen); 10 November 1483 \u2013 18 February 154"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 114,
+  "id": "57300580b2c2fd140056874d",
+  "article": "Rhine",
+  "question": "When have humans started impacting the delta?",
+  "gold_answers": [
+   "3000 yr BP",
+   "~3000 yr BP"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 2,
+  "reader_answer": "Roman times",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "~3000 yr BP",
+  "oracle_correct": true,
+  "closed_answer": "Ancient times",
+  "gold_passage": "Fault, the substrate and geomorphology, as inherited from the Last Glacial and the coastal-marine dynamics, such as barrier and tidal inlet formations.  Since ~3000 yr BP (= years Before Present), human impact is seen in the delta. As a result of increasing land clearance (Bronze Age agriculture), in the upland areas (central Ge",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 1143,
+    "is_gold_chunk": false,
+    "starts": "sedimentation, ending peat formation in the delta. The shifting of river channels to new locations, on the flo"
+   },
+   {
+    "rank": 2,
+    "chunk": 1142,
+    "is_gold_chunk": true,
+    "starts": "location. In the southern North Sea, due to ongoing tectonic subsidence, the sea level is still rising, at the"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 119,
+  "id": "5737a0acc3c5551400e51f4b",
+  "article": "Force",
+  "question": "What does matter actually have that Newtonian mechanics doesn't address?",
+  "gold_answers": [
+   "extended structure",
+   "extended structure and forces that act on one part of an object might affect other parts of an object"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 3,
+  "reader_answer": "intrinsic angular momentum-like variable called the \"spin\", and there is the Paul",
+  "f1": 0.07,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "Quantum mechanics.",
+  "gold_passage": "n general were first developed to describe how forces affect idealized point particles rather than three-dimensional objects. However, in real life, matter has extended structure and forces that act on one part of an object might affect other parts of an object. For situations where lattice holding together the atoms in an object is abl",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 1293,
+    "is_gold_chunk": false,
+    "starts": "experimentation, it is determined that laboratory measurements of forces are fully consistent with the concept"
+   },
+   {
+    "rank": 2,
+    "chunk": 1298,
+    "is_gold_chunk": false,
+    "starts": "The notion \"force\" keeps its meaning in quantum mechanics, though one is now dealing with operators instead of"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 123,
+  "id": "5705edcd52bb8914006896cc",
+  "article": "Southern_California",
+  "question": "The term \"southern\" California usually refers to how many of the southern-most counties of the state?",
+  "gold_answers": [
+   "ten"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 4,
+  "reader_answer": "8",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "13",
+  "gold_passage": "with popular use of the term. When the state is divided into two areas (northern and southern California), the term \"southern California\" usually refers to the ten southern-most",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 232,
+    "is_gold_chunk": false,
+    "starts": "Southern California, often abbreviated SoCal, is a geographic and cultural region that generally comprises Cal"
+   },
+   {
+    "rank": 2,
+    "chunk": 236,
+    "is_gold_chunk": false,
+    "starts": "counties of the state. This definition coincides neatly with the county lines at 35\u00b0 47\u2032 28\u2033 north latitude, w"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 124,
+  "id": "572fff45947a6a140053cf27",
+  "article": "Rhine",
+  "question": "What stretched across middle Europe in the last ice age?",
+  "gold_answers": [
+   "A tundra",
+   "tundra"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "a glacier",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "A tundra",
+  "oracle_correct": true,
+  "closed_answer": "The Danube River",
+  "gold_passage": "ft) lower than today.  Most of the Rhine's current course was not under the ice during the last Ice Age; although, its source must still have been a glacier. A tundra, with Ice Age flora and fauna, stretched across middle Europe, from Asia to the Atlantic Ocean. Such was the case during the Last Glacial Maximum, ca. 22,000\u2013",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 1140,
+    "is_gold_chunk": true,
+    "starts": "the Thames and the Seine, became tributaries to the Rhine. During interglacials, when sea level rose to approx"
+   },
+   {
+    "rank": 2,
+    "chunk": 1141,
+    "is_gold_chunk": false,
+    "starts": "14,000 yr BP, when ice-sheets covered Scandinavia, the Baltics, Scotland and the Alps, but left the space betw"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 127,
+  "id": "572963876aef051400154dd2",
+  "article": "Chloroplast",
+  "question": "What are Apicomplexans similar to?",
+  "gold_answers": [
+   "helicosproidia"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "green algae",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "green algae",
+  "oracle_correct": false,
+  "closed_answer": "Protozoa",
+  "gold_passage": " alga's cytoplasm. Inside cryptophyte chloroplasts is a pyrenoid and thylakoids in stacks of two.  Apicomplexans are another group of chromalveolates. Like the helicosproidia, they're parasitic, and have a nonphotosynthetic chloroplast. They were once thought to be related to the helicosproidia, but it is now known that the helicosp",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 1072,
+    "is_gold_chunk": true,
+    "starts": "rough endoplasmic reticulum. They synthesize ordinary starch, which is stored in granules found in the peripla"
+   },
+   {
+    "rank": 2,
+    "chunk": 1073,
+    "is_gold_chunk": false,
+    "starts": "bounded by four membranes, but the membranes are not connected to the endoplasmic reticulum. The fact that api"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 134,
+  "id": "56e12110e3433e1400422c4a",
+  "article": "Nikola_Tesla",
+  "question": "Whose theory did Tesla disagree with?",
+  "gold_answers": [
+   "Einstein's"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "Einstein's theory of relativity",
+  "f1": 0.4,
+  "abstained": false,
+  "oracle_answer": "Einstein's theory of relativity",
+  "oracle_correct": false,
+  "closed_answer": "Einstein's theory",
+  "gold_passage": " that transmitted electrical energy.  Tesla was generally antagonistic towards theories about the conversion of matter into energy.:247 He was also critical of Einstein's theory of relativity, saying:  Tesla claimed to have developed his own physical principle regarding matter and energy that he started working on in 1892, and i",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 124,
+    "is_gold_chunk": true,
+    "starts": "later, a Nazi propagandist. Tesla occasionally attended dinner parties held by Viereck and his wife.  Tesla co"
+   },
+   {
+    "rank": 2,
+    "chunk": 125,
+    "is_gold_chunk": false,
+    "starts": "1937, at age 81, claimed in a letter to have completed a \"dynamic theory of gravity\" that \"[would] put an end "
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 136,
+  "id": "56dde3aa9a695914005b9662",
+  "article": "Normans",
+  "question": "Where was the Archangel Michael shrine located?",
+  "gold_answers": [
+   "Monte Gargano",
+   "at Monte Gargano"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 3,
+  "reader_answer": "not in the context",
+  "f1": 0.0,
+  "abstained": true,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": "St. Louis, Missouri",
+  "gold_passage": "tead offered to tell others back home of the prince's request. William of Apulia tells that, in 1016, Norman pilgrims to the shrine of the Archangel Michael at Monte Gargano were met by",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 596,
+    "is_gold_chunk": false,
+    "starts": "lantern tower of 1474, the Roman Catholic St. Mary's designed by Augustus Welby Pugin and the Coptic Cathedral"
+   },
+   {
+    "rank": 2,
+    "chunk": 600,
+    "is_gold_chunk": false,
+    "starts": "The Victoria and Albert Museum (often abbreviated as the V&A), London, is the world's largest museum of decora"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 139,
+  "id": "56e1f10ee3433e1400423222",
+  "article": "Computational_complexity_theory",
+  "question": "What variable is associated with all problems solved within logarithmic space?",
+  "gold_answers": [
+   "L"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "n",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "L",
+  "oracle_correct": true,
+  "closed_answer": "Size of input",
+  "gold_passage": "ver, it has not yet been proven. It has been shown that if these two complexity classes are not equal then P is not equal to NP.  Similarly, it is not known if L (the set of all problems that can be solved in logarithmic space) is",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 145,
+    "is_gold_chunk": true,
+    "starts": ", Shor's algorithm, does run in polynomial time. Unfortunately, this fact doesn't say much about where the pro"
+   },
+   {
+    "rank": 2,
+    "chunk": 136,
+    "is_gold_chunk": false,
+    "starts": "M is said to operate within time f(n), if the time required by M on each input of length n is at most f(n). A "
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 146,
+  "id": "572ff7ab04bcaa1900d76f53",
+  "article": "Rhine",
+  "question": "What is the largest main branch of the Rhine?",
+  "gold_answers": [
+   "Waal"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 6,
+  "reader_answer": "Cologne",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": null,
+  "gold_passage": " Waal and Pannerdens Kanaal, which changes its name to Nederrijn at Angeren, and second near Arnhem, the IJssel branches off from the Nederrijn. This creates three m",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 1123,
+    "is_gold_chunk": false,
+    "starts": "The Rhine (Romansh: Rein, German: Rhein, French: le Rhin, Dutch: Rijn) is a European river that begins in the "
+   },
+   {
+    "rank": 2,
+    "chunk": 1134,
+    "is_gold_chunk": false,
+    "starts": "old north branch of the Rhine is called Kromme Rijn (\"Bent Rhine\") past Utrecht, first Leidse Rijn (\"Rhine of "
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 147,
+  "id": "57108ee6a58dae1900cd6a1b",
+  "article": "Huguenot",
+  "question": "By what other name was the Gate known?",
+  "gold_answers": [
+   "Huguon"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 4,
+  "reader_answer": "indoor complex consisting of bars, upmarket clubs, restaurants and a 1",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": null,
+  "gold_passage": "married with Dutch from the outset.  In this last connection, the name could suggest the derogatory inference of superstitious worship; popular fancy held that Huguon, the gate of King Hugo, was haunted by the ghost of le roi Huguet (regarded by Roman Catholics as an infamous scoundrel",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 582,
+    "is_gold_chunk": false,
+    "starts": "els. The report claimed that these noise levels would have a negative long-term impact on the health of the ci"
+   },
+   {
+    "rank": 2,
+    "chunk": 1259,
+    "is_gold_chunk": false,
+    "starts": "In British America, wars were often named after the sitting British monarch, such as King William's War or Que"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 150,
+  "id": "56e76d6537bdd419002c3f97",
+  "article": "Teacher",
+  "question": "In what country is a background check required?",
+  "gold_answers": [
+   "US"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "Australia",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "Canada",
+  "oracle_correct": false,
+  "closed_answer": null,
+  "gold_passage": "hing\" time, and receive a special diploma to begin teaching after graduation. In addition to certification, many educational institutions especially within the US, require that prospective teachers pass a background check and psychiatric evaluation to be able to teach in classroom. This is not always the case with adult ",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 164,
+    "is_gold_chunk": true,
+    "starts": ", providing support networks and mentoring, changing the work environment, and offering promotions and bonuses"
+   },
+   {
+    "rank": 2,
+    "chunk": 1044,
+    "is_gold_chunk": false,
+    "starts": ", or join the university \u2013 usually in the second or third year of their respective course. The higher diploma "
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 151,
+  "id": "572666d9dd62a815002e83b7",
+  "article": "Newcastle_upon_Tyne",
+  "question": "What was the name of the King of the Scots?",
+  "gold_answers": [
+   "William the Lion"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 14,
+  "reader_answer": "Malcolm III",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": null,
+  "gold_passage": "5-foot (7.6 m) high stone wall was built around the town in the 13th century, to defend it from invaders during the Border war against Scotland. The Scots king William the Lion was imprisoned in Newcastle in 1174, and Edward I brought the Stone of Scone and William Wallace south through the town. Newcastle was successfully defended ag",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 77,
+    "is_gold_chunk": false,
+    "starts": "\u00farca (Burke) are also of Norman extraction.  One of the claimants of the English throne opposing William the C"
+   },
+   {
+    "rank": 2,
+    "chunk": 78,
+    "is_gold_chunk": false,
+    "starts": "had to reward many with lands. The process was continued under David's successors, most intensely of all under"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 153,
+  "id": "5727404b708984140094db5c",
+  "article": "Genghis_Khan",
+  "question": "What do some Mongolians feel non-Mongolian historians exaggerate about Genghis Khan?",
+  "gold_answers": [
+   "butchery",
+   "his brutality",
+   "his butchery"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "historical records",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "the historical records written by non-Mongolians are unfairly biased against Geng",
+  "oracle_correct": false,
+  "closed_answer": null,
+  "gold_passage": "is Khan's children\", and to Genghis Khan as the \"father of the Mongols\" especially among the younger generation. However, there is a chasm in the perception of his brutality. Mongolians maintain that the historical records written by non-Mongolians are unfairly biased against Genghis Khan and that his butchery is exaggerated, while",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 747,
+    "is_gold_chunk": true,
+    "starts": "in uniting warring tribes. For example, it is not uncommon for Mongolians to refer to their country as \"Genghi"
+   },
+   {
+    "rank": 2,
+    "chunk": 749,
+    "is_gold_chunk": false,
+    "starts": "850th anniversary of Chinggis Khaan's birth. In summary, Mongolians see him as the fundamental figure in the f"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 155,
+  "id": "57275573708984140094dc48",
+  "article": "American_Broadcasting_Company",
+  "question": "What was the program in the first Children's program block to be broadcast in HD?",
+  "gold_answers": [
+   "Litton's Weekend Aventure"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "Extreme Makeover: Home Edition",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "Extreme Makeover: Home Edition",
+  "oracle_correct": false,
+  "closed_answer": null,
+  "gold_passage": " One Life to Live (which had been presented in 16:9 standard definition since 2010) also ended its ABC run. The affiliate-syndicated Saturday morning E/I block Litton's Weekend Aventure is also broadcast in HD, and was the first children's program block on any U.S. broadcast network to feature programs available in the format upon its",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 689,
+    "is_gold_chunk": true,
+    "starts": "on the seal of the Federal Communications Commission, with the letters \"ABC\" enclosed in a circular shield sur"
+   },
+   {
+    "rank": 2,
+    "chunk": 258,
+    "is_gold_chunk": false,
+    "starts": "HD channels were \"locked up\" or otherwise withheld from their platform, although Virgin Media did in fact have"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 159,
+  "id": "5727f3193acd2414000df0a5",
+  "article": "Doctor_Who",
+  "question": "How often does Doctor Who travel by himself?",
+  "gold_answers": [
+   "often",
+   "rarely"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "not in the context",
+  "f1": 0.0,
+  "abstained": true,
+  "oracle_answer": "not in the context",
+  "oracle_correct": false,
+  "closed_answer": null,
+  "gold_passage": "local objects as a disguise. However, the Doctor's TARDIS remains fixed as a blue British Police box due to a malfunction in the chameleon circuit.  The Doctor rarely travels alone and often brings one or more companions to share these adventures. His companions are usually humans, as he has found a fascination with planet E",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 911,
+    "is_gold_chunk": true,
+    "starts": "\".  Doctor Who follows the adventures of the primary character, a rogue Time Lord from the planet Gallifrey, w"
+   },
+   {
+    "rank": 2,
+    "chunk": 909,
+    "is_gold_chunk": false,
+    "starts": "Doctor Who is a British science-fiction television programme produced by the BBC since 1963. The programme dep"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 160,
+  "id": "572863c72ca10214002da2d6",
+  "article": "Yuan_dynasty",
+  "question": "Who was Genghis's 3rd son?",
+  "gold_answers": [
+   "\u00d6gedei Khan"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 20,
+  "reader_answer": "Jochi",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": null,
+  "gold_passage": "urkic tribes of the steppes and became Great Khan in 1206. He and his successors expanded the Mongol empire across Asia. Under the reign of Genghis' third son, \u00d6gedei Khan, the Mongols destroyed the weakened Jin dynasty in 123",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 737,
+    "is_gold_chunk": false,
+    "starts": ", went to Liupanshan (Qingshui County, Gansu Province) to escape the severe summer. The new Tangut emperor qui"
+   },
+   {
+    "rank": 2,
+    "chunk": 721,
+    "is_gold_chunk": false,
+    "starts": "jin, she was kidnapped by the Merkits and reportedly given away as a wife. Tem\u00fcjin rescued her with the help o"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 166,
+  "id": "56f7cb10a6d7ea1400e17286",
+  "article": "Martin_Luther",
+  "question": "What version of the English translation of the Bible did Luther's translation affect?",
+  "gold_answers": [
+   "Tyndale",
+   "Tyndale Bible",
+   "Tyndale Bible."
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 3,
+  "reader_answer": "William Tyndale's English Bible",
+  "f1": 0.33,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": null,
+  "gold_passage": "ent of a standard version of the German language, added several principles to the art of translation, and influenced the writing of an English translation, the Tyndale Bible. His hymns influenced the development of singing in churches. His marriage to Katharina von Bora set a model for the practice of clerical marriage, allowing Pr",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 204,
+    "is_gold_chunk": false,
+    "starts": "Germans. He intended his vigorous, direct language to make the Bible accessible to everyday Germans, \"for we a"
+   },
+   {
+    "rank": 2,
+    "chunk": 203,
+    "is_gold_chunk": false,
+    "starts": "context of the Decalogue (the Ten Commandments) and the Lord's Prayer, which are also part of the Lutheran cat"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 167,
+  "id": "56bf48cc3aeaaa14008c95ae",
+  "article": "Super_Bowl_50",
+  "question": "What team did the Denver Broncos play in  Super Bowl XXXIII?",
+  "gold_answers": [
+   "Atlanta Falcons",
+   "Falcons",
+   "the Atlanta Falcons"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "Denver Broncos",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "Denver Broncos",
+  "oracle_correct": false,
+  "closed_answer": null,
+  "gold_passage": "niforms.\" The Broncos last wore matching white jerseys and pants in the Super Bowl in Super Bowl XXXIII, Elway's last game as Denver QB, when they defeated the Atlanta Falcons 34\u201319. In their only other Super Bowl win in Super Bowl XXXII, Denver wore blue jerseys, which was their primary color at the time. They also lost Super Bowl X",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 12,
+    "is_gold_chunk": true,
+    "starts": "the game and player slipping during plays all throughout the game.  As the designated home team in the annual "
+   },
+   {
+    "rank": 2,
+    "chunk": 3,
+    "is_gold_chunk": false,
+    "starts": "seeds from both conferences met in the Super Bowl. The Carolina Panthers became one of only ten teams to have "
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 173,
+  "id": "56e1cbe2cd28a01900c67bb0",
+  "article": "Computational_complexity_theory",
+  "question": "According to polynomial time reduction squaring can ultimately be logically reduced to what?",
+  "gold_answers": [
+   "multiplication"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "multiplying two integers",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "multiplication",
+  "oracle_correct": true,
+  "closed_answer": null,
+  "gold_passage": " This means an algorithm for multiplying two integers can be used to square an integer. Indeed, this can be done by giving the same input to both inputs of the multiplication algorithm. Thus we see that squaring is not more difficult than multiplication, since squaring can be reduced to multiplication.  This motivates the concept of",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 141,
+    "is_gold_chunk": true,
+    "starts": "integers. This means an algorithm for multiplying two integers can be used to square an integer. Indeed, this "
+   },
+   {
+    "rank": 2,
+    "chunk": 140,
+    "is_gold_chunk": false,
+    "starts": "the other. Having deduced such proper set inclusions, we can proceed to make quantitative statements about how"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 174,
+  "id": "5727e21e4b864d1900163f34",
+  "article": "Harvard_University",
+  "question": "What Fields Medal winning Mathematician is a faculty member at Harvard?",
+  "gold_answers": [
+   "Shing-Tung Yau"
+  ],
+  "answer_in_context": false,
+  "first_gold_chunk_rank": 3,
+  "reader_answer": "Alberto Calder\u00f3n",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": null,
+  "oracle_correct": null,
+  "closed_answer": null,
+  "gold_passage": "n, Don M. Wilson III and Martin Feldstein, political philosophers Harvey Mansfield, Baroness Shirley Williams and Michael Sandel, Fields Medalist mathematician Shing-Tung Yau, political scientists Robert Putnam",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 846,
+    "is_gold_chunk": false,
+    "starts": ", which is the world's largest academic and private library system, comprising 79 individual libraries with ov"
+   },
+   {
+    "rank": 2,
+    "chunk": 977,
+    "is_gold_chunk": false,
+    "starts": "Past faculty have also included Egyptologist James Henry Breasted, mathematician Alberto Calder\u00f3n, Nobel prize"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 182,
+  "id": "572812142ca10214002d9d2e",
+  "article": "Doctor_Who",
+  "question": "Who was reintroduced for the 50th Anniversary special?",
+  "gold_answers": [
+   "Zygons"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "David Tennant",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "Zygons",
+  "oracle_correct": true,
+  "closed_answer": null,
+  "gold_passage": " the Silurians in series 5, Cybermats in series 6, the Great Intelligence and the Ice Warriors in Series 7, and Zygons in the 50th Anniversary Special. Since its 2005 return, the series has also introduced new recurring aliens: Slitheen (Raxacoricofallapatorian), Ood, Judoon, W",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 930,
+    "is_gold_chunk": true,
+    "starts": "the Silurians in series 5, Cybermats in series 6, the Great Intelligence and the Ice Warriors in Series 7, and"
+   },
+   {
+    "rank": 2,
+    "chunk": 924,
+    "is_gold_chunk": false,
+    "starts": "The Five Doctors, Troughton and Pertwee returned to star with Peter Davison, and Tom Baker appeared in previou"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 186,
+  "id": "57290f963f37b31900477fef",
+  "article": "Kenya",
+  "question": "What was the goal of the grand coalition?",
+  "gold_answers": [
+   "the two political parties would share power equally",
+   "two political parties would share power equally"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "to salvage a country usually seen as one of the most stable and prosperous in Africa",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "to salvage a country usually seen as one of the most stable and prosperous in Africa",
+  "oracle_correct": false,
+  "closed_answer": null,
+  "gold_passage": "f the most stable and prosperous in Africa. The deal brought Kibaki's PNU and Odinga's ODM together and heralded the formation of the grand coalition, in which the two political parties would share power equally.  A constitutional change was considered that would eliminate the position of Prime Minister and simultaneously reduce the powers of the President. A referendu",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 1028,
+    "is_gold_chunk": true,
+    "starts": "MP who will be the leader of the party or coalition with majority members in Parliament. The world watched Ann"
+   },
+   {
+    "rank": 2,
+    "chunk": 1189,
+    "is_gold_chunk": false,
+    "starts": "Islamist coalition in 1989 it was led by Abbassi Madani, and a charismatic Islamist young preacher, Ali Belhad"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 187,
+  "id": "572669a9dd62a815002e8419",
+  "article": "Geology",
+  "question": "The presence or absence of what can be used to determine the relative age of the formations in which they are found? ",
+  "gold_answers": [
+   "organisms"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "fossils",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "fossils",
+  "oracle_correct": false,
+  "closed_answer": null,
+  "gold_passage": "sult, xenoliths are older than the rock which contains them.  The principle of faunal succession is based on the appearance of fossils in sedimentary rocks. As organisms exist at the same time period throughout the world, their presence or (sometimes) absence may be used to provide a relative age of the formations in which they",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 554,
+    "is_gold_chunk": true,
+    "starts": "rocks, if inclusions (or clasts) are found in a formation, then the inclusions must be older than the formatio"
+   },
+   {
+    "rank": 2,
+    "chunk": 555,
+    "is_gold_chunk": false,
+    "starts": "20th century, important advancement in geological science was facilitated by the ability to obtain accurate ab"
+   }
+  ],
+  "has_gold_chunk": true
+ },
+ {
+  "i": 197,
+  "id": "56bf21b43aeaaa14008c9526",
+  "article": "Super_Bowl_50",
+  "question": "What was the last Super Bowl that took place at Sun Life Stadium in Miami? ",
+  "gold_answers": [
+   "2010",
+   "Super Bowl XLIV"
+  ],
+  "answer_in_context": true,
+  "first_gold_chunk_rank": 1,
+  "reader_answer": "1985",
+  "f1": 0.0,
+  "abstained": false,
+  "oracle_answer": "1985",
+  "oracle_correct": false,
+  "closed_answer": null,
+  "gold_passage": "dium and Levi's Stadium. The South Florida/Miami area has previously hosted the event 10 times (tied for most with New Orleans), with the most recent one being Super Bowl XLIV in 2010. The San Francisco Bay Area last hosted in 1985 (Super Bowl XIX), held at Stanford Stadium in Stanford, California, won by the home team 49ers. The Mia",
+  "retrieved": [
+   {
+    "rank": 1,
+    "chunk": 2,
+    "is_gold_chunk": true,
+    "starts": "Superdome, Miami's Sun Life Stadium, and the San Francisco Bay Area's Levi's Stadium.  The league announced on"
+   },
+   {
+    "rank": 2,
+    "chunk": 0,
+    "is_gold_chunk": false,
+    "starts": "Super Bowl 50 was an American football game to determine the champion of the National Football League (NFL) fo"
+   }
+  ],
+  "has_gold_chunk": true
+ }
+]

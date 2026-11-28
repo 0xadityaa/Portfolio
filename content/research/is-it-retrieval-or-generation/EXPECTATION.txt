@@ -1,0 +1,22 @@
+Written 2026-11-27, before any reader ran.
+
+Question: of the questions a local RAG pipeline gets wrong, how many are retrieval misses
+and how many are generation misses?
+
+Pipeline: the best setup from the two earlier posts. SQuAD v1.1 dev, 256-token chunks,
+BM25 + bge-small fused with RRF (k=60), cross-encoder reorders the top 20, the top chunks go to
+Qwen2.5-1.5B-Instruct (greedy, CPU, 4 threads). 300 questions (the first 300 of the reranker post's
+seeded sample). A "hit" = a retrieved chunk fully contains a gold answer span. "Correct" = token F1 >= 0.5
+against any gold answer.
+
+My guesses (to be compared with the output, not edited afterwards):
+1. Retrieval hit rate with 4 chunks: about 90%.
+2. Reader accuracy when the answer is in the context: about 75%.
+3. Reader accuracy when it is not: about 10 to 15%, mostly from the model's own memory or lucky partial overlap.
+4. Overall accuracy about 68%. Of the questions it gets wrong, about two thirds are generation misses
+   (the answer was in the context and the reader still missed), one third retrieval misses.
+5. The reader with only the gold chunk (oracle) scores about 80%, so most "generation misses" are the reader
+   failing even on a clean context, not distractors confusing it.
+6. When the answer is not in the context, a small model rarely says "not in the context": under 20% abstain.
+7. Hand labels: most retrieval misses will be "answer split across a chunk boundary" or "retriever ranked a lookalike
+   passage first"; most generation misses will be "picked a plausible span from the wrong chunk".
