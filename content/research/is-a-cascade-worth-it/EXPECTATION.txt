@@ -1,0 +1,21 @@
+Written 2026-11-28, before cascade.py was run. I had already seen the calibration post's table of
+how the two models' hand grades line up (10 questions both right, 3 only the 0.5B right, 20 only the 1.5B
+right, 79 both wrong) and the 0.5B's AUROC (0.78) and its length baseline (0.79), but not one cascade number.
+
+Question: if Qwen2.5-0.5B answers first and the 1.5B answers only when the 0.5B's confidence is low, how much
+compute does a cascade save, and what does it cost in accuracy? Same 112 TriviaQA questions, hand-corrected grades.
+
+Compute unit: parameter-flops per question from the real token counts, with the always-1.5B run as 1.0.
+No dollars.
+
+Expectations:
+1. The 0.5B costs about 28 to 32% of the 1.5B per question, so a cascade only costs less than always-1.5B
+   when it escalates fewer than about 70% of questions.
+2. Because the 0.5B is right on only 13 of 112 and unsure about almost everything, the confidence router has to
+   escalate most questions to keep the 1.5B's accuracy. To stay within 3 points of always-1.5B (26.8%), it must
+   escalate at least 60%, so compute saved is at most about a third.
+3. Confidence routing beats random routing at the same escalation rate by 1 to 4 points of accuracy.
+4. A router that escalates on answer length does about as well as the confidence router: the paired difference at
+   matched escalation rates is within 3 points either way, and its interval includes zero at every rate I check.
+5. The most I'd accept as a good result: some threshold keeps the 1.5B's accuracy within 1 point while escalating
+   under 50%. I expect that not to happen.
