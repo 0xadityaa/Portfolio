@@ -1,0 +1,107 @@
+cases: 300 (75 per class), model Qwen2.5-0.5B-Instruct, zero shots, labels read from logits
+
+accuracy per arm (95% Wilson interval)
+  base        201/300 =  67.0%   [61.5, 72.1]
+  defs        208/300 =  69.3%   [63.9, 74.3]
+  persona     207/300 =  69.0%   [63.6, 74.0]
+  terse       148/300 =  49.3%   [43.7, 55.0]
+  whitespace  204/300 =  68.0%   [62.5, 73.0]
+
+flip matrix vs base (rows: base right/wrong, columns: edit right/wrong)
+
+  defs
+                   edit right   edit wrong
+    base right        195            6   (broken)
+    base wrong         13           86   (fixed)
+    net +7 cases = +2.3 points, 95% bootstrap interval [-0.3, +5.3]
+    flips 19 = 6.3% of cases; fixed:broken = 13:6; net is 37% of the flips
+    labels changed on 20 cases (6.7%), including wrong-to-wrong swaps
+    McNemar exact p = 0.1671
+    cases needed for 80% power at these rates: 914
+
+  persona
+                   edit right   edit wrong
+    base right        199            2   (broken)
+    base wrong          8           91   (fixed)
+    net +6 cases = +2.0 points, 95% bootstrap interval [+0.0, +4.3]
+    flips 10 = 3.3% of cases; fixed:broken = 8:2; net is 60% of the flips
+    labels changed on 13 cases (4.3%), including wrong-to-wrong swaps
+    McNemar exact p = 0.1094
+    cases needed for 80% power at these rates: 655
+
+  terse
+                   edit right   edit wrong
+    base right        142           59   (broken)
+    base wrong          6           93   (fixed)
+    net -53 cases = -17.7 points, 95% bootstrap interval [-22.7, -12.7]
+    flips 65 = 21.7% of cases; fixed:broken = 6:59; net is 82% of the flips
+    labels changed on 70 cases (23.3%), including wrong-to-wrong swaps
+    McNemar exact p = 0.0000
+    cases needed for 80% power at these rates: 55
+
+  whitespace
+                   edit right   edit wrong
+    base right        200            1   (broken)
+    base wrong          4           95   (fixed)
+    net +3 cases = +1.0 points, 95% bootstrap interval [-0.3, +2.7]
+    flips 5 = 1.7% of cases; fixed:broken = 4:1; net is 60% of the flips
+    labels changed on 7 cases (2.3%), including wrong-to-wrong swaps
+    McNemar exact p = 0.3750
+    cases needed for 80% power at these rates: 1309
+
+where the flips are: median base margin (logit gap between its top two labels), flipped vs stable cases
+  defs        flipped 0.40 (n=19)  stable 2.38 (n=281)
+  persona     flipped 0.25 (n=10)  stable 2.31 (n=290)
+  terse       flipped 1.15 (n=65)  stable 2.73 (n=235)
+  whitespace  flipped 0.15 (n=5)  stable 2.26 (n=295)
+
+flips by gold label (fixed/broken per edit)
+  World       defs 1/5   persona 5/0   terse 2/24   whitespace 0/1
+  Sports      defs 1/0   persona 2/0   terse 2/12   whitespace 3/0
+  Business    defs 0/1   persona 0/0   terse 2/0   whitespace 0/0
+  Technology  defs 11/0   persona 1/2   terse 0/23   whitespace 1/0
+
+base accuracy by gold label
+  World       46.7%
+  Sports      92.0%
+  Business    97.3%
+  Technology  32.0%
+
+overlap between the two small edits (defs, persona) and the control
+  defs flips 19, persona flips 10, flipped by both 2, flipped by either 27
+  fixed by both 2, broken by both 0
+  whitespace flips 5, of which also flipped by defs 2
+
+what a 100-case test set says about the same edits: 10,000 resamples of 100 cases from the 300
+  defs        net>0 76%  net=0 11%  net<0 13%  p<0.05 6% (up 5%, down 0%)
+  persona     net>0 80%  net=0 13%  net<0 7%  p<0.05 3% (up 3%, down 0%)
+  whitespace  net>0 63%  net=0 28%  net<0 10%  p<0.05 0% (up 0%, down 0%)
+  terse       net>0 0%  net=0 0%  net<0 100%  p<0.05 98% (up 0%, down 98%)
+  the three disjoint 100-case thirds of the real sample, net change in cases (fixed/broken):
+    defs        +2 (4/2)   +3 (5/2)   +2 (4/2)
+    persona     +1 (1/0)   +5 (5/0)   +0 (2/2)
+    whitespace  +0 (1/1)   +3 (3/0)   +0 (0/0)
+    terse       -21 (1/22)   -17 (2/19)   -15 (3/18)
+
+power: share of resampled test sets where exact McNemar p < 0.05, using each edit's measured flips
+  N               defs     persona       terse
+  50                1%          0%         76%
+  100               6%          3%         98%
+  200              18%         18%        100%
+  300              28%         37%        100%
+  500              49%         64%        100%
+  700              65%         81%        100%
+  1000             80%         93%        100%
+  1500             94%         99%        100%
+  2000             98%        100%        100%
+  3000            100%        100%        100%
+  5000            100%        100%        100%
+  10000           100%        100%        100%
+
+cases needed for 80% power at 5% two-sided significance, by net change (rows) and flip rate (columns)
+  rule: N = 7.85 * flip_rate / net_rate^2
+  net\flips         5%       10%       15%       20%
+    1 pts        3,925     7,850    11,775    15,700
+    2 pts          982     1,963     2,944     3,925
+    3 pts          437       873     1,309     1,745
+    5 pts          157       314       471       628

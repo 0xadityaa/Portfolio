@@ -1,0 +1,104 @@
+base -> defs on 300 cases
+  right in both 195   fixed 13   broken 6   wrong in both 86
+  net +7 cases (+2.3 points), flips 19 (6.3%), McNemar exact p = 0.1671
+  broken cases (idx, gold, was -> now):
+      831  World      World -> Business
+      925  World      World -> Business
+     1156  World      World -> Business
+     5236  World      World -> Business
+     6868  Business   Business -> Technology
+     7368  World      World -> Business
+  fixed cases by label move: {'Business->Technology': 10, 'Business->Sports': 1, 'Business->World': 1, 'World->Technology': 1}
+  broken cases by label move: {'World->Business': 5, 'Business->Technology': 1}
+  verdict: pass (check the broken list above)
+exit 0
+
+base -> persona on 300 cases
+  right in both 199   fixed 8   broken 2   wrong in both 91
+  net +6 cases (+2.0 points), flips 10 (3.3%), McNemar exact p = 0.1094
+  broken cases (idx, gold, was -> now):
+     4322  Technology Technology -> Business
+     4546  Technology Technology -> World
+  fixed cases by label move: {'Business->World': 5, 'Business->Sports': 2, 'Business->Technology': 1}
+  broken cases by label move: {'Technology->World': 1, 'Technology->Business': 1}
+  verdict: pass (check the broken list above)
+exit 0
+
+base -> terse on 300 cases
+  right in both 142   fixed 6   broken 59   wrong in both 93
+  net -53 cases (-17.7 points), flips 65 (21.7%), McNemar exact p = 0.0000
+  broken cases (idx, gold, was -> now):
+        7  Technology Technology -> Business
+       38  World      World -> Business
+      126  Sports     Sports -> Business
+      174  World      World -> Business
+      204  Sports     Sports -> Business
+      270  Sports     Sports -> Business
+      321  World      World -> Business
+      413  World      World -> Business
+      505  World      World -> Business
+      577  Technology Technology -> Business
+      827  Sports     Sports -> Business
+      831  World      World -> Business
+      904  Technology Technology -> Business
+      925  World      World -> Business
+      988  Technology Technology -> Business
+     1059  Technology Technology -> Business
+     1426  Technology Technology -> Business
+     1445  World      World -> Business
+     1493  Sports     Sports -> Business
+     1550  Technology Technology -> Business
+     1562  World      World -> Business
+     1690  Technology Technology -> Business
+     1758  Sports     Sports -> Business
+     1810  Sports     Sports -> Business
+     1867  World      World -> Business
+     2037  World      World -> Business
+     2920  World      World -> Business
+     3251  Technology Technology -> Business
+     3311  World      World -> Business
+     3513  World      World -> Business
+     3705  World      World -> Business
+     3925  World      World -> Business
+     4069  Technology Technology -> Business
+     4183  World      World -> Business
+     4270  Technology Technology -> Business
+     4322  Technology Technology -> Business
+     4348  Sports     Sports -> Business
+     4386  World      World -> Business
+     4535  Sports     Sports -> Business
+     4546  Technology Technology -> Business
+     4616  World      World -> Business
+     4617  Technology Technology -> Business
+     4932  Technology Technology -> Business
+     4946  Sports     Sports -> Business
+     5236  World      World -> Business
+     5317  Technology Technology -> Business
+     5347  Technology Technology -> Business
+     5603  Technology Technology -> Business
+     5626  Technology Technology -> Business
+     5636  Sports     Sports -> Business
+     5786  World      World -> Business
+     5825  Technology Technology -> Business
+     5984  World      World -> Business
+     6209  Sports     Sports -> Business
+     6413  World      World -> Business
+     6557  Technology Technology -> Business
+     7255  Technology Technology -> Business
+     7368  World      World -> Business
+     7398  Technology Technology -> Business
+  fixed cases by label move: {'Technology->Business': 1, 'Business->Sports': 2, 'Sports->Business': 1, 'Business->World': 2}
+  broken cases by label move: {'Sports->Business': 12, 'World->Business': 24, 'Technology->Business': 23}
+  verdict: BLOCK, a significant drop
+exit 1
+
+base -> whitespace on 300 cases
+  right in both 200   fixed 4   broken 1   wrong in both 95
+  net +3 cases (+1.0 points), flips 5 (1.7%), McNemar exact p = 0.3750
+  broken cases (idx, gold, was -> now):
+      831  World      World -> Business
+  fixed cases by label move: {'Business->Sports': 3, 'Business->Technology': 1}
+  broken cases by label move: {'World->Business': 1}
+  verdict: pass (check the broken list above)
+exit 0
+
