@@ -91,7 +91,7 @@ The cascade idea itself holds up. A router that knew which 20 questions the 1.5B
 
 ## Where I'd stop trusting this post
 
-**112 questions is the whole sample.** [Kadavath and colleagues](https://arxiv.org/abs/2207.05221) say in their abstract that larger models are well calibrated on multiple choice and true/false questions, and a bigger first tier could carry a routing signal this one doesn't. The intervals here run from a few points either side of zero, so a real gain of 2 or 3 points over random routing is not ruled out, only unseen. The reasoning in [Your 100-Example Eval Is Lying About That 3-Point Win](/blog/your-eval-set-is-too-small-to-tell) applies to every row above.
+**112 questions is the whole sample.** [Kadavath and colleagues](https://arxiv.org/abs/2207.05221) say in their abstract that larger models are well calibrated on multiple choice and true/false questions, and a bigger first tier could carry a routing signal this one doesn't. The intervals here run from a few points either side of zero, so a real gain of 2 or 3 points over random routing is not ruled out, only unseen. The reasoning in [Is Your Eval Too Small?](/blog/your-eval-set-is-too-small-to-tell) applies to every row above.
 
 **One pair, one task, one signal.** The ratio between models sets the break-even. By the same arithmetic, a pair 10x apart in size has a small model costing about 10%, not 29%, and can escalate up to 90% before it loses (a calculation, not a run). Real cascades such as [FrugalGPT](https://arxiv.org/abs/2305.05176) report matching GPT-4 at much lower cost (per its abstract; I didn't test it) using a learned scorer, not raw token probabilities. I tried one signal.
 
