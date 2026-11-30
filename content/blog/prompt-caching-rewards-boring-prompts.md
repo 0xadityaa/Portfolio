@@ -1,6 +1,6 @@
 ---
-title: 'Does Prompt Caching Always Save?'
-publishedAt: '2026-11-14'
+title: Does Prompt Caching Always Save?
+publishedAt: '2026-11-30T13:00:00Z'
 summary: >-
   Prompt caching cut the simulated input bill 88%, yet below 3 requests an hour
   a 5-minute cache costs more than none. Two things decide which side you get.
@@ -9,7 +9,6 @@ tags:
   - llm
   - cost
   - caching
-draft: true
 ---
 Prompt caching cut my simulated input bill by 87.7%. At one request an hour, the same cache made the bill 14.1% bigger.
 
