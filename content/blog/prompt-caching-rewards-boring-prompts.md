@@ -9,6 +9,8 @@ tags:
   - llm
   - cost
   - caching
+devto_url: 'https://dev.to/0xadityaa/does-prompt-caching-always-save-h1m'
+crosspost_issue: 'https://github.com/0xadityaa/Portfolio/issues/166'
 ---
 Prompt caching cut my simulated input bill by 87.7%. At one request an hour, the same cache made the bill 14.1% bigger.
 
