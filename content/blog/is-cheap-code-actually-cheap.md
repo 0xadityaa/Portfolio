@@ -1,13 +1,13 @@
 ---
 title: Is Cheap Code Actually Cheap?
-publishedAt: '2026-11-27T12:00:00Z'
+publishedAt: '2026-12-02T13:00:00Z'
 summary: >-
-  Efficient engines made Britain burn more coal. Cheap AI code follows the same arithmetic, and what runs short is judgment.
+  Efficient engines made Britain burn more coal. Cheap AI code follows the same
+  arithmetic, and what runs short is judgment.
 tags:
   - philosophy
   - ai
   - software
-draft: true
 syndicate: false
 ---
 
