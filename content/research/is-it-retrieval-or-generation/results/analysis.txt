@@ -1,0 +1,53 @@
+questions 200, retrieval top 2 chunks of 256 tokens, reader Qwen2.5-1.5B-Instruct, correct = token F1 >= 0.5 against any gold answer
+mean prompt tokens 615, mean reader seconds 13.4
+
+CONFUSION TABLE (rows: was a gold span in the retrieved chunks; columns: was the answer correct)
+                    correct   wrong   total
+answer in context       122      40     162
+answer not in ctx         3      35      38
+total                   125      75     200
+
+retrieval hit rate:            81.0% [75.0, 85.8] (162/200)
+accuracy overall:              62.5% [55.6, 68.9] (125/200)
+accuracy when answer in ctx:   75.3% [68.1, 81.3] (122/162)
+accuracy when not in ctx:      7.9% [2.7, 20.8] (3/38)
+
+WRONG ANSWERS: 75
+  generation misses (answer was in the context): 53.3% [42.2, 64.2] (40/75)
+  retrieval misses (answer was not in the context): 46.7% [35.8, 57.8] (35/75)
+  share of the wrong answers that more retrieval hit-rate could remove at best: 46.7% [35.8, 57.8] (35/75)
+
+CEILINGS
+  if retrieval were perfect and the reader unchanged (accuracy when in ctx applied to all): 75.3%
+  if the reader were perfect and retrieval unchanged (hit rate): 81.0%
+  gold chunk alone (oracle) was run on the generation misses, in a fixed order, until time ran out: 30 of the 30 generation misses the hand labels count as wrong
+    right with the gold chunk alone: 16.7% [7.3, 33.6] (5/30)
+    still wrong with the gold chunk alone: 83.3% [66.4, 92.7] (25/30)
+  closed book (no context), 145 questions: 9.7% [5.8, 15.6] (14/145)
+  of the 3 correct answers without the answer in context, closed book also right: 0
+
+ABSTAINING ('not in the context')
+  when the answer was in the context: 1.2% [0.3, 4.4] (2/162)
+  when it was not: 15.8% [7.4, 30.4] (6/38)
+
+GRADER CHECK
+  exact match overall: 52.0% [45.1, 58.8] (104/200)
+  F1 >= 0.5 but not exact: 21 answers (read by hand in grader_check.json)
+  rank of the first gold chunk among hits: 1:145, 2:17
+  misses with the gold chunk at rank 5 to 20: 14; beyond the 20 reranked: 4
+
+HAND LABELS (one reader, one pass; art/labels.tsv)
+  retrieval misses: 35
+    right-article-wrong-passage: 24
+    no-anchor: 6
+    wrong-article: 3
+    chunk-lost-its-subject: 1
+    boundary: 1
+  generation misses: 40
+    wrong-span-gold-chunk: 25
+    grader-miss: 10
+    copied-from-other-chunk: 3
+    abstained: 2
+  retrieval misses where a retrieved chunk sat directly next to the gold chunk: 11 of 35
+  of the 21 answers passed by F1 but not exact match, read by hand: right 16, wrong 4, arguable 1
+  of the 75 answers flagged wrong, labelled grader-miss (the answer was right or arguably right): 10 generation + 2 retrieval (#86, #166)
