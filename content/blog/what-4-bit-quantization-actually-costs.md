@@ -1,14 +1,15 @@
 ---
-title: 'What Does 4-Bit Really Cost?'
-publishedAt: '2026-11-14'
+title: What Does 4-Bit Really Cost?
+publishedAt: '2026-12-03T13:00:00Z'
 summary: >-
-  Plain 4-bit rounding took a small model from perplexity 17 to 10.8 million. One setting brought it back to 20.5, and 1% of channels carry 38% of the error.
+  Plain 4-bit rounding took a small model from perplexity 17 to 10.8 million.
+  One setting brought it back to 20.5, and 1% of channels carry 38% of the
+  error.
 tags:
   - ai
   - llm
   - inference
   - quantization
-draft: true
 ---
 
 I rounded a small model to 4 bits and its perplexity went from 17 to 10,816,108. I changed one setting and the same four bits cost 19%. Which setting?
