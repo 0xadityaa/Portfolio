@@ -10,6 +10,8 @@ tags:
   - llm
   - inference
   - quantization
+devto_url: 'https://dev.to/0xadityaa/what-does-4-bit-really-cost-1165'
+crosspost_issue: 'https://github.com/0xadityaa/Portfolio/issues/167'
 ---
 
 I rounded a small model to 4 bits and its perplexity went from 17 to 10,816,108. I changed one setting and the same four bits cost 19%. Which setting?
