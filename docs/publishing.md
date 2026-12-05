@@ -23,7 +23,7 @@ Short-form posts on X and Substack Notes go through Typefully, drafted by an age
 - `docs/blog/style.md` applies: these go out under Aditya's name. Every post carries something real from the essay: a number, a table, a diagram, a code diff. No engagement bait.
 - What to cut from: the 2026 posts and anything newer. The 2024 to early-2025 explainers (Big O, JS internals, hoisting, spell checker, JSON parser, What are LLMs) stay on the site and are not turned into social posts.
 - The weekly shape: the essay as an X Article (`x_article`, its own draft, since X Articles can't share a draft), then single posts or short threads across the following days. A Substack Note rides in the same draft as its X post, as a single post (Notes take no threads).
-- Agents create drafts and may `--plan` them onto a date. Scheduling for real (`--schedule`) or publishing needs Aditya's explicit yes for that draft, the same gate as `/publish`.
+- Agents schedule drafts per the slot plan: 09:30 and 12:30 Toronto for series posts, 15:00 for philosophy posts. Each draft is tagged `needs-review`, and Aditya can unschedule or edit any draft in Typefully. A social post never links to a blog post before it is live: the blog publishes at 08:00, the first social post at 09:30. Publishing a draft outright still needs his explicit yes, the same gate as `/publish`.
 - Typefully's Substack support is Notes only. Newsletter issues are still the manual checklist above.
 - Check `social-sets:get` for `publishing_quota` before planning a week: the Free plan allows 10 posts a month, and two a day needs the Creator plan.
 
