@@ -1,0 +1,22 @@
+Written 2026-11-28, before any scored run (only the per-case timing probe came first).
+
+Setup: Qwen2.5-0.5B-Instruct, AG News (World, Sports, Business, Technology), answer read from the next-token logits of the
+four label words, fp32 on 4 CPU threads, zero shots, the model's own chat template. Baseline = the instruction from the
+few-shot post (about 66% there on 100 articles). Three edits declared now, before scoring, so none can be picked after
+seeing results:
+  defs     add a one-line definition for each category
+  persona  prefix "You are an experienced news editor."
+  terse    cut the instruction to "Category (World, Sports, Business, Technology)?"
+One extra arm, a control: whitespace, the baseline text with doubled spaces and a trailing newline. A person would call it
+the same prompt.
+
+Expectations:
+1. Baseline accuracy lands between 55% and 75%: neither ceiling nor floor.
+2. Each edit moves overall accuracy by -6 to +6 points. I expect at least one edit to look like a win of 2 to 4 points.
+3. Many more cases flip than the net change suggests: 10% to 20% of cases change correctness (30 to 60 of 300) for each
+   edit, split nearly evenly, so a +3 point edit looks like about 25 fixed against 16 broken.
+4. At N = 300 the McNemar p-value is above 0.05 for most edits. A 3-point net change with about 40 flips needs on the
+   order of 1,000 to 2,000 cases to be called at 80% power.
+5. The whitespace control also flips a few cases (1% to 4%) even though nothing a reader would notice changed.
+
+How I will know I am wrong: an edit with p < 0.01 at N = 300, or a flip rate under 5%, or a control with zero flips.

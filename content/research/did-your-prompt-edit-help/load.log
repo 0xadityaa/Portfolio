@@ -1,0 +1,4 @@
+before 2026-11-28 16:16 16:16  up 40 days, 19:26, 1 user, load averages: 17.50 18.04 38.81
+probe: 30 cases 1.207 s/case at load 31.2 (1-min)
+after 2026-11-28 16:32 16:32  up 40 days, 19:43, 1 user, load averages: 25.19 36.91 38.32
+rerun-start 2026-11-28 16:37 16:37  up 40 days, 19:47, 1 user, load averages: 17.00 25.11 32.64

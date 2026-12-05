@@ -1,0 +1,5 @@
+base        n=300 0.610 s/case load=28.7
+defs        n=300 0.705 s/case load=25.2
+persona     n=300 0.658 s/case load=71.7
+terse       n=300 0.546 s/case load=42.5
+whitespace  n=300 0.522 s/case load=27.9
