@@ -12,6 +12,7 @@ A topic is worth a post when all four hold:
 - **Lived.** He has built it, broken it, or paid for it. His recent work is in `src/data/resume.tsx`; the backlog issues say what is on his mind.
 - **An artifact within reach.** Something that can be run, priced, counted, or drawn in an afternoon.
 - **New.** Not a repeat of a post in `content/blog/`, and it adds something to the best existing writing on the subject.
+- **Someone sends it.** There is an obvious reader to forward it to. Prefer a hook that touches what people are talking about this week; `docs/content-strategy.md` has both tests.
 
 When suggesting topics, give each one as: the claim, the artifact, why now, and what you would need from him.
 
