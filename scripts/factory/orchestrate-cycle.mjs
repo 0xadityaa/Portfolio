@@ -66,7 +66,7 @@ function runCliPrompt(provider, prompt) {
   }
   if (provider === "gemini") {
     try {
-      return execFileSync("gemini", ["-p", prompt], {
+      return execFileSync("gemini", ["--skip-trust", "-p", prompt], {
         encoding: "utf8",
         maxBuffer: 4 * 1024 * 1024,
         timeout: 180_000,
@@ -295,22 +295,26 @@ async function main() {
         articleMarkdown: pkg.x_article_markdown,
       });
       if (articleErrs.length === 0) {
-        const articleDraft = await createScheduledXArticle({
-          markdown: pkg.x_article_markdown,
-          coverMediaId: mediaId,
-          title: `factory / x_article / ${pkg.chosen_title}`.slice(0, 80),
-          tags: ["factory-auto"],
-          publishAt,
-        });
-        recordLedgerItem(ledger, {
-          id: `tf:${articleDraft.id}`,
-          kind: "x_article",
-          typefully_draft_id: articleDraft.id,
-          topic: research.topic_tag,
-          hook_style: research.hook_style,
-          scheduled_for: publishAt,
-          created_at: new Date().toISOString(),
-        });
+        try {
+          const articleDraft = await createScheduledXArticle({
+            markdown: pkg.x_article_markdown,
+            coverMediaId: mediaId,
+            title: `factory / x_article / ${pkg.chosen_title}`.slice(0, 80),
+            tags: ["factory-auto"],
+            publishAt,
+          });
+          recordLedgerItem(ledger, {
+            id: `tf:${articleDraft.id}`,
+            kind: "x_article",
+            typefully_draft_id: articleDraft.id,
+            topic: research.topic_tag,
+            hook_style: research.hook_style,
+            scheduled_for: publishAt,
+            created_at: new Date().toISOString(),
+          });
+        } catch (err) {
+          console.warn("x_article skipped (activate X Premium to enable):", err.message);
+        }
       }
       if (pkg.substack_issue_markdown) {
         fs.mkdirSync(SUBSTACK_DIR, { recursive: true });

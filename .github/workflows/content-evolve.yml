@@ -64,5 +64,6 @@ jobs:
           git add content/analytics/
           if ! git diff --cached --quiet; then
             git commit -m "chore(analytics): evolve factory weights"
+            git pull --rebase origin main
             git push
           fi

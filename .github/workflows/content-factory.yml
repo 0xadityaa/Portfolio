@@ -65,6 +65,7 @@ jobs:
           mkdir -p "$HOME/.gemini" "$HOME/.local/share/opencode" "$HOME/.config/typefully"
           if [ -n "$GEMINI_CREDS" ]; then
             printf '%s' "$GEMINI_CREDS" > "$HOME/.gemini/oauth_creds.json"
+            printf '%s\n' '{"selectedAuthType":"oauth-personal","security":{"auth":{"selectedType":"oauth-personal"}}}' > "$HOME/.gemini/settings.json"
           fi
           if [ -n "$OPENCODE_AUTH" ]; then
             printf '%s' "$OPENCODE_AUTH" > "$HOME/.local/share/opencode/auth.json"
@@ -108,5 +109,6 @@ jobs:
           git add content/analytics/ content/substack/ 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore(factory): record ${{ steps.cfg.outputs.mode }} cycle"
+            git pull --rebase origin main
             git push
           fi
