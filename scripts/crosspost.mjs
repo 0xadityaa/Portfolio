@@ -99,7 +99,7 @@ for (const post of posts) {
 
   console.log(`${post.slug}:`);
   const article = {
-    title: data.title,
+    title: data.socialTitle || data.title,
     summary: data.summary,
     tags: data.tags ?? [],
     url: post.url,

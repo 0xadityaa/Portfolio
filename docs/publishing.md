@@ -17,15 +17,13 @@ The channels that matter for now are X, Medium and Substack. LinkedIn is deliber
 
 ## Social posts (Typefully)
 
-Short-form posts on X and Substack Notes go through Typefully, drafted by an agent with the `typefully` skill (`.claude/skills/typefully/`, vendored from github.com/typefully/agent-skills; update by re-copying `skills/typefully/` from that repository). Account: social set `364514` (@0xadityaa), saved as the default.
+Short-form posts on X, X Articles, and Substack Notes go through Typefully (`364514`, `@0xadityaa`), governed by `docs/content-strategy.md` and enforced by `npm run social:check` (`scripts/check-social.mjs`).
 
-- Each social post is a cut of a published blog post and links to it on the site, so the site stays the original.
-- `docs/blog/style.md` applies: these go out under Aditya's name. Every post carries something real from the essay: a number, a table, a diagram, a code diff. No engagement bait.
-- What to cut from: the 2026 posts and anything newer. The 2024 to early-2025 explainers (Big O, JS internals, hoisting, spell checker, JSON parser, What are LLMs) stay on the site and are not turned into social posts.
-- The weekly shape: the essay as an X Article (`x_article`, its own draft, since X Articles can't share a draft), then single posts or short threads across the following days. A Substack Note rides in the same draft as its X post, as a single post (Notes take no threads).
-- Agents create drafts and may `--plan` them onto a date. Scheduling for real (`--schedule`) or publishing needs Aditya's explicit yes for that draft, the same gate as `/publish`.
-- Typefully's Substack support is Notes only. Newsletter issues are still the manual checklist above.
-- Check `social-sets:get` for `publishing_quota` before planning a week: the Free plan allows 10 posts a month, and two a day needs the Creator plan.
+- Automated pipeline: `.github/workflows/content-factory.yml` + `workers/content-pulse/` run autonomously across Claude Pro, Gemini Pro, OpenCode Go, and X/Grok radar (`scripts/factory/`), scheduling into non-colliding Toronto slots (`09:00`, `14:00`, `19:00`).
+- `docs/blog/style.md` applies: every post carries a real measurement, table, chart PNG (`scripts/factory/render-card-png.mjs`), or diff. No engagement bait, no em/en dashes, no emoji, and no link in `posts[0]` (put source links in follow-up replies or inside the X Article).
+- What to cut from: 2026+ measured posts and live niche outliers. Older 2024–early-2025 explainers stay on the site.
+- Weekly pillar shape: canonical blog post (`0xadityaa.dev`) + `dev.to` (`socialTitle` when present) + standalone X Article (`x_article`) + quote/bookmark cuts + Substack newsletter issue (`content/substack/`) + Substack Note.
+- Typefully Creator plan is active; check `social-sets:get` for `publishing_quota` if scaling frequency.
 
 The key: generate one at https://typefully.com/?settings=api and run `.claude/skills/typefully/scripts/typefully.js setup`, choosing the global location so the key lands in `~/.config/typefully/`, outside the repo. `.typefully/` is gitignored in case the local option is picked. For GitHub Actions later: `gh secret set TYPEFULLY_API_KEY`.
 
@@ -69,7 +67,11 @@ gh secret set DEVTO_API_KEY
 
 - **`DEVTO_API_KEY`**: dev.to, Settings, Extensions, "DEV Community API Keys", generate.
 - **`MEDIUM_INTEGRATION_TOKEN`**: only if the account already holds a token from before Medium stopped issuing them. With it set, Medium publishes by API; without it, Medium stays in the checklist.
-- **`CLAUDE_CODE_OAUTH_TOKEN`**: lets `@claude` work in issues and pull requests. Run `/install-github-app` inside Claude Code in this repo; it installs the app and saves the secret. (Or `claude setup-token`, then `gh secret set CLAUDE_CODE_OAUTH_TOKEN`.)
+- **`CLAUDE_CODE_OAUTH_TOKEN`**: lets `@claude` work in issues and pull requests, and powers stage 2 research in `.github/workflows/content-factory.yml`.
+- **`TYPEFULLY_API_KEY`**: Typefully v2 API token for autonomous draft/media scheduling on `@0xadityaa`.
+- **`X_AUTH_TOKEN`** & **`X_CT0`**: logged-in X session cookies used by `scripts/factory/` radar, paced VIP replies, and metrics collection.
+- **`GEMINI_OAUTH_CREDS_JSON`** & **`OPENCODE_AUTH_JSON`**: OAuth/API configs for Gemini Pro and OpenCode Go CLIs inside GitHub Actions.
+- **`XAI_API_KEY`** *(optional)*: enables Grok API trend ranking inside `scripts/factory/radar.mjs`.
 - **`GITHUB_TOKEN`** (Vercel env var, already set): GitHub stats and the repo list on the site.
 
 ## When a run fails

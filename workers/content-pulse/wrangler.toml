@@ -1,0 +1,11 @@
+name = "content-pulse"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/30 * * * *"]
+
+# Optional KV namespace for cross-run deduplication:
+# [[kv_namespaces]]
+# binding = "PULSE_KV"
+# id = "<your-kv-namespace-id>"

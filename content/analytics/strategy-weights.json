@@ -1,0 +1,32 @@
+{
+  "updatedAt": "2026-12-06T14:30:00Z",
+  "topic_weights": {
+    "agent-memory-harnesses": 1.4,
+    "mcp-context-cost": 1.35,
+    "llm-evals-reliability": 1.25,
+    "inference-caching-cost": 1.2,
+    "docs-for-agents": 1.15,
+    "distributed-systems": 1.0
+  },
+  "hook_weights": {
+    "number_contrast": 1.3,
+    "reader_wallet_stake": 1.35,
+    "counterintuitive_measurement": 1.2,
+    "myth_plus_count": 1.15,
+    "decision_threshold": 1.1,
+    "from_scratch_build": 1.25,
+    "definition_plus_answer": 1.1,
+    "post_teardown": 1.05,
+    "time_bound_clock": 1.2,
+    "end_thread_peer_question": 1.0
+  },
+  "slot_hours_toronto": [9, 14, 19],
+  "safety_caps": {
+    "max_posts_per_day": 4,
+    "max_quotes_per_day": 2,
+    "max_replies_per_run": 3,
+    "max_replies_per_day": 18,
+    "min_reply_gap_sec": 90,
+    "author_reply_cooldown_hours": 24
+  }
+}
