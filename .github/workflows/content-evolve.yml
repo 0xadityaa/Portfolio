@@ -1,0 +1,69 @@
+name: Content Evolve
+# Daily self-evolving analytics loop: fetches X/Typefully performance, updates
+# topic/hook weights, detects 3x outliers & 60-day reruns, and logs weekly KPIs.
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Dry run without committing weights
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: content-evolve
+  cancel-in-progress: false
+
+jobs:
+  evolve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TYPEFULLY_API_KEY: ${{ secrets.TYPEFULLY_API_KEY }}
+      X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
+      X_CT0: ${{ secrets.X_CT0 }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install --force --no-audit --no-fund
+
+      - name: Run self-evolution loop
+        id: evo
+        run: |
+          FLAG=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.dry_run }}" = "true" ]; then
+            FLAG="--dry-run"
+          fi
+          SUMMARY=$(node scripts/factory/evolve.mjs $FLAG)
+          echo "$SUMMARY"
+          {
+            echo "summary<<EOF"
+            echo "$SUMMARY"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Commit updated weights & ledger
+        if: inputs.dry_run != true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/analytics/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(analytics): evolve factory weights"
+            git pull --rebase origin main
+            git push
+          fi

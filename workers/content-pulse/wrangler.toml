@@ -1,0 +1,10 @@
+name = "content-pulse"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[triggers]
+crons = ["*/30 * * * *"]
+
+[[kv_namespaces]]
+binding = "PULSE_KV"
+id = "f2724108512c4bcd8a76851d6bea4dcc"
