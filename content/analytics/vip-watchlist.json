@@ -1,40 +1,355 @@
 {
-  "updatedAt": "2026-12-07T04:15:00Z",
+  "updatedAt": "2026-12-07T04:40:00Z",
   "accounts": [
-    { "handle": "arjunkmrm", "tier": "small-breakout", "verified": true, "topics": ["agent-memory-harnesses"], "weight": 1.4 },
-    { "handle": "mathieu_brglt", "tier": "small-breakout", "verified": true, "topics": ["mcp-context-cost"], "weight": 1.4 },
-    { "handle": "arcolife", "tier": "small-breakout", "topics": ["agent-memory-harnesses"], "weight": 1.3 },
-    { "handle": "samzliu", "tier": "small-breakout", "topics": ["agent-memory-harnesses"], "weight": 1.3 },
-    { "handle": "ndrewpignanelli", "tier": "mid-tier", "topics": ["agent-memory-harnesses"], "weight": 1.1 },
-    { "handle": "burkeholland", "tier": "mid-tier", "verified": true, "topics": ["mcp-context-cost"], "weight": 1.15 },
-    { "handle": "ashtonchew", "tier": "small-breakout", "verified": true, "topics": ["llm-evals-reliability"], "weight": 1.3 },
-    { "handle": "manthanguptaa", "tier": "mid-tier", "verified": true, "topics": ["llm-evals-reliability", "agent-memory-harnesses"], "weight": 1.25 },
-    { "handle": "wjayesh", "tier": "small-breakout", "verified": true, "topics": ["llm-evals-reliability", "inference-caching-cost"], "weight": 1.25 },
-    { "handle": "Saboo_Shubham_", "tier": "anchor", "verified": true, "topics": ["inference-caching-cost", "agent-memory-harnesses"], "weight": 1.1 },
-    { "handle": "Zephyr_hg", "tier": "anchor", "topics": ["inference-caching-cost"], "weight": 1.1 },
-    { "handle": "arpit_bhayani", "tier": "anchor", "verified": true, "topics": ["distributed-systems", "mcp-context-cost", "agent-memory-harnesses"], "weight": 1.2 },
-    { "handle": "MaartenGr", "tier": "mid-tier", "verified": true, "topics": ["llm-evals-reliability", "agent-memory-harnesses"], "weight": 1.15 },
-    { "handle": "ErwinWu000", "tier": "small-breakout", "verified": true, "topics": ["agent-memory-harnesses"], "weight": 1.3 },
-    { "handle": "sermakarevich", "tier": "small-breakout", "verified": true, "topics": ["agent-memory-harnesses", "llm-evals-reliability"], "weight": 1.3 },
-    { "handle": "boyney123", "tier": "mid-tier", "verified": true, "topics": ["docs-for-agents", "distributed-systems"], "weight": 1.3 },
-    { "handle": "Eito_Miyamura", "tier": "small-breakout", "verified": true, "topics": ["docs-for-agents", "mcp-context-cost"], "weight": 1.2 },
-    { "handle": "addyosmani", "tier": "anchor", "verified": true, "topics": ["agent-memory-harnesses", "llm-evals-reliability"], "weight": 1.05 },
-    { "handle": "hwchase17", "tier": "anchor", "verified": true, "topics": ["agent-memory-harnesses"], "weight": 1.05 },
-    { "handle": "nutlope", "tier": "anchor", "verified": true, "topics": ["llm-evals-reliability", "agent-memory-harnesses"], "weight": 1.1 },
-    { "handle": "dexhorthy", "tier": "mid-tier", "verified": true, "topics": ["agent-memory-harnesses", "mcp-context-cost"], "weight": 1.4 },
-    { "handle": "JoshARosen", "tier": "small-breakout", "verified": true, "topics": ["agent-memory-harnesses", "llm-evals-reliability"], "weight": 1.35 },
-    { "handle": "kgoedecke", "tier": "small-breakout", "verified": true, "topics": ["agent-memory-harnesses", "distributed-systems"], "weight": 1.3 },
-    { "handle": "nicknotfun", "tier": "small-breakout", "verified": true, "topics": ["llm-evals-reliability", "inference-caching-cost"], "weight": 1.3 },
-    { "handle": "ByteMohit", "tier": "small-breakout", "verified": true, "topics": ["llm-evals-reliability", "agent-memory-harnesses"], "weight": 1.25 },
-    { "handle": "GuyOnWifi", "tier": "small-breakout", "verified": true, "topics": ["agent-memory-harnesses", "inference-caching-cost"], "weight": 1.2 },
-    { "handle": "IanVanagas", "tier": "small-breakout", "verified": true, "topics": ["docs-for-agents", "llm-evals-reliability"], "weight": 1.2 },
-    { "handle": "zachlloydtweets", "tier": "mid-tier", "verified": true, "topics": ["agent-memory-harnesses", "mcp-context-cost"], "weight": 1.3 },
-    { "handle": "_philschmid", "tier": "anchor", "verified": true, "topics": ["inference-caching-cost", "agent-memory-harnesses", "llm-evals-reliability"], "weight": 1.25 },
-    { "handle": "felixrieseberg", "tier": "anchor", "verified": true, "topics": ["agent-memory-harnesses", "mcp-context-cost"], "weight": 1.25 },
-    { "handle": "thdxr", "tier": "anchor", "verified": true, "topics": ["agent-memory-harnesses", "mcp-context-cost"], "weight": 1.25 },
-    { "handle": "simonw", "tier": "anchor", "verified": true, "topics": ["llm-evals-reliability", "agent-memory-harnesses", "mcp-context-cost"], "weight": 1.25 },
-    { "handle": "mitchellh", "tier": "anchor", "verified": true, "topics": ["agent-memory-harnesses", "distributed-systems"], "weight": 1.2 },
-    { "handle": "swyx", "tier": "anchor", "verified": true, "topics": ["agent-memory-harnesses", "inference-caching-cost"], "weight": 1.2 },
-    { "handle": "_avichawla", "tier": "anchor", "verified": true, "topics": ["agent-memory-harnesses", "llm-evals-reliability"], "weight": 1.15 }
+    {
+      "handle": "arjunkmrm",
+      "tier": "small-breakout",
+      "verified": true,
+      "topics": [
+        "agent-memory-harnesses"
+      ],
+      "weight": 1.4
+    },
+    {
+      "handle": "mathieu_brglt",
+      "tier": "small-breakout",
+      "verified": true,
+      "topics": [
+        "mcp-context-cost"
+      ],
+      "weight": 1.4
+    },
+    {
+      "handle": "arcolife",
+      "tier": "small-breakout",
+      "topics": [
+        "agent-memory-harnesses"
+      ],
+      "weight": 1.3
+    },
+    {
+      "handle": "samzliu",
+      "tier": "small-breakout",
+      "topics": [
+        "agent-memory-harnesses"
+      ],
+      "weight": 1.3
+    },
+    {
+      "handle": "ndrewpignanelli",
+      "tier": "mid-tier",
+      "topics": [
+        "agent-memory-harnesses"
+      ],
+      "weight": 1.1
+    },
+    {
+      "handle": "burkeholland",
+      "tier": "mid-tier",
+      "verified": true,
+      "topics": [
+        "mcp-context-cost"
+      ],
+      "weight": 1.15
+    },
+    {
+      "handle": "ashtonchew",
+      "tier": "small-breakout",
+      "verified": true,
+      "topics": [
+        "llm-evals-reliability"
+      ],
+      "weight": 1.3
+    },
+    {
+      "handle": "manthanguptaa",
+      "tier": "mid-tier",
+      "verified": true,
+      "topics": [
+        "llm-evals-reliability",
+        "agent-memory-harnesses"
+      ],
+      "weight": 1.25
+    },
+    {
+      "handle": "wjayesh",
+      "tier": "small-breakout",
+      "verified": true,
+      "topics": [
+        "llm-evals-reliability",
+        "inference-caching-cost"
+      ],
+      "weight": 1.25
+    },
+    {
+      "handle": "Saboo_Shubham_",
+      "tier": "anchor",
+      "verified": true,
+      "topics": [
+        "inference-caching-cost",
+        "agent-memory-harnesses"
+      ],
+      "weight": 1.1
+    },
+    {
+      "handle": "Zephyr_hg",
+      "tier": "anchor",
+      "topics": [
+        "inference-caching-cost"
+      ],
+      "weight": 1.1
+    },
+    {
+      "handle": "arpit_bhayani",
+      "tier": "anchor",
+      "verified": true,
+      "topics": [
+        "distributed-systems",
+        "mcp-context-cost",
+        "agent-memory-harnesses"
+      ],
+      "weight": 1.2
+    },
+    {
+      "handle": "MaartenGr",
+      "tier": "mid-tier",
+      "verified": true,
+      "topics": [
+        "llm-evals-reliability",
+        "agent-memory-harnesses"
+      ],
+      "weight": 1.15
+    },
+    {
+      "handle": "ErwinWu000",
+      "tier": "small-breakout",
+      "verified": true,
+      "topics": [
+        "agent-memory-harnesses"
+      ],
+      "weight": 1.3
+    },
+    {
+      "handle": "sermakarevich",
+      "tier": "small-breakout",
+      "verified": true,
+      "topics": [
+        "agent-memory-harnesses",
+        "llm-evals-reliability"
+      ],
+      "weight": 1.3
+    },
+    {
+      "handle": "boyney123",
+      "tier": "mid-tier",
+      "verified": true,
+      "topics": [
+        "docs-for-agents",
+        "distributed-systems"
+      ],
+      "weight": 1.3
+    },
+    {
+      "handle": "Eito_Miyamura",
+      "tier": "small-breakout",
+      "verified": true,
+      "topics": [
+        "docs-for-agents",
+        "mcp-context-cost"
+      ],
+      "weight": 1.2
+    },
+    {
+      "handle": "addyosmani",
+      "tier": "anchor",
+      "verified": true,
+      "topics": [
+        "agent-memory-harnesses",
+        "llm-evals-reliability"
+      ],
+      "weight": 1.05
+    },
+    {
+      "handle": "hwchase17",
+      "tier": "anchor",
+      "verified": true,
+      "topics": [
+        "agent-memory-harnesses"
+      ],
+      "weight": 1.05
+    },
+    {
+      "handle": "nutlope",
+      "tier": "anchor",
+      "verified": true,
+      "topics": [
+        "llm-evals-reliability",
+        "agent-memory-harnesses"
+      ],
+      "weight": 1.1
+    },
+    {
+      "handle": "dexhorthy",
+      "tier": "mid-tier",
+      "verified": true,
+      "topics": [
+        "agent-memory-harnesses",
+        "mcp-context-cost"
+      ],
+      "weight": 1.4
+    },
+    {
+      "handle": "JoshARosen",
+      "tier": "small-breakout",
+      "verified": true,
+      "topics": [
+        "agent-memory-harnesses",
+        "llm-evals-reliability"
+      ],
+      "weight": 1.35
+    },
+    {
+      "handle": "kgoedecke",
+      "tier": "small-breakout",
+      "verified": true,
+      "topics": [
+        "agent-memory-harnesses",
+        "distributed-systems"
+      ],
+      "weight": 1.3
+    },
+    {
+      "handle": "nicknotfun",
+      "tier": "small-breakout",
+      "verified": true,
+      "topics": [
+        "llm-evals-reliability",
+        "inference-caching-cost"
+      ],
+      "weight": 1.3
+    },
+    {
+      "handle": "ByteMohit",
+      "tier": "small-breakout",
+      "verified": true,
+      "topics": [
+        "llm-evals-reliability",
+        "agent-memory-harnesses"
+      ],
+      "weight": 1.25
+    },
+    {
+      "handle": "GuyOnWifi",
+      "tier": "small-breakout",
+      "verified": true,
+      "topics": [
+        "agent-memory-harnesses",
+        "inference-caching-cost"
+      ],
+      "weight": 1.2
+    },
+    {
+      "handle": "IanVanagas",
+      "tier": "small-breakout",
+      "verified": true,
+      "topics": [
+        "docs-for-agents",
+        "llm-evals-reliability"
+      ],
+      "weight": 1.2
+    },
+    {
+      "handle": "zachlloydtweets",
+      "tier": "mid-tier",
+      "verified": true,
+      "topics": [
+        "agent-memory-harnesses",
+        "mcp-context-cost"
+      ],
+      "weight": 1.3
+    },
+    {
+      "handle": "_philschmid",
+      "tier": "anchor",
+      "verified": true,
+      "topics": [
+        "inference-caching-cost",
+        "agent-memory-harnesses",
+        "llm-evals-reliability"
+      ],
+      "weight": 1.25
+    },
+    {
+      "handle": "felixrieseberg",
+      "tier": "anchor",
+      "verified": true,
+      "topics": [
+        "agent-memory-harnesses",
+        "mcp-context-cost"
+      ],
+      "weight": 1.25
+    },
+    {
+      "handle": "thdxr",
+      "tier": "anchor",
+      "verified": true,
+      "topics": [
+        "agent-memory-harnesses",
+        "mcp-context-cost"
+      ],
+      "weight": 1.25
+    },
+    {
+      "handle": "simonw",
+      "tier": "anchor",
+      "verified": true,
+      "topics": [
+        "llm-evals-reliability",
+        "agent-memory-harnesses",
+        "mcp-context-cost"
+      ],
+      "weight": 1.25
+    },
+    {
+      "handle": "mitchellh",
+      "tier": "anchor",
+      "verified": true,
+      "topics": [
+        "agent-memory-harnesses",
+        "distributed-systems"
+      ],
+      "weight": 1.2
+    },
+    {
+      "handle": "swyx",
+      "tier": "anchor",
+      "verified": true,
+      "topics": [
+        "agent-memory-harnesses",
+        "inference-caching-cost"
+      ],
+      "weight": 1.2
+    },
+    {
+      "handle": "_avichawla",
+      "tier": "anchor",
+      "verified": true,
+      "topics": [
+        "agent-memory-harnesses",
+        "llm-evals-reliability"
+      ],
+      "weight": 1.15
+    },
+    {
+      "handle": "pauliusztin_",
+      "tier": "anchor",
+      "verified": true,
+      "topics": [
+        "agent-memory-harnesses",
+        "llm-evals-reliability"
+      ],
+      "weight": 1.4,
+      "note": "Paul Iusztin, Decoding AI. Aditya's style reference. See docs/research/paul-iusztin-writing.md"
+    }
   ]
 }
