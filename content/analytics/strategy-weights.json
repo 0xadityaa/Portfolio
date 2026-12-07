@@ -29,10 +29,11 @@
     "max_posts_per_day": 4,
     "max_quotes_per_day": 2,
     "max_replies_per_run": 4,
-    "max_replies_per_day": 24,
+    "max_replies_per_day": 6,
     "min_reply_gap_sec": 90,
     "author_reply_cooldown_hours": 24,
-    "max_reply_backs_per_day": 15
+    "max_reply_backs_per_day": 15,
+    "human_approval_for_replies": true
   },
   "format_weights": {
     "short": 1.0,

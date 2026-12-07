@@ -129,6 +129,59 @@ function scoreXCandidate(tweet, topicWeights) {
   return Number(((vf * 10 + Math.log10(views) * 20) * (1 + bmLike) * topicBoost * freshness * verifiedBoost * tierBoost).toFixed(2));
 }
 
+const REPLY_STOPWORDS = new Set(
+  "the,a,an,and,or,but,for,with,from,that,this,these,those,you,your,they,their,have,has,just,like,when,what,how,why,not,are,was,were,will,would,can,its,our,all,any,more,than,into,out,about,also,which,who,whom,whose,been,being,does,did,doing,because,while,after,before,between,under,over,much,many,such,only,own,same,too,very".split(",")
+);
+
+/** Content tokens for overlap checks: lowercase alnum words, links stripped. */
+export function contentTokens(text) {
+  return String(text || "")
+    .toLowerCase()
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/[^a-z0-9\s]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w.length > 2 && !REPLY_STOPWORDS.has(w));
+}
+
+/** Shared content tokens between a post and its matched evidence items. */
+export function evidenceOverlap(text, evidence) {
+  const postTokens = new Set(contentTokens(text));
+  if (postTokens.size === 0) return 0;
+  const evTokens = new Set();
+  for (const ev of evidence || []) {
+    for (const w of contentTokens(`${ev.title || ""} ${ev.summary || ""} ${(ev.tags || []).join(" ")} ${(ev.shortBullets || []).join(" ")}`)) {
+      evTokens.add(w);
+    }
+  }
+  let n = 0;
+  for (const w of postTokens) if (evTokens.has(w)) n++;
+  return n;
+}
+
+/**
+ * Reply-worthiness, not parent virality. Anchors rarely reply back, so the
+ * verified boost is flattened; active threads, questions, and posts Aditya can
+ * answer with a measured number outrank old viral announcements.
+ */
+export function scoreReplyWorthiness(candidate) {
+  const base = candidate.score || 0;
+  if (base <= 0) return 0;
+  const ageHours = candidate.created_at
+    ? Math.max(0.5, (Date.now() - new Date(candidate.created_at).getTime()) / 3600_000)
+    : 12;
+  if (ageHours > 12) return 0; // replies go early; quotes keep the 44h window
+  let s = base * (candidate.author_verified ? 1.15 / 1.3 : 1);
+  const velocity = (candidate.replies || 0) / Math.max(ageHours, 1);
+  s += Math.min(velocity, 5) * 8; // live threads beat old viral posts
+  const text = String(candidate.text || "");
+  if (/\?/.test(text) && !/https?:\/\//.test(text)) s *= 1.3; // answerable question
+  s *= 1 + Math.min(evidenceOverlap(text, candidate.evidence), 6) * 0.05;
+  return Number(s.toFixed(2));
+}
+
+/** Posts with no reply surface: announcements, giveaways, hiring, pitches. */
+export const NO_REPLY_SURFACE_RX = /giveaway|announc|launching|hiring|i built.*try it|my book|chapter \d+|now live|we'?re hiring/i;
+
 export async function runRadar({
   maxVipAccounts = 6,
   vipPriorities = [],
@@ -237,6 +290,17 @@ export async function runRadar({
 
   const replyOpportunities = uniqueX
     .filter((c) => c.evidence.length > 0 || c.source === "vip")
+    .filter((c) => !NO_REPLY_SURFACE_RX.test(String(c.text || "")))
+    .filter((c) => {
+      // Kill "nice announcement, nothing to add" targets before the LLM ever sees them:
+      // the candidate must ask a question or share real vocabulary with Aditya's evidence.
+      const text = String(c.text || "");
+      if (/\?/.test(text)) return true;
+      return evidenceOverlap(text, c.evidence) >= 2;
+    })
+    .map((c) => ({ ...c, reply_score: scoreReplyWorthiness(c) }))
+    .filter((c) => c.reply_score > 0)
+    .sort((a, b) => b.reply_score - a.reply_score)
     .slice(0, 8);
 
   const quoteOpportunities = uniqueX

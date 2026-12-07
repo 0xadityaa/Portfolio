@@ -22,6 +22,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseJsonBlock, runCliJson } from "./cli-llm.mjs";
+import { proposeTasteTargets, updateTasteProfile } from "./taste.mjs";
 import { listDrafts } from "./typefully-client.mjs";
 import { createXClient, enrichWithFxTwitter, getUserSafe } from "./x-client.mjs";
 
@@ -37,6 +38,7 @@ const RELAUNCH_PATH = path.join(ANALYTICS, "relaunch-queue.json");
 const LAUNCHES_PATH = path.join(ANALYTICS, "launches.json");
 const REVIEWS_DIR = path.join(ANALYTICS, "reviews");
 const BOOKMARKS_SEEN_PATH = path.join(ANALYTICS, "bookmarks-seen.json");
+const TASTE_PATH = path.join(ANALYTICS, "taste-profile.json");
 const BLOG_DIR = path.join(ROOT, "content", "blog");
 
 const FORMATS = ["short", "long", "thread", "carousel", "quote", "article"];
@@ -587,9 +589,9 @@ function localDefaultPlan(date, weights, vip, liveSlugs) {
       { hour: hours[0] ?? 9, format: "short", hook_style: hooks[0] || "reader_wallet_stake", angle: "Lead with the reader stake." },
       { hour: hours[1] ?? 14, format: "long", hook_style: hooks[1] || "number_contrast", angle: "Answer the strongest objection with one number." },
     ],
-    substack_note: { hour: 10, angle: "One concrete observation from the focus post." },
-    reply_budget: 18,
-    reply_back_budget: 12,
+  substack_note: { hour: 10, angle: "One concrete observation from the focus post." },
+  reply_budget: 6,
+  reply_back_budget: 12,
     vip_focus: (vip.accounts || []).slice(0, 4).map((a) => a.handle),
     lessons: [],
   };
@@ -794,7 +796,7 @@ function applyWatchlistChanges({ proposal, vip, ledger, bookmarkSignals, day }) 
 
 // ---------- LLM ----------
 
-function buildReviewPrompt({ day, tomorrow, stats, records, weights, vip, lastReviews, cal, liveSlugs, ceilings, todaysPlan, bookmarkSignals }) {
+function buildReviewPrompt({ day, tomorrow, stats, records, weights, vip, lastReviews, cal, liveSlugs, ceilings, todaysPlan, bookmarkSignals, tasteProfile }) {
   const compactRecords = records.map((r) => ({
     kind: r.kind, source: r.source, piece: r.piece, format: r.format, hook_style: r.hook_style, topic: r.topic,
     target_author: r.target_author, preview: r.preview, ...(r.metrics ? { views: r.metrics.views, likes: r.metrics.likes, bookmarks: r.metrics.bookmarks, replies: r.metrics.replies } : {}),
@@ -808,6 +810,15 @@ function buildReviewPrompt({ day, tomorrow, stats, records, weights, vip, lastRe
         authors: bookmarkSignals.authors,
       }
     : null;
+  const compactTaste = tasteProfile
+    ? {
+        confidence: tasteProfile.confidence,
+        topics: tasteProfile.topics,
+        formats: tasteProfile.formats,
+        hooks: tasteProfile.hooks,
+        top_authors: tasteProfile.top_authors,
+      }
+    : null;
   return `You are the end-of-day analyst for @0xadityaa's X account. Goal: 500 verified followers for X monetization. The account is small (tens of followers), so read small numbers with care and say when a sample is too small to conclude.
 
 Review the Toronto day ${day} and plan ${tomorrow}. Return ONLY one JSON object, no prose, no code fences.
@@ -817,6 +828,10 @@ ${JSON.stringify({ stats, items: compactRecords }, null, 1)}
 
 BOOKMARK SIGNALS (inspiration/priors ONLY; never copy text or cite external numbers as ours)
 ${JSON.stringify(compactBookmarks)}
+
+TASTE PROFILE (14-day EMA of what Aditya saves; context for lessons ONLY, never copy text.
+Code applies the bounded taste deltas separately; do not propose taste changes.)
+${JSON.stringify(compactTaste)}
 
 PLAN THAT RAN TODAY
 ${JSON.stringify(todaysPlan)}
@@ -848,7 +863,7 @@ JSON schema:
   "focus": {"slug": "<live slug or null>", "topic": "<topic key>", "reason": "...", "angle": "one sentence stake"},
   "factory_posts": [{"hour": 9, "format": "${FORMATS.join("|")}", "hook_style": "<key>", "angle": "..."}],
   "substack_note": {"hour": 10, "kind": "note|note_image", "angle": "..."} or null,
-  "reply_budget": 18, "reply_back_budget": 12,
+  "reply_budget": 6, "reply_back_budget": 12,
   "vip_focus": ["handles from the watchlist"]
  },
  "watchlist_add": [{"handle": "...", "topics": ["..."]}],
@@ -887,7 +902,7 @@ function table(rows, headers) {
   return [head, ...rows.map((r) => `| ${r.join(" | ")} |`)].join("\n");
 }
 
-function buildReport({ day, tomorrow, stats, snapshot, bookmarkSignals, review, plan, applied, mode, notes }) {
+function buildReport({ day, tomorrow, stats, snapshot, bookmarkSignals, tasteProfile, review, plan, applied, mode, notes }) {
   const t = stats.totals;
   const lines = [];
   lines.push(`# Daily review ${day}`, "");
@@ -941,6 +956,15 @@ function buildReport({ day, tomorrow, stats, snapshot, bookmarkSignals, review, 
       "",
       `New classified: ${bookmarkSignals.new_count} (total tracked: ${bookmarkSignals.total_seen}, source: ${bookmarkSignals.source}).`,
       `Formats: ${JSON.stringify(bookmarkSignals.by_format)} | Hooks: ${JSON.stringify(bookmarkSignals.by_hook)} | Topics: ${JSON.stringify(bookmarkSignals.by_topic)}`,
+      ""
+    );
+  }
+  if (tasteProfile) {
+    lines.push(
+      "## Taste signals",
+      "",
+      `Taste confidence ${tasteProfile.confidence} (${(tasteProfile.top_authors || []).length} top authors in window).`,
+      `Topics: ${JSON.stringify(tasteProfile.topics)} | Formats: ${JSON.stringify(tasteProfile.formats)}`,
       ""
     );
   }
@@ -1000,6 +1024,15 @@ async function main() {
   }
   const vip = readJson(VIP_PATH, { accounts: [] });
   const bookmarkSignals = collectBookmarks({ day });
+  const tasteProfile = updateTasteProfile({
+    profile: readJson(TASTE_PATH, null),
+    byTopic: bookmarkSignals.by_topic,
+    byHook: bookmarkSignals.by_hook,
+    byFormat: bookmarkSignals.by_format,
+    authors: bookmarkSignals.authors,
+    itemCount: (bookmarkSignals.recentWeekItems || []).length,
+    date: day,
+  });
 
   // 1. collect
   const { records, typefullyError } = await collectDay(day, ledger);
@@ -1043,7 +1076,7 @@ async function main() {
   let review = {};
   let mode = "llm";
   try {
-    review = await askReview({ day, tomorrow, stats, records, weights, vip, lastReviews, cal, liveSlugs, ceilings, todaysPlan, bookmarkSignals });
+    review = await askReview({ day, tomorrow, stats, records, weights, vip, lastReviews, cal, liveSlugs, ceilings, todaysPlan, bookmarkSignals, tasteProfile });
   } catch (err) {
     mode = "fallback";
     notes.push(`LLM review failed, deterministic plan used: ${String(err.message).split("\n")[0]}`);
@@ -1067,6 +1100,12 @@ async function main() {
   if (mode === "llm") {
     if (review.lessons?.length) plan.lessons = review.lessons.map((l) => noDashes(l).slice(0, 220)).slice(0, 5);
     applied.push(...applyWeightChanges({ proposal: review.weight_changes, weights, day }));
+    // Taste proposes, ledger disposes: deterministic bounded nudges from what Aditya
+    // saves, applied after the ledger-driven changes through the same +-15% clamp.
+    const tasteTargets = proposeTasteTargets({ tasteProfile, weights });
+    const tasteApplied = applyWeightChanges({ proposal: tasteTargets, weights, day });
+    applied.push(...tasteApplied.map((a) => `taste: ${a}`));
+    tasteProfile.taste_deltas_applied = [...(tasteProfile.taste_deltas_applied || []), ...tasteApplied.map((a) => `${day}: ${a}`)].slice(-60);
     applied.push(...applyWatchlistChanges({ proposal: review, vip, ledger, bookmarkSignals, day }));
     // The vip_focus guard ran before watchlist edits; re-check against the final list.
     const finalHandles = new Set(vip.accounts.map((a) => a.handle.toLowerCase()));
@@ -1090,7 +1129,7 @@ async function main() {
     bookmarks: stats.totals.bookmarks,
     notes: snapshot.notes,
   };
-  const reportMd = buildReport({ day, tomorrow, stats, snapshot, bookmarkSignals, review, plan, applied, mode, notes });
+  const reportMd = buildReport({ day, tomorrow, stats, snapshot, bookmarkSignals, tasteProfile, review, plan, applied, mode, notes });
   const rawJson = {
     date: day,
     mode,
@@ -1106,6 +1145,7 @@ async function main() {
       by_topic: bookmarkSignals.by_topic,
       authors: bookmarkSignals.authors,
     },
+    taste_profile: tasteProfile,
     items: records,
     review,
     plan,
@@ -1141,6 +1181,7 @@ async function main() {
   writeJson(LEDGER_PATH, ledger);
   writeJson(WEIGHTS_PATH, weights);
   writeJson(VIP_PATH, vip);
+  writeJson(TASTE_PATH, tasteProfile);
   writeJson(PLAN_PATH, plan);
   if (bookmarkSignals.seenData) writeJson(BOOKMARKS_SEEN_PATH, bookmarkSignals.seenData);
   fs.mkdirSync(REVIEWS_DIR, { recursive: true });

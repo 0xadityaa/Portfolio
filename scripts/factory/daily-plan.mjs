@@ -17,8 +17,8 @@ export const NOTE_KINDS = ["note", "note_image"];
 
 /** Enforced by every reader, whatever the plan says. */
 export const HARD_CEILINGS = {
-  factory_posts_per_day: 4,
-  replies_per_day: 24,
+  factory_posts_per_day: 1,
+  replies_per_day: 6,
   replies_per_cycle: 4,
   reply_backs_per_day: 15,
   reply_backs_per_run: 5,
@@ -157,6 +157,11 @@ function pickFormats(count, date, formatWeights, ledger) {
       ? [ordered[1], ordered[0], ...ordered.slice(2)]
       : ordered;
   };
+  if (count <= 1) {
+    // One post a day: rotate the text and visual families by date so save-meant
+    // visual formats keep shipping (small accounts need an image or a list).
+    return [flip ? orderIn(["carousel", "thread"])[0] : orderIn(["short", "long"])[0]];
+  }
   const chosen = [orderIn(["short", "long"])[0], orderIn(["carousel", "thread"])[0]];
   if (count > 2) {
     const used = Object.fromEntries(chosen.map((f) => [f, 1]));
@@ -239,7 +244,7 @@ export function defaultPlan(date, { now = new Date() } = {}) {
     substack_note: launchThreadOn(date) || focus?.launch
       ? null
       : { hour: 10, kind: noteKind, angle: `One concrete number behind: ${angleBase}` },
-    reply_budget: 18,
+    reply_budget: 6,
     reply_back_budget: 12,
     vip_focus: vip,
     lessons: [],
