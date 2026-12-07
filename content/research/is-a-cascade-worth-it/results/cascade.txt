@@ -1,0 +1,88 @@
+questions: 112
+non-embedding params: 0.5B 357.9M, 1.5B 1310.3M; output head: 136.1M, 233.4M
+mean prompt tokens 51.0; mean generated tokens: 0.5B 5.75, 1.5B 4.06
+0.5B call = 0.289 of a 1.5B call on these questions; a cascade is cheaper than always-1.5B only below 71.1% escalation
+always-0.5B: 13/112 = 11.6%; always-1.5B: 30/112 = 26.8%
+joint grades: both right 10, only 0.5B right 3, only 1.5B right 20, neither 79
+oracle router (escalate only where only the 1.5B is right): accuracy 29.5%, escalation 17.9%, compute 0.463
+ceiling any cascade could reach with a perfect 'is the 0.5B right' signal: escalate every 0.5B miss: accuracy 29.5%, escalation 88.4%, compute 1.176
+0.5B answers that hit the 16-token cap: 10; right among them: 0
+0.5B confidence quantiles (min, 25, 50, 75, max): [0.0, 0.0074, 0.069, 0.1498, 0.8264]
+0.5B answer length quantiles in tokens (min, 25, 50, 75, max): [1.0, 2.0, 3.0, 5.0, 16.0]
+
+1. CONFIDENCE ROUTER: escalate to the 1.5B when 0.5B confidence < threshold
+   threshold  esc%   compute  accuracy%  [95% CI]        vs always-1.5B (pts) [CI]        vs random escalation (pts) [CI]   vs send-a-share-straight-to-each-model at same compute (pts) [CI]   0.5B kept: right/kept
+       0.00    0.0   0.289     11.6    [5.4, 17.9]    -15.2 [-23.2, -7.1]     +0.0 [+0.0, +0.0]     +0.0 [+0.0, +0.0] (line 11.6%)    13/112 (1.5B would get 30)
+       0.01   25.9   0.565     15.2    [8.9, 22.3]    -11.6 [-19.6, -4.5]     -0.4 [-3.3, +2.7]     -2.3 [-5.9, +1.2] (line 17.5%)    13/83 (1.5B would get 26)
+       0.02   29.5   0.598     15.2    [8.9, 22.3]    -11.6 [-18.8, -4.5]     -0.9 [-4.3, +2.4]     -3.0 [-7.0, +0.6] (line 18.2%)    12/79 (1.5B would get 25)
+       0.05   45.5   0.755     19.6    [12.5, 27.7]     -7.1 [-13.4, -0.9]     +1.1 [-2.8, +4.9]     -1.9 [-6.4, +2.2] (line 21.6%)    12/61 (1.5B would get 20)
+       0.10   60.7   0.897     21.4    [14.3, 29.5]     -5.4 [-10.7, +0.0]     +0.6 [-3.3, +4.4]     -3.2 [-7.9, +1.5] (line 24.6%)    10/44 (1.5B would get 16)
+       0.20   79.5   1.076     22.3    [14.3, 30.4]     -4.5 [-8.9, +0.0]     -1.3 [-5.1, +2.1]     -4.5 [-8.9, +0.0] (line 26.8%)    6/23 (1.5B would get 11)
+       0.30   87.5   1.159     24.1    [16.1, 32.1]     -2.7 [-6.2, +0.0]     -0.8 [-3.4, +1.5]     -2.7 [-6.2, +0.0] (line 26.8%)    5/14 (1.5B would get 8)
+       0.50   95.5   1.237     25.0    [17.0, 33.0]     -1.8 [-4.5, +0.0]     -1.1 [-3.4, +0.6]     -1.8 [-4.5, +0.0] (line 26.8%)    2/5 (1.5B would get 4)
+       0.70   99.1   1.280     26.8    [18.8, 34.8]     +0.0 [+0.0, +0.0]     +0.1 [+0.0, +0.5]     +0.0 [-0.0, +0.0] (line 26.8%)    1/1 (1.5B would get 1)
+       0.90  100.0   1.289     26.8    [18.8, 34.8]     +0.0 [+0.0, +0.0]     +0.0 [+0.0, +0.0]     +0.0 [-0.0, +0.0] (line 26.8%)    0/0 (1.5B would get 0)
+       1.01  100.0   1.289     26.8    [18.8, 34.8]     +0.0 [+0.0, +0.0]     +0.0 [+0.0, +0.0]     +0.0 [-0.0, +0.0] (line 26.8%)    0/0 (1.5B would get 0)
+
+2. MATCHED ESCALATION RATE: the lowest-scoring fraction goes to the 1.5B (ties split)
+   esc%  compute  conf acc%  length acc%  random acc%   conf-length (pts) [CI]   conf-random [CI]   length-random [CI]   conf-1.5B [CI]   conf vs split line [CI]   length vs split line [CI]
+     20   0.505     15.2        14.4        14.6       +0.8 [+0.0, +2.3]    +0.5 [-2.5, +3.8]    -0.2 [-2.9, +3.0]   -11.6 [-19.6, -4.5]    -1.0 [-4.3, +2.2]    -1.7 [-4.8, +1.5]
+     30   0.603     15.2        18.0        16.2       -2.8 [-7.2, +0.9]    -1.0 [-4.6, +2.6]    +1.8 [-1.9, +5.7]   -11.6 [-18.8, -4.5]    -3.1 [-7.0, +0.5]    -0.3 [-4.3, +3.3]
+     40   0.699     18.6        19.8        17.7       -1.3 [-4.8, +2.5]    +0.9 [-2.9, +5.0]    +2.2 [-1.5, +6.0]    -8.2 [-14.5, -2.0]    -1.8 [-6.2, +2.1]    -0.5 [-4.6, +3.4]
+     50   0.797     20.5        21.6        19.2       -1.0 [-5.0, +2.7]    +1.3 [-2.7, +5.4]    +2.4 [-1.4, +6.2]    -6.2 [-11.6, -0.9]    -1.9 [-6.5, +2.3]    -0.8 [-5.1, +3.4]
+     60   0.890     21.4        23.2        20.7       -1.8 [-5.4, +1.8]    +0.7 [-3.4, +4.8]    +2.5 [-1.6, +6.4]    -5.4 [-10.7, +0.0]    -3.0 [-7.6, +1.6]    -1.2 [-5.9, +3.5]
+     70   0.989     22.3        24.1        22.2       -1.7 [-5.0, +1.5]    +0.1 [-3.9, +3.7]    +1.8 [-1.2, +4.7]    -4.5 [-8.9, +0.0]    -4.2 [-8.4, +0.0]    -2.5 [-6.1, +1.5]
+     80   1.084     22.3        24.9        23.8       -2.6 [-5.8, +0.4]    -1.4 [-5.5, +2.1]    +1.1 [-1.0, +3.0]    -4.5 [-8.9, +0.0]    -4.5 [-8.9, +0.0]    -1.9 [-4.6, +0.4]
+     90   1.185     25.0        25.7        25.3       -0.7 [-2.6, +0.3]    -0.3 [-2.9, +1.7]    +0.5 [-1.4, +1.8]    -1.8 [-4.5, +0.0]    -1.8 [-4.5, +0.0]    -1.1 [-3.0, +0.1]
+
+3. LENGTH ROUTER: escalate when the 0.5B answer has at least L tokens
+   L>= 1  esc 100.0%  compute 1.289  accuracy 26.8%
+   L>= 2  esc  92.0%  compute 1.204  accuracy 25.9%
+   L>= 3  esc  59.8%  compute 0.889  accuracy 23.2%
+   L>= 4  esc  43.8%  compute 0.734  accuracy 20.5%
+   L>= 5  esc  29.5%  compute 0.593  accuracy 17.9%
+   L>= 6  esc  22.3%  compute 0.520  accuracy 15.2%
+   L>= 7  esc  19.6%  compute 0.494  accuracy 14.3%
+   L>= 8  esc  17.0%  compute 0.462  accuracy 13.4%
+   L>= 9  esc  16.1%  compute 0.455  accuracy 13.4%
+   L>=10  esc  14.3%  compute 0.436  accuracy 13.4%
+   L>=12  esc  13.4%  compute 0.426  accuracy 13.4%
+   L>=13  esc  12.5%  compute 0.417  accuracy 12.5%
+   L>=14  esc  11.6%  compute 0.409  accuracy 12.5%
+   L>=15  esc   9.8%  compute 0.383  accuracy 12.5%
+   L>=16  esc   8.9%  compute 0.374  accuracy 12.5%
+
+4. FULL CONFIDENCE SWEEP: cheapest threshold whose accuracy is within m points of always-1.5B
+   within 0 pts of always-1.5B (26.8%+): cheapest confidence cascade costs 1.264 (escalates 98.2%, accuracy 26.8%, threshold 0.6047)
+   within 1 pts of always-1.5B (25.8%+): cheapest confidence cascade costs 1.247 (escalates 96.4%, accuracy 25.9%, threshold 0.5372)
+   within 2 pts of always-1.5B (24.8%+): cheapest confidence cascade costs 1.170 (escalates 88.4%, accuracy 25.0%, threshold 0.3497)
+   within 3 pts of always-1.5B (23.8%+): cheapest confidence cascade costs 1.119 (escalates 83.0%, accuracy 24.1%, threshold 0.2493)
+   within 5 pts of always-1.5B (21.8%+): cheapest confidence cascade costs 0.923 (escalates 63.4%, accuracy 22.3%, threshold 0.1084)
+   length router within 0 pts: compute 1.289 (escalates 100.0%, accuracy 26.8%)
+   length router within 1 pts: compute 1.196 (escalates 91.1%, accuracy 25.8%)
+   length router within 2 pts: compute 1.082 (escalates 79.5%, accuracy 24.9%)
+   length router within 3 pts: compute 0.959 (escalates 67.0%, accuracy 23.8%)
+   length router within 5 pts: compute 0.811 (escalates 51.8%, accuracy 21.9%)
+
+   best confidence cascade that costs less than always-1.5B: accuracy 23.2% (-3.6 pts), compute 0.957, escalates 67.0%, threshold 0.1227
+   best length cascade that costs less than always-1.5B: accuracy 24.1% (-2.7 pts), compute 0.994, escalates 70.5%
+
+5. BEST CASE: the largest gap between any confidence-cascade point and the no-cascade line at the same compute (picked on the same questions, so it flatters)
+   confidence: best gap +0.7 pts at threshold 0.0007 (escalates 12.5%, compute 0.422, accuracy 15.2%)
+   length: best gap +0.0 pts (escalates 0.0%, compute 0.289, accuracy 11.6%)
+
+6. WHAT ESCALATION BUYS, BY 0.5B CONFIDENCE BAND (right answers out of n)
+   confidence 0.00 to 0.01: n= 29  0.5B right  0  1.5B right  4  gain from escalating +4
+   confidence 0.01 to 0.05: n= 22  0.5B right  1  1.5B right  6  gain from escalating +5
+   confidence 0.05 to 0.10: n= 17  0.5B right  2  1.5B right  4  gain from escalating +2
+   confidence 0.10 to 0.20: n= 21  0.5B right  4  1.5B right  5  gain from escalating +1
+   confidence 0.20 to 0.50: n= 18  0.5B right  4  1.5B right  7  gain from escalating +3
+   confidence 0.50 to 1.00: n=  5  0.5B right  2  1.5B right  4  gain from escalating +2
+   AUROC of 0.5B confidence for: 0.5B right 0.783 [0.650, 0.897]; 1.5B right 0.645 [0.524, 0.765]; 1.5B right among the 99 questions the 0.5B missed (20 of them rescued) 0.553 [0.405, 0.704]
+   questions with 0.5B confidence >= 0.2: n=23, 0.5B right 6, 1.5B right 11
+
+7. SENSITIVITY: same sweep with the automatic rule grade instead of the hand-corrected grade
+   always-0.5B 14.3%, always-1.5B 30.4%
+   esc 30%: confidence 17.9%, length 21.5%, random 19.1%; confidence minus length -3.7 [-8.1, -0.0]
+   esc 50%: confidence 23.2%, length 25.1%, random 22.3%; confidence minus length -1.9 [-6.2, +2.2]
+   esc 70%: confidence 25.9%, length 27.6%, random 25.5%; confidence minus length -1.7 [-5.4, +2.1]
