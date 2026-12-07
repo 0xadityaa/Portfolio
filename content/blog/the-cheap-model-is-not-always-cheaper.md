@@ -1,5 +1,6 @@
 ---
 title: 'Is the Cheap Model Cheaper?'
+socialTitle: 'Haiku is 40x cheaper per call and 4.4x dearer per useful answer'
 publishedAt: '2026-11-14'
 summary: >-
   Haiku 5.5 is 40x cheaper than Opus 5.5 per request, yet at $5 a wrong answer it costs 4.4x more per useful answer. The success rates are assumed.
@@ -11,15 +12,15 @@ tags:
 draft: true
 ---
 
-Haiku 5.5 costs 40 times less than Opus 5.5 per request. When I priced a wrong answer at $5, it cost 4.4 times more per useful answer.
+Haiku 5.5 costs 40 times less than Opus 5.5 per request. When I priced a wrong answer at $5 in a cost model, it cost 4.4 times more per useful answer.
 
-So where does a 40x discount stop paying? If you pick models off the price list and have never written down what one wrong answer costs you, that gap is hiding in your bill.
+So where does a 40x discount stop paying? If you pick models off the price list and have never written down what one wrong answer costs you, that gap is hiding in your bill. In my model the break-even is $0.114 per wrong answer, and above it Opus is the cheaper way to get a useful answer.
 
-The prices are real. The 4.4 rests on success rates that I assumed: Haiku right 80% of the time, Opus 95%. I measured neither, so the script sweeps them.
+A cascade, with the cheap model answering first and a check deciding whether to escalate, beat both from $0.025 to $5 a wrong answer. It only holds while the check is reliable: at $1 a wrong answer, a check that passes more than 28% of wrong answers loses to Opus alone.
 
 **Price per token is the wrong unit. What matters is cost per useful answer, counting the wrong ones. On these assumed rates, Opus wins once a wrong answer costs more than 11 cents, and a cascade beats both, but only if its check is reliable.**
 
-One request, 3,000 tokens in and 500 out, priced from the [Anthropic pricing page](https://platform.claude.com/docs/en/about-claude/pricing) as it read on 14 November 2026: $0.00055 on Haiku, $0.022 on Opus. So obviously you use Haiku. Unless you're not buying requests. You're buying useful answers. The calculator is [`cost_model.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/the-cheap-model-is-not-always-cheaper/cost_model.py), the raw output is [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/the-cheap-model-is-not-always-cheaper/output.txt), and the prices I copied are in [`prices.json`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/the-cheap-model-is-not-always-cheaper/prices.json). It runs in about a second with no network calls.
+One request, 3,000 tokens in and 500 out, priced from the [Anthropic pricing page](https://platform.claude.com/docs/en/about-claude/pricing) as it read on 14 November 2026: $0.00055 on Haiku, $0.022 on Opus. So obviously you use Haiku, unless you're not buying requests but useful answers. The calculator is [`cost_model.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/the-cheap-model-is-not-always-cheaper/cost_model.py), the raw output is [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/the-cheap-model-is-not-always-cheaper/output.txt), and the prices I copied are in [`prices.json`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/the-cheap-model-is-not-always-cheaper/prices.json). It runs in about a second with no network calls.
 
 ## The short version
 
@@ -37,6 +38,8 @@ $$
 $$
 
 Here $$c$$ is one request's cost, $$s$$ is the share that come back right, and $$F$$ is what each wrong one costs downstream: a human fixing it, a refund, a user who leaves. In this setup every wrong answer gets delivered and nothing catches it, which is the harshest case for the cheap model.
+
+The prices are real. The success rates are ones I assumed: Haiku right 80% of the time, Opus 95%. I measured neither, so the script sweeps them, and the 4.4 and the $0.114 both rest on them.
 
 ## At what failure cost does the cheap model stop winning?
 

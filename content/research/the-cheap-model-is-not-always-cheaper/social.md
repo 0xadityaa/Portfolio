@@ -1,82 +1,51 @@
-## Thread
+## Card
+Hero number "40x cheaper per call, 4.4x dearer per useful answer", shown as two bars on a 1200x675 PNG: a short bar for Haiku 5.5 price per request against a long Opus 5.5 bar, then the same pair reversed for cost per useful answer at $5 a wrong answer. Palette #30302E background, #FAF9F5 ink, #D97757 on the 4.4x bar, no title text. Reuse the line chart public/images/blog/cost-per-useful-answer.svg as the fallback.
 
-Haiku 5.5 is 40x cheaper than Opus 5.5 per request. Price a wrong answer at $5 and it costs 4.4x more per useful answer.
+## Launch thread
+If one wrong answer costs you more than $0.114, the cheap model is the expensive one. Haiku 5.5 is 40x cheaper per call and 4.4x dearer per useful answer once a wrong answer costs $5. That is a cost model on assumed success rates.
 
-I assumed success rates of 80% against 95%. Where the price list stops deciding ↓
-
-[image: /images/blog/cost-per-useful-answer.svg]
+[image: the card]
 ---
-The unit is cost per useful answer: spend plus the cost of wrong answers, divided by right answers.
-
-→ wrong answer free: Haiku is 33x cheaper
-→ wrong answer $5: Haiku is 4.4x pricier
-→ break-even: $0.114
+The unit that decides it is cost per useful answer: spend plus the cost of every wrong answer, divided by the right ones. With a free wrong answer Haiku is 33x cheaper. At $5 it is 4.4x pricier.
 ---
-The quality gap moves that line more than the price gap. Opus held at an assumed 95%:
-
-→ Haiku at 60%: break-even $0.036
-→ Haiku at 90%: $0.386
-→ Haiku at 94%: $2.02
+The break-even is $0.114 per wrong answer, on an assumed 80% right for Haiku and 95% for Opus. I measured neither, so the script sweeps them. The quality gap moves the line more than the price gap does.
 ---
-A cascade (Haiku answers, a Haiku-priced check decides whether to escalate to Opus) was cheapest from $0.025 to $5 a failure, with a check that passes 10% of wrong answers.
-
-At a 28% leak and $1 a failure, it loses to Opus alone.
+A cascade, where Haiku answers and a Haiku-priced check decides whether to escalate to Opus, was cheapest from $0.025 to $5 a wrong answer. That holds only while the check passes about 10% of wrong answers.
 ---
-Price one wrong answer before you price the token. Cheap and retryable: buy the cheap model. Over ten cents and silent: compare cost per useful answer.
+At $1 a wrong answer, a check that passes more than 28% of wrong answers loses to Opus alone. Build the check first, and price one wrong answer before you compare token prices.
 
-Full post: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/the-cheap-model-is-not-always-cheaper
+## Link reply
+The full model, the break-even table and the leaky-check limits: <BLOG_URL> and the code at https://github.com/0xadityaa/Portfolio/tree/main/content/research/the-cheap-model-is-not-always-cheaper
 
-## Singles
+## Long post (for when X Premium is active)
+Haiku 5.5 costs 40 times less than Opus 5.5 per request, and in my cost model it was still the more expensive way to get a useful answer.
 
-A 40x cheaper model, and it loses.
+At $5 a wrong answer, Haiku costs 4.4x more per useful answer. At $0 it is 33x cheaper. The break-even sits at $0.114 per wrong answer.
 
-Same request, assumed 80% against 95% right: Haiku 5.5 is 33x cheaper per useful answer when a wrong answer is free, and 4.4x pricier at $5.
+What I found:
+→ a request costs $0.00055 on Haiku and $0.022 on Opus (3,000 tokens in, 500 out)
+→ the right unit is spend plus failure cost, divided by right answers
+→ a cascade with a check passing 10% of wrong answers was cheapest from $0.025 to $5 a failure
+→ at $1 a failure, a check passing more than 28% of wrong answers loses to Opus alone
 
-The price list never changed. The failure cost did.
----
-I guessed a cascade's check could wave through about half of wrong answers and still win.
+The success rates are my assumptions, 80% for Haiku and 95% for Opus, and I ran no model on any task. Put your own two rates and your own cost of a wrong answer into the script, and see which side of $0.114 you are on.
 
-At $1 a wrong answer, the limit is 28%. At $5, 22%.
+## X Article
+Title: A 40x Discount That Costs You More
+Host post: You pick models off the price list, but you pay for useful answers.
+At $5 a wrong answer, a model 40x cheaper per call cost 4.4x more per useful answer. Here is the break-even and the check that decides a cascade.
 
-A leaky check is a smoke alarm with a dead battery.
----
-Haiku 5.5 needs to be right 94% of the time for a $2.02 failure to flip the choice against Opus. At 60% right, a $0.036 failure does it.
-
-The quality gap sets the break-even, not the 40x.
----
-A cascade saves money only if escalated tasks stay easy for Opus.
-
-At $1 a failure and a 10% leak: $0.038 per useful answer if Opus holds 95% on them, $0.075 at 80%, a loss at 70%.
-
-Tasks Haiku fumbles skew hard.
----
-If the user can just ask again, ignore all of this.
-
-Below about $0.025 a wrong answer, Haiku 5.5 alone was the cheapest option on assumed 80% against 95% rates.
-
-## Link post
-
-At $5 a wrong answer, the 40x cheaper model costs 4.4x more per useful answer.
-
-I found cost per useful answer decides model choice, and a cascade beats both models only if its check is reliable.
-
-<BLOG_URL>
-
-[image: /images/blog/cost-per-useful-answer.svg]
-
-## Question
-
-What does one wrong answer cost where you run your LLM, and did that decide which model you picked?
+## Follow-ups
+1. (+7 days) "Your success rates are made up." They are assumed, and the script sweeps them. Shrink the gap to one point (Haiku at 94%) and it takes a $2.02 wrong answer to flip the choice. The shape holds; the dollar figures do not transfer.
+2. (+14 days) The rule: write down what one wrong answer costs before you pick a model on price. Under a couple of cents with a user who can retry, take the cheap model. Over ten cents with silent failures, compare cost per useful answer.
 
 ## Substack Note
+At $5 a wrong answer, Haiku 5.5 costs 4.4 times more per useful answer than Opus 5.5, even though it is 40 times cheaper per request ($0.00055 against $0.022 for 3,000 tokens in and 500 out).
 
-At $5 a wrong answer, Haiku 5.5 costs 4.4 times more per useful answer than Opus 5.5, even though it's 40 times cheaper per request ($0.00055 against $0.022 for 3,000 tokens in and 500 out).
+You are buying useful answers, not requests. The real unit is spend plus the cost of the wrong answers, divided by the answers that were right. On my assumed success rates, Haiku right 80% of the time and Opus 95%, a wrong answer costing more than 11 cents makes Opus the cheaper choice.
 
-You're buying useful answers, not requests. The real unit is spend plus the cost of the wrong answers, divided by the answers that were right.
+A cheap-first cascade with a reliable check beat both models from $0.025 to $5 a wrong answer. A check that passes more than 28% of wrong answers lost to Opus alone at $1 a failure. My own guess had been about half.
 
-My seeded script sweeps it on assumed success rates: Haiku right 80% of the time, Opus 95%. On those, a wrong answer costing more than 11 cents makes Opus cheaper. A cheap-first cascade with a decent check beat both, but a check passing more than 28% of wrong answers lost to Opus alone at $1 a failure. A reasonable guess is 50%.
-
-If a wrong answer is free and the user just asks again, buy the cheap model and move on.
+If a wrong answer is free and the user just asks again, buy the cheap model and move on. The script is in the repo, so put your own rates in.
 
 <BLOG_URL>
