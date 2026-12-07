@@ -1,15 +1,17 @@
 ---
 title: Does Jitter Fix Retry Storms?
-socialTitle: "Jitter took a retry herd from 5.7% to 50.9% success, then wasted 85% of calls in overload"
-publishedAt: '2027-01-28'
+socialTitle: >-
+  Jitter took a retry herd from 5.7% to 50.9% success, then wasted 85% of calls
+  in overload
+publishedAt: '2027-01-18T14:00:00Z'
 summary: >-
-  Full jitter lifts a 2,400-client herd from 5.7% to 50.9% success, yet under sustained overload 85% of calls still fail. Pacing and shedding fix that.
+  Full jitter lifts a 2,400-client herd from 5.7% to 50.9% success, yet under
+  sustained overload 85% of calls still fail. Pacing and shedding fix that.
 tags:
   - ai
   - reliability
   - distributed-systems
   - apis
-draft: true
 ---
 
 In a simulation of 2,400 clients that wake up at once and call an API limited to 1,000 requests a minute, **5.7%** get an answer inside two minutes with plain exponential backoff. With full jitter, **50.9%** do. One line of code separates them.
