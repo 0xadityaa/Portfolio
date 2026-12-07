@@ -1,15 +1,18 @@
 ---
 title: Is Temperature Zero Deterministic?
-socialTitle: "If your tests assume temperature 0 repeats, bf16 batching changed 75 of 200 outputs"
-publishedAt: '2026-11-27'
+socialTitle: >-
+  If your tests assume temperature 0 repeats, bf16 batching changed 75 of 200
+  outputs
+publishedAt: '2026-12-09T14:00:00Z'
 summary: >-
-  Greedy repeated itself 20 of 20 times on one machine. Batched in bf16, 75 of 200 prompts changed text (fp32: 0), and T=0.7 scored within 3.3 points of greedy.
+  Greedy repeated itself 20 of 20 times on one machine. Batched in bf16, 75 of
+  200 prompts changed text (fp32: 0), and T=0.7 scored within 3.3 points of
+  greedy.
 tags:
   - llm
   - sampling
   - determinism
   - ai
-draft: true
 ---
 
 I asked a small model for the capital of Australia at temperature 0, a hundred times. It said Sydney a hundred times. Perfectly consistent, perfectly wrong.
