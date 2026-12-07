@@ -4,7 +4,7 @@
  *
  *   node scripts/schedule-post.mjs --when "2026-10-15" content/blog/my-post.md
  *
- * Used by the Publish workflow when Aditya comments `/publish [when]` on a
+ * Used by scripts/auto-publish.mjs on a
  * post's pull request. See docs/blog/workflow.md.
  */
 import fs from "fs";

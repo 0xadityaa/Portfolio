@@ -6,10 +6,10 @@
  *
  *   Publish: 2026-11-30 09:00        (Toronto time; also "2026-11-30" or an ISO instant)
  *
- * Every run (see .github/workflows/auto-publish.yml) looks at the open `post/*`
+ * Every run (see .github/workflows/pipeline.yml) looks at the open `post/*`
  * pull requests. One whose time is within LEAD_MINUTES gets `publishedAt` set
  * to that exact time, `draft` removed, and is merged. The site shows the post at
- * `publishedAt`, so merging early costs nothing. The Cross-post action then
+ * `publishedAt`, so merging early costs nothing. A later run
  * syndicates it.
  *
  * Stops, and leaves the pull request alone, when:
@@ -23,7 +23,7 @@ import { execFileSync } from "child_process";
 import { describe, parseWhen } from "./lib/schedule.mjs";
 
 const DRY = process.argv.includes("--dry-run");
-const LEAD_MINUTES = Number(process.env.LEAD_MINUTES ?? 60);
+const LEAD_MINUTES = Number(process.env.LEAD_MINUTES ?? 900); // longest gap between Pipeline runs, plus cron delay
 const ALLOWED = [/^content\/blog\//, /^content\/research\//, /^public\/images\/blog\//];
 
 const run = (cmd, args, opts = {}) =>
@@ -95,7 +95,7 @@ for (const pr of prs) {
   const outside = changed.filter((file) => !ALLOWED.some((pattern) => pattern.test(file)));
   if (outside.length > 0) {
     console.log(`${tag}: touches ${outside.join(", ")}, needs a human`);
-    comment(pr.number, `Auto-publish skipped this: it changes files outside the post (${outside.join(", ")}). Merge it by hand or comment \`/publish\`.`);
+    comment(pr.number, `Auto-publish skipped this: it changes files outside the post (${outside.join(", ")}). Merge it by hand.`);
     continue;
   }
   const posts = changed.filter((file) => /^content\/blog\/[a-z0-9-]+\.md$/.test(file));
@@ -114,7 +114,7 @@ for (const pr of prs) {
       run("git", ["push"]);
     }
     await merge(pr.number);
-    comment(pr.number, `Auto-published. Goes live **${describe(when)}**; the Cross-post action syndicates it within the hour after that. To stop a post, label its pull request \`hold\` before the time, or set \`draft: true\` afterwards.`);
+    comment(pr.number, `Auto-published. Goes live **${describe(when)}**; the next morning or midday run syndicates it. To pull it back, set \`draft: true\`.`);
     published++;
   } catch (error) {
     const detail = (error.stderr || error.message || "").toString().slice(0, 600);

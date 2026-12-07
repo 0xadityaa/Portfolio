@@ -1,3 +1,5 @@
 {
-  "installCommand": "npm install --force"
+  "installCommand": "npm install --force",
+  "buildCommand": "npm run posts:check && npm run social:check && npm run build",
+  "ignoreCommand": "[ -n \"$VERCEL_GIT_PREVIOUS_SHA\" ] && git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . ':(exclude)content/analytics' ':(exclude)content/substack' || exit 1"
 }

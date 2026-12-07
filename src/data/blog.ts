@@ -38,7 +38,7 @@ export type BlogPostMetadata = {
    */
   preview?: boolean;
   /**
-   * `false` keeps the post on this site only: the Cross-post action skips it
+   * `false` keeps the post on this site only: cross-posting skips it
    * entirely (no dev.to, no manual checklist, no issue). Feeds still include it.
    */
   syndicate?: boolean;
