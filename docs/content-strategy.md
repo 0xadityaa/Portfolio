@@ -5,7 +5,7 @@ How Aditya's writing gets read, packaged, distributed, and monetized across `0xa
 ## Baseline & setup status (2026-12-07)
 
 - **X (`@0xadityaa`):** Early-stage account with X Premium active (`is_blue_verified: true`, 34 followers on 2026-12-06). Goal: reach **500 verified followers** for X Original Content Rewards.
-- **Public vs private repos:** `0xadityaa/Portfolio` is private (site, analytics ledger, automation). Public article links and reproducible benchmark artifacts live at `https://github.com/0xadityaa/blogs`, synced automatically via `.github/workflows/sync-blogs.yml`.
+- **Public vs private repos:** `0xadityaa/Portfolio` (site, analytics ledger, automation) is meant to be private; it is public from 2026-12-07 until January 2027 to avoid the private Actions minutes quota. Public article links and reproducible benchmark artifacts live at `https://github.com/0xadityaa/blogs`, synced automatically via `.github/workflows/sync-blogs.yml`.
 - **Flagship "Start Here" post:** `scripts/factory/publish-start-here.mjs` builds and publishes/schedules a 4-card conversion post showcasing core benchmarks (`23,895` MCP tokens, `48.8%` step-14 loop decay, `2.8 req/hr` cache break-even, `17 -> 10.8M` int4 perplexity) with `0xadityaa.dev/blog`, `github.com/0xadityaa/blogs`, and `substack.com/@0xadityaa` links in the reply.
 - **Substack pack & capture:** `npm run substack:pack` (`scripts/factory/export-substack-pack.mjs`) builds Substack-ready `issue.md` files and 1200px PNG figures in `content/substack/`, while every blog post page carries a Server-Component subscribe card linking `https://substack.com/@0xadityaa` and `/rss.xml`.
 
