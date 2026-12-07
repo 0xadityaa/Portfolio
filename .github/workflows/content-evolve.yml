@@ -1,13 +1,15 @@
 name: Content Evolve
-# Daily self-evolving analytics loop: fetches X/Typefully performance, updates
-# topic/hook weights, detects 3x outliers & 60-day reruns, and logs weekly KPIs.
+# Nightly self-evolving & end-of-day review loop: syncs X bookmarks (signal only),
+# refreshes metrics via FxTwitter, evolves weights within +-15%/day, writes daily/weekly
+# markdown reviews, and generates tomorrow's content/analytics/daily-plan.json.
 on:
   schedule:
+    # 23:41 EST Toronto (shifts to 00:41 EDT in summer)
     - cron: "41 4 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Dry run without committing weights
+        description: Dry run without committing weights or plans
         type: boolean
         default: false
 
@@ -22,9 +24,10 @@ concurrency:
 jobs:
   evolve:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       TYPEFULLY_API_KEY: ${{ secrets.TYPEFULLY_API_KEY }}
       X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
       X_CT0: ${{ secrets.X_CT0 }}
@@ -41,7 +44,21 @@ jobs:
       - name: Install dependencies
         run: npm install --force --no-audit --no-fund
 
-      - name: Run self-evolution loop
+      - name: Install Claude Code CLI
+        run: npm install -g --no-audit --no-fund @anthropic-ai/claude-code
+
+      - name: Sync recent X bookmarks (pinned x-mcp)
+        if: inputs.dry_run != true
+        continue-on-error: true
+        run: |
+          rm -rf "$RUNNER_TEMP/x-mcp"
+          git clone --quiet https://github.com/pxnz3r/x-mcp.git "$RUNNER_TEMP/x-mcp"
+          git -C "$RUNNER_TEMP/x-mcp" checkout --quiet 5bdd24148590e726d2c2e753815864eb5ab57070
+          npm --prefix "$RUNNER_TEMP/x-mcp" install --omit=dev --no-audit --no-fund --silent
+          node "$RUNNER_TEMP/x-mcp/src/cli.js" sync --pages 2 --json > /dev/null || true
+          node "$RUNNER_TEMP/x-mcp/src/cli.js" list --json --limit 40 > "$RUNNER_TEMP/bookmarks-latest.json" || true
+
+      - name: Run self-evolution and nightly review
         id: evo
         run: |
           FLAG=""
@@ -50,20 +67,27 @@ jobs:
           fi
           SUMMARY=$(node scripts/factory/evolve.mjs $FLAG)
           echo "$SUMMARY"
+          if [ -s "$RUNNER_TEMP/bookmarks-latest.json" ]; then
+            REVIEW_BOOKMARKS_JSON="$RUNNER_TEMP/bookmarks-latest.json" node scripts/factory/review-day.mjs $FLAG
+          else
+            node scripts/factory/review-day.mjs $FLAG
+          fi
           {
             echo "summary<<EOF"
             echo "$SUMMARY"
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 
-      - name: Commit updated weights & ledger
-        if: inputs.dry_run != true
+      - name: Commit updated weights, plans, and reviews
+        if: always() && inputs.dry_run != true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/analytics/
+          if [ -e content/analytics ]; then
+            git add content/analytics
+          fi
           if ! git diff --cached --quiet; then
-            git commit -m "chore(analytics): evolve factory weights"
+            git commit -m "chore(analytics): nightly evolve and daily review"
             git pull --rebase origin main
             git push
           fi

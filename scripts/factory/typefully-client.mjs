@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { zonedToUtc } from "../lib/schedule.mjs";
 
 const API_BASE = "https://api.typefully.com/v2";
 const DEFAULT_SOCIAL_SET = "364514";
@@ -116,6 +117,41 @@ export async function nextOptimalSlot({
   return "next-free-slot";
 }
 
+export async function listScheduledTimes(socialSetId = DEFAULT_SOCIAL_SET) {
+  const scheduled = await listDrafts({ status: "scheduled", socialSetId });
+  return scheduled
+    .map((d) => new Date(d.scheduled_date || 0).getTime())
+    .filter((t) => Number.isFinite(t) && t > 0)
+    .sort((a, b) => a - b);
+}
+
+/**
+ * Pick a UTC ISO slot on `date` near `hourToronto` (`:12`) that respects `minGapHours`
+ * away from every timestamp in `scheduledMs`, shifting within +-2h in [7..22] Toronto.
+ */
+export function pickPlanSlot({
+  date,
+  hourToronto,
+  minGapHours = 2,
+  scheduledMs = [],
+  now = new Date(),
+} = {}) {
+  const minGapMs = minGapHours * 3600 * 1000;
+  const minFutureMs = now.getTime() + 10 * 60 * 1000;
+  for (const offset of [0, 1, -1, 2, -2]) {
+    const h = Number(hourToronto) + offset;
+    if (h < 7 || h > 22) continue;
+    const hh = String(h).padStart(2, "0");
+    const slot = zonedToUtc(date, `${hh}:12`);
+    const t = slot.getTime();
+    if (!Number.isFinite(t) || t <= minFutureMs) continue;
+    if (scheduledMs.every((occ) => Math.abs(occ - t) >= minGapMs)) {
+      return slot.toISOString();
+    }
+  }
+  return null;
+}
+
 export async function ensureTag(tagName, socialSetId = DEFAULT_SOCIAL_SET) {
   const existing = await apiJson("GET", `/social-sets/${socialSetId}/tags?limit=50`);
   if (existing.results?.some((t) => t.slug === tagName || t.name === tagName)) return tagName;
@@ -127,6 +163,7 @@ export async function createScheduledPost({
   xPosts,
   substackNote = null,
   mediaIds = [],
+  substackMediaIds = mediaIds.slice(0, 1),
   quotePostUrl = null,
   replyToUrl = null,
   title = null,
@@ -152,7 +189,7 @@ export async function createScheduledPost({
   if (substackNote) {
     platforms.substack = {
       enabled: true,
-      posts: [{ text: substackNote, ...(mediaIds.length > 0 ? { media_ids: [mediaIds[0]] } : {}) }],
+      posts: [{ text: substackNote, ...(substackMediaIds.length > 0 ? { media_ids: substackMediaIds.slice(0, 1) } : {}) }],
     };
   }
 
