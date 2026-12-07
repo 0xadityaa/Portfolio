@@ -1,15 +1,15 @@
 ---
-title: 'Is It Retrieval or Generation?'
-socialTitle: "Before you tune your RAG: 33 failures lacked the answer, 34 had it in context"
-publishedAt: '2027-01-25'
+title: Is It Retrieval or Generation?
+socialTitle: 'Before you tune your RAG: 33 failures lacked the answer, 34 had it in context'
+publishedAt: '2027-01-13T14:00:00Z'
 summary: >-
-  A small RAG pipeline's 67 wrong answers split 33 retrieval misses to 34 generation misses, once an AI model read the 75 the grader flagged.
+  A small RAG pipeline's 67 wrong answers split 33 retrieval misses to 34
+  generation misses, once an AI model read the 75 the grader flagged.
 tags:
   - ai
   - rag
   - retrieval
   - evals
-draft: true
 ---
 
 A small local RAG pipeline answered 200 questions, and **67 of its answers were wrong: 33 never had the answer in the context, and 34 had it sitting right there.** Neither "fix retrieval" nor "get a better model" is the obvious first move, because whichever you pick, you leave about half the failures where they were.
