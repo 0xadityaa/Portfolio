@@ -1,15 +1,17 @@
 ---
-title: 'Do You Need a Reranker?'
-socialTitle: "Your RAG reranker tied plain rank fusion at 92.4% recall for 15 times the latency"
-publishedAt: '2026-12-24'
+title: Do You Need a Reranker?
+socialTitle: >-
+  Your RAG reranker tied plain rank fusion at 92.4% recall for 15 times the
+  latency
+publishedAt: '2026-12-21T14:00:00Z'
 summary: >-
-  At 2,000 tokens, BM25 plus a cross-encoder scores 92.4%, the same as RRF fusion, at 14.6 times the latency. It pays off at 1,000 tokens or fewer.
+  At 2,000 tokens, BM25 plus a cross-encoder scores 92.4%, the same as RRF
+  fusion, at 14.6 times the latency. It pays off at 1,000 tokens or fewer.
 tags:
   - ai
   - rag
   - retrieval
   - evals
-draft: true
 ---
 
 I ran two retrieval pipelines on the same 1,675 questions, and both scored 92.4% recall. One was BM25 plus a cross-encoder reranker. The other was reciprocal rank fusion of BM25 and an embedding model, with no reranker. The reranker pipeline took 862 ms per query, and fusion took 59.
