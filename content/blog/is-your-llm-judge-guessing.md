@@ -1,14 +1,16 @@
 ---
 title: Is Your LLM Judge Guessing?
-socialTitle: "If a small LLM grades your evals, it may be picking a slot: 825 of 825 picks were A"
-publishedAt: '2027-01-04'
+socialTitle: >-
+  If a small LLM grades your evals, it may be picking a slot: 825 of 825 picks
+  were A
+publishedAt: '2026-12-14T14:00:00Z'
 summary: >-
-  A 0.5B judge picked answer A on all 825 MT-Bench pairs, in both orders. Subtracting the two orders lifts agreement with humans from 51% to 63%.
+  A 0.5B judge picked answer A on all 825 MT-Bench pairs, in both orders.
+  Subtracting the two orders lifts agreement with humans from 51% to 63%.
 tags:
   - ai
   - evals
   - llm
-draft: true
 ---
 
 Qwen2.5-0.5B picked answer A on 825 of 825 MT-Bench pairs. Then I swapped the two answers and it picked A on 825 of 825 again.
