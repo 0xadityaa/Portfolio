@@ -15,11 +15,11 @@ devto_url: 'https://dev.to/0xadityaa/your-mcp-servers-eat-24000-tokens-before-yo
 crosspost_issue: 'https://github.com/0xadityaa/Portfolio/issues/143'
 ---
 
-Back when I wrote [What Exactly Is MCP?](/blog/what-exactly-is-mcp), I tossed in one casual line about how connecting ten servers makes your model burn tokens reading tool menus. I never actually measured it.
+**Ten MCP servers add 23,895 tokens to every request before you've typed a word.** Tool definitions are a fixed tax on every turn, and past a handful of servers they are almost the entire prompt you send. Next to a normal 2,000-token prompt, ten servers make up 92% of the input.
 
-Recently I got curious enough to stop guessing. I booted up eleven popular MCP servers on my laptop, asked each one for its tool list, and counted the tokens.
+I booted up eleven popular MCP servers on my laptop, asked each one for its tool list, and counted the tokens: 146 tools and 24,395 tokens, with ten of the servers accounting for the 23,895. `chrome-devtools` alone is 6,751 tokens, while `fetch` is 296.
 
-**Ten MCP servers add 23,895 tokens to every single request before you've typed a single word.** Tool definitions are a quiet fixed tax on every turn, and past a handful of servers, they're almost the entire prompt you're sending.
+Back when I wrote [What Exactly Is MCP?](/blog/what-exactly-is-mcp), I tossed in one casual line about how connecting ten servers makes your model burn tokens reading tool menus. I never measured it, so this post does.
 
 ## The short version
 

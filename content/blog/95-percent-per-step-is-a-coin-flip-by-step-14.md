@@ -16,11 +16,9 @@ devto_url: >-
   https://dev.to/0xadityaa/your-95-reliable-agent-fails-half-its-14-step-tasks-3d3i
 ---
 
-Suppose you built an AI agent and tested every individual tool call. It gets the step right 95% of the time. You'd ship it, right?
+**A tool call that works 95% of the time sounds shippable, but chain 14 of them and the run finishes cleanly only 49% of the time.** That is a coin flip, and the math is one line: $$0.95^{14}$$. Test every tool call on its own and each one looks fine, yet if your agent chains ten or more of them, compounding probability is already eating your reliability.
 
-Now ask that exact same agent to run a 14-step workflow without tripping once. Your 95% agent finishes cleanly **49% of the time**. That is a coin flip.
-
-The math is one line: $$0.95^{14}$$. If your agent chains ten or more tool calls, compounding probability is already eating your reliability.
+Retries, checkpoints and idempotency keys are the fixes, and the short version below has the numbers: two retries lifted a 20-step run from 35.5% to 99.8%, and checkpoints every 5 steps finished 100.0% of transient runs.
 
 Back in [Do You Really Need Agents?](/blog/do-you-really-need-agents), I admitted I hadn't put hard numbers on error rates. This is the partial sequel, on reliability only. I wrote a [seeded simulation](https://github.com/0xadityaa/Portfolio/blob/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14/simulate.py) of a multi-step task and tested five ways to survive failures. It is a simulation, not a live benchmark of a real LLM.
 
@@ -63,7 +61,7 @@ Only if the failure is the kind that disappears when you try again (a flaky netw
 | Restart from step 1 (capped) | 0.888 | 37.4 |
 | Checkpoint every 5 (capped) | 1.000 | 23.4 |
 
-Read the last column: *model calls per completed task*. "No retries" looks lean until you notice that 64.5% of runs burn tokens and die partway through, so you pay 36.1 calls for every task that finishes.
+The last column is *model calls per completed task*. "No retries" looks lean until you notice that 64.5% of runs burn tokens and die partway through, so you pay 36.1 calls for every task that finishes.
 
 The transient retry row looks like magic at 99.8%. Once half the failures are *persistent*, success drops to 60.4%. A persistent failure is a tool returning the same error three times in a row: a bad argument, a missing permission, a changed page layout. Retrying it pays to watch the same crash three times.
 

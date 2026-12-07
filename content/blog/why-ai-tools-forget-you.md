@@ -15,11 +15,11 @@ devto_url: 'https://dev.to/0xadityaa/why-does-every-ai-tool-forget-you-3i26'
 crosspost_issue: 'https://github.com/0xadityaa/Portfolio/issues/122'
 ---
 
-This drove me nuts for months. I spend ten minutes telling Claude Code how my repo is structured and why I avoid a certain pattern. The next morning I open Cursor and explain it all again. Then I tab over to ChatGPT for a sanity check and paste the same paragraph a third time.
+**A language model doesn't remember anything. Every "memory" feature you've seen is an app pasting text into your prompt right before the model sees it.**
 
-These models can write distributed systems and debug race conditions. So why do they have the memory of a goldfish?
+That makes memory quality a search problem. I tested four ways to pick which saved notes to paste, on 1,536 benchmark questions. Fusing keyword search and meaning search found the right note 79.5% of the time, with 40x fewer tokens than pasting everything.
 
-So I went digging. **A language model doesn't remember anything. Every "memory" feature you've seen is an app pasting text into your prompt right before the model sees it.**
+This drove me nuts for months. I spend ten minutes telling Claude Code how my repo is structured and why I avoid a certain pattern. The next morning I open Cursor and explain it all again. Then I tab over to ChatGPT for a sanity check and paste the same paragraph a third time. These models can write distributed systems and debug race conditions, so why do they have the memory of a goldfish? I went digging.
 
 ## The short version
 

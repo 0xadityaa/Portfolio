@@ -15,7 +15,7 @@ devto_url: 'https://dev.to/0xadityaa/what-does-4-bit-really-cost-1165'
 crosspost_issue: 'https://github.com/0xadityaa/Portfolio/issues/167'
 ---
 
-I rounded a small model to 4 bits and its perplexity went from 17 to 10,816,108. I changed one setting and the same four bits cost 19%. Which setting?
+I rounded a small model to 4 bits and its perplexity went from 17 to 10,816,108. I changed one setting, group size, and the same four bits cost 19%.
 
 On 14 November 2026, I rounded every weight in Qwen2.5-0.5B's transformer blocks to the nearest 4-bit step, with no calibration and no tricks. Perplexity is how surprised a model is by real text, and lower is better. With one scale for each whole matrix, it went from 17 to ten million. With one scale for every 128 weights, it landed at 20.5. The setting is how many weights share a scale.
 

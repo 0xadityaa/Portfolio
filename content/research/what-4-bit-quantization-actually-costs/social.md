@@ -1,78 +1,50 @@
-## Thread
+## Card
+Hero "37.0 GiB" in #D97757 next to "131.4 GiB" in #FAF9F5 on #30302E, no title text, with the two small captions "Llama 3.1 70B at int4, groups of 128" and "at fp16", and a dashed line at 48 GB. Reuse public/images/blog/weight-memory-vs-cards.svg if it fits.
 
-4-bit saves up to 72% of weight memory. 1% of input channels carry 38% of the error.
+## Launch thread
+If you want a 70B model on one 48 GB card, 4-bit is what makes it fit: 37.0 GiB of weights against 131.4 at fp16. It leaves room for about 18k tokens of context for a single user, and the quality bill depends on one setting.
 
-I rounded Qwen2.5-0.5B with plain rounding: perplexity 10,816,108 with one scale per matrix, 20.5 with one per 128 weights. Where the damage lands ↓
-
-[image: /images/blog/weight-memory-vs-cards.svg]
+[image: card]
 ---
-Same 4 bits, same model, plain rounding. One thing changes: how many weights share a scale.
-
-→ one scale per 128 weights: perplexity 20.5
-→ one scale per matrix: 10,816,108
-→ unquantized: 17.2
+I rounded Qwen2.5-0.5B to 4 bits with no calibration and no tricks. With one scale for each whole matrix, perplexity went from 17.17 to 10,816,108. With one scale per 128 weights, it landed at 20.49, a 19.4% cost. The setting is group size.
 ---
-I guessed the top 1% of weights would carry 5% to 15% of the error. They carry 1% to 2%.
-
-They hurt by stretching the range. Keep them exact, pick the range from the rest: per-tensor int4 weight error falls from 69.4% to 10.8%.
+Memory saved is 64% to 72% on 8B to 70B models, not 75%, because each group of 128 weights also stores a 16-bit scale and a zero point. That makes int4 4.16 bits per weight, with the embeddings and output head kept in fp16.
 ---
-What concentrates the damage is activations. At int4 with groups of 128, the 1% of input channels with the largest activations carry about 38% of the error that reaches the output. Spread evenly, it would be 1%.
-
-That's the gap GPTQ and AWQ go after.
+The big weights are not where the damage lives. The top 1% by magnitude carried 2.19% of the error at groups of 128. The 1% of input channels with the largest activations carried 38.4%. That is the gap GPTQ and AWQ go after.
 ---
-If it fits at int8, run int8 (+0.1% perplexity on the 0.5B model). If it only fits at 4 bits, use groups of 128, never one scale per matrix, and compare answers on your own prompts.
+Pick the largest model that fits your card at int4 with real KV room, take int8 if it fits (+0.1% perplexity here), never accept per-tensor 4-bit, then run your own prompts through both and compare.
 
-Full post: <BLOG_URL>
+## Link reply
+The memory table for four models, the group-size experiment and what I did not test: <BLOG_URL>
 Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/what-4-bit-quantization-actually-costs
 
-## Singles
+## Long post (for when X Premium is active)
+A 70B model at int4 fits a 48 GB card, but whether 4 bits is nearly free or ruinous depends on group size.
 
-Half the bits, 17x the error.
+I computed weight memory from four real config.json files, then rounded every weight in Qwen2.5-0.5B's transformer blocks to the nearest 4-bit step with no calibration and measured perplexity.
 
-Groups of 128, Qwen2.5-0.5B: int8 weight error 0.64%, int4 10.79%. Perplexity +0.1% against +19.4%.
+What I found:
+→ Llama 3.1 70B: 131.4 GiB at fp16, 37.0 GiB at int4 with groups of 128, 5.7 GiB left on a 48 GB card, about 18k tokens of KV cache for one user
+→ Int4 shrinks 8B to 70B weights by 64% to 72%, not 75%
+→ Perplexity 17.17 baseline: 10,816,108 with one scale per matrix, 31.76 per channel, 20.49 per 128 weights (+19.4%). Int8 cost 0.1%
+→ 1% of input channels carry about 38% of the error that reaches the output
 
-Going from 8 to 4 bits is not a 2x step.
----
-"4-bit makes a model 4x smaller" is wrong. I counted from real configs: int4 with groups of 128 saves 64% on Llama 3.1 8B and 72% on Llama 3.1 70B.
+I guessed the top 1% of weights by size would carry 5% to 15% of the error. They carried 1% to 2%.
 
-Scales and fp16 embeddings eat the rest.
----
-Llama 3.1 70B at int4 is 37.0 GiB, down from 131.4. It fits a 48 GB card.
+Limits: I never ran GPTQ or AWQ, so their numbers come from the papers. Perplexity here is one run on 8,184 tokens, and the card table is arithmetic, not a serving test. To check yours, run your own prompts through the full and the quantized model and compare answers pair by pair.
 
-With a 2 GiB reserve that leaves 5.7 GiB: about 18k tokens of fp16 KV cache for one user. The weights fit. One long conversation barely does.
----
-One scale per matrix: perplexity 10,816,108. One scale per 128 weights: 20.5.
+## X Article
+Title: What 4-Bit Quantization Really Costs
+Host post: If you size a model to your GPU, one 4-bit setting decides whether you get a model or noise.
+Here is the memory table for four models, the group-size experiment and what the top 1% of channels do.
 
-Same model, same 4 bits. At int8 the same three granularity choices sit within 3.4%.
-
-Granularity decides everything at 4 bits.
----
-Myth: 4-bit breaks the biggest weights.
-
-On Qwen2.5-0.5B the top 1% of weights carry 1.07% of the error per-tensor, 2.19% at g128. The 1% of input channels with the largest activations carry about 38%.
-
-Protect what the activations multiply.
-
-## Link post
-
-4-bit weights save up to 72% of memory, and 1% of input channels carry about 38% of the error.
-
-Group size decides whether 4-bit gives you a model or noise: I measured perplexity 20.5 against 10,816,108 on the same model.
-
-<BLOG_URL>
-
-[image: /images/blog/weight-memory-vs-cards.svg]
-
-## Question
-
-What group size is your 4-bit setup running, and did you ever compare it against int8 on your own prompts?
+## Follow-ups
+1. (+7 days) "4-bit is basically free on big models." The papers agree: GPTQ's 175B result sits within 0.03 perplexity of fp16. It is the small model that pays: mine lost 19%, and GPTQ's 125M loses 3.5 points where the 175B loses 0.03. It also says little about long context or your own data.
+2. (+14 days) The rule: a 70B at int4 fits a 48 GB card, but with only 5.7 GiB left it holds about 18k tokens for one user. A 32B at int4 fits 24 GB with about 10k. Size the model to the card first, then test quality on your own task.
 
 ## Substack Note
+I rounded a small model to 4 bits, with no calibration and no tricks, and its perplexity went from 17 to 10,816,108. Then I changed one setting and the same four bits cost 19%. The setting is how many weights share a scale.
 
-10,816,108. That's the perplexity of Qwen2.5-0.5B after I rounded every weight in its transformer blocks to 4 bits, with one scale for each whole matrix. Give every 128 weights their own scale instead, same four bits, and it's 20.5. The unquantized model scores 17.2.
+The memory side is simpler. A 70B model needs 131.4 GiB at fp16 and 37.0 GiB at int4 with groups of 128, so it fits a 48 GB card with room for about 18k tokens of context for one user. Weights shrink 64% to 72%, not 75%, because every group stores its own scale.
 
-I guessed the biggest 1% of weights would carry 5% to 15% of the error. They carry 1% to 2%. What does concentrate it is activations: 1% of input channels carry about 38% of the error that reaches the output. That's the gap GPTQ and AWQ exist to close.
-
-The memory side is kinder. Llama 3.1 70B drops from 131.4 GiB to 37.0 GiB at int4 with groups of 128 and fits a 48 GB card, with room for about 18k tokens of KV cache for one user.
-
-<BLOG_URL>
+If you squeeze a model onto a card, check the group size, and test your own prompts against the full-precision version. The post has the memory table, the experiment and what I did not run: <BLOG_URL>

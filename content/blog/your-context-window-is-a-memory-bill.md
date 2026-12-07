@@ -14,15 +14,11 @@ crosspost_issue: 'https://github.com/0xadityaa/Portfolio/issues/147'
 devto_url: 'https://dev.to/0xadityaa/what-does-context-really-cost-1kek'
 ---
 
-Here is a number I did not expect: if one user pastes a 128k-token prompt into Llama 3.1 8B, that single request eats **16 GiB of GPU memory**. The entire Llama 3.1 8B model only weighs **15.0 GiB**.
+**One user pasting a 128k-token prompt into Llama 3.1 8B uses 16 GiB of GPU memory, and the whole model weighs only 15.0 GiB.** When you self-host a long-context model, KV cache memory, not model weights, caps your concurrency. An 80 GB card fits 119 users at 4k tokens and only 3 at 128k, and grouped-query attention is the main reason long context is affordable at all.
 
-One person pasting a codebase takes more VRAM than the network itself.
-
-Try a thought experiment (I haven't run it on a real GPU, it's config arithmetic). Suppose you rent an 80 GB H100 to self-host Llama 3.1 8B. That card has 74.5 GiB, because 80 GB is decimal. You load the weights, see 15.0 GiB used and about 59.5 GiB free, and think you have headroom. Then users start pasting 128k-token repos at 16 GiB each. Users 1, 2 and 3 fit, using 48 GiB and leaving about 11.5. User 4 needs 16, and you get an out-of-memory error. You didn't run out of compute. You ran out of memory.
+Suppose you rent an 80 GB H100 to self-host Llama 3.1 8B. That card has 74.5 GiB, because 80 GB is decimal. You load the weights, see 15.0 GiB used and about 59.5 GiB free, and think you have headroom. Then users start pasting 128k-token repos at 16 GiB each. Users 1, 2 and 3 fit, using 48 GiB and leaving about 11.5. User 4 needs 16, and you get an out-of-memory error. You didn't run out of compute. You ran out of memory.
 
 In [How Do LLMs Read Text?](/blog/how-llms-process-text), I broke down what a token is. This is the sequel about what a token costs to *keep alive* in GPU memory. I wrote [a script](https://github.com/0xadityaa/Portfolio/blob/main/content/research/your-context-window-is-a-memory-bill/kv_cache.py) that reads real Hugging Face `config.json` files and does the VRAM arithmetic.
-
-**When you self-host a long-context model, KV cache memory, not model weights, caps your concurrency. A handful of 128k users outweighs the whole model, and grouped-query attention is the main reason long context is affordable at all.**
 
 ## The short version
 
@@ -70,7 +66,7 @@ I took [80 GB from NVIDIA's H100 SXM spec](https://www.nvidia.com/en-us/data-cen
 | Llama 3.1 8B | 119 | 14 | 3 | 0 |
 | Llama 2 7B (no GQA to begin with) | 30 | 3 | 0 | 0 |
 
-(Quick note: Llama 2 was trained for 4k context and Mistral's config lists 32k, so their longer columns are hypothetical what-ifs.)
+(Quick note: these are config arithmetic, not a run on a real GPU. Llama 2 was trained for 4k context and Mistral's config lists 32k, so their longer columns are hypothetical what-ifs.)
 
 Going from 4k to 128k tokens cuts concurrency by 34x to 41x on the same GPU, model and server code. The only variable is how much text each person pastes.
 

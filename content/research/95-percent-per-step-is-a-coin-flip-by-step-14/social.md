@@ -1,84 +1,50 @@
-## Thread
+## Card
+Hero "49%" in #D97757 on #30302E, no title text, with the caption "95% per step, 14 steps, run finishes cleanly" and a second small line in #FAF9F5: "0.95^14". Reuse public/images/blog/success-vs-steps-compounding.svg if it fits.
 
-A 95%-reliable agent fails half its 14-step tasks.
+## Launch thread
+If your agent chains 14 tool calls that each work 95% of the time, the run finishes cleanly 49% of the time. Reliability compounds as 0.95^14, and an agent that passes every per-call test can still fail half its runs.
 
-0.95^14 = 0.49. Per-step reliability compounds, so a model you'd happily call reliable finishes a long job about as often as a coin lands heads.
-
-[image: /images/blog/success-vs-steps-compounding.svg]
+[image: card]
 ---
-Retries, 20 steps at 95% per step:
-
-→ no retries: 35.5% finish
-→ retry twice, transient errors: 99.8%
-→ retry twice, half persistent: 60.4%
-
-A wrong parameter or a missing permission returns the same error every time.
+The coin-flip point is ln 0.5 / ln p steps: 6.6 steps at 90% per step, 13.5 at 95%, 69 at 99%. Even a 99% agent is down to two-in-three odds by step 40.
 ---
-Checkpoint every 5 steps and resume, under the same 3n call cap as restarting from step 1:
-
-→ 20 steps: 100.0% vs 88.8% finish
-→ 40 steps: 100.0% vs 57.8%
-→ calls per success at 20 steps: 23.4 vs 37.4
+Retries only help when failures are transient. In my simulation, two retries lifted a 20-step run at 95% per step from 35.5% to 99.8%. Make half the failures persistent and it falls back to 60.4%.
 ---
-Retrying a step with a side effect can run it twice. With half of failures as timeouts where the action landed, 41.1% of 20-step runs at 95% did something twice. At 90% and 40 steps: 88.0%. Idempotency keys took duplicates to 0.
+Checkpoints every 5 steps finished 100.0% of the transient runs, against 88.8% for restarting from step 1. A 99% agent with no retries finished 81.7%. Checkpointing the 95% agent beat raising it to 99%.
 ---
-Work out p^n with the per-step success you honestly believe. Under 90%, skip the prompt rewrite: checkpoint, key every side-effect tool, retry only errors you can show are transient.
+If your agent sends emails or charges cards, blind retries fire the action twice: 41.1% of 20-step runs at 95% per step had at least one duplicate. Idempotency keys dropped it to zero. Put the guard in the tool, not the prompt.
 
-Full post: <BLOG_URL>
+## Link reply
+The simulation of five recovery strategies and where it stops matching real agents: <BLOG_URL>
 Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14
 
-## Singles
+## Long post (for when X Premium is active)
+A 95% reliable agent fails about half of its 14-step runs, and prompt tuning is the expensive way to fix it.
 
-A 95%-per-step agent hits a coin flip at step 13.5.
+Reliability compounds: 0.95^14 is 49%. I wrote a seeded simulation, 20,000 tasks per setting, to see which recovery strategy buys the most. No real LLM was used.
 
-At 90% it's step 6.6. At 99% it's step 69.
+What I found:
+→ 50% success arrives at step 7 for 90% per step, step 14 for 95%, step 69 for 99%
+→ Two retries lifted a 20-step run at 95% per step from 35.5% to 99.8% when failures were transient, and only to 60.4% when half were persistent
+→ Checkpoints every 5 steps finished 100.0% of transient runs. A 99% agent with no retries finished 81.7%
+→ With half the failures as post-action timeouts, 41.1% of runs fired a side effect twice. Idempotency keys cut that to zero
 
-Past that point, a longer loop mostly adds ways to fail.
----
-Two retries took a 20-step run at 95% per step from 35.5% to 99.8%.
+The strongest objection is that real steps are not independent coin flips: models often notice a bad output and self-correct, which flattens the curve. Silent failures are the other gap, since retries and checkpoints only catch failures you detect.
 
-Make half the errors persistent and the same retries reach only 60.4%.
+To check yours, compute p^n with the per-step accuracy you see in production. If it is under 90%, stop editing the prompt and add checkpoints.
 
-Whether an error can change matters more than how many retries you allow.
----
-A 99% agent with no retries finishes 20 steps 81.7% of the time.
+## X Article
+Title: Why 95% Per Step Fails Half
+Host post: If your agent chains 14 tool calls at 95% each, it finishes cleanly 49% of the time.
+Here is the compounding math, five recovery strategies simulated, and why checkpoints beat prompt tuning.
 
-A 95% agent that resumes from a checkpoint: 100.0%, when failures are transient.
-
-Structure beat prompt work, and by a wide margin.
----
-Retrying on timeout looks safe until the action already landed.
-
-In simulation, 41.1% of 20-step runs at 95% per step did something twice. At 90% and 40 steps: 88.0%, or 2.16 duplicates per run.
-
-With idempotency keys: 0.
----
-40 steps at 90% per step, model calls per finished task:
-
-No retries: 672.6
-Restart from step 1: 894.7
-Checkpoint every 5: 55.5
-
-Most of the spend in the first two goes to runs that never finish.
-
-## Link post
-
-A 95%-per-step agent finishes a 14-step task 49% of the time. When failures are transient, checkpoints and idempotency keys buy back more than a better prompt.
-
-<BLOG_URL>
-
-[image: /images/blog/success-vs-steps-compounding.svg]
-
-## Question
-
-How many steps does your longest agent run take, and what's the per-step success rate when you actually measure it?
+## Follow-ups
+1. (+7 days) "Models self-correct, so the curve is flatter." Often true, and METR shows recovery improving, but its 80% reliability horizons are still 4 to 6 times shorter than its 50% ones. Recovery works when a test fails loudly and helps much less when the mistake is silent.
+2. (+14 days) The rule: if your agent sends emails or charges cards, retrying on timeout is not safe until the tool takes an idempotency key. In my 20-step simulation at 95% per step, 41.1% of runs did something twice without one. With keys, zero.
 
 ## Substack Note
+You test every tool call your agent makes and each one works 95% of the time, so you ship it. Chain 14 of them and the run finishes cleanly 49% of the time. That is 0.95 to the power 14.
 
-A 95%-per-step agent finishes a 14-step job only 49% of the time. That's 0.95 to the power of 14, from a model you'd happily call reliable.
+I simulated five ways to survive failures. Two retries lifted a 20-step run from 35.5% to 99.8%, but only when failures were transient. Checkpoints every 5 steps finished 100.0% of those runs, and a 99% agent with no retries finished 81.7%.
 
-A seeded simulation shows what buys the other half back. Two retries per step lift a 20-step run from 35.5% to 99.8%, but only when failures are transient. With half of them persistent, it's 60.4%. Checkpointing every 5 steps finished 100.0% of runs, against 88.8% for restarting from step 1 under the same call cap. Retrying a step with a side effect did it twice in 41.1% of runs, until idempotency keys went in.
-
-No real LLM ran, and real agents recover from mistakes better than independent coin flips would. The post covers where that breaks:
-
-<BLOG_URL>
+If your agent can send an email or charge a card, retries need idempotency keys: without them 41.1% of my simulated 20-step runs did something twice. The post has the simulation, the numbers and where it stops matching real agents: <BLOG_URL>

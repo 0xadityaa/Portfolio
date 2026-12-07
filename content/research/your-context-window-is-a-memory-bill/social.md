@@ -1,111 +1,50 @@
-## Hook
+## Card
+Hero "16 GiB" in #D97757 next to "15.0 GiB" in #FAF9F5 on #30302E, no title text, with the two small captions "one 128k-token user, KV cache" and "Llama 3.1 8B weights, fp16". Reuse public/images/blog/kv-cache-vs-weights.svg if it fits.
 
-One long prompt eats more GPU than the model.
+## Launch thread
+If you self-host an LLM, long context will cap your users before the model does. One 128k-token prompt on Llama 3.1 8B takes 16 GiB of GPU memory, and the model itself is 15.0 GiB. An 80 GB H100 fits 119 users at 4k tokens and 3 at 128k.
 
-16 GiB: KV cache for one user at 128k tokens
-15.0 GiB: Llama 3.1 8B's weights
-3 users fit on an 80 GB card at 128k. 119 fit at 4k.
-
-What context cap are you running?
-
-[image: public/images/blog/kv-cache-vs-weights.svg]
-
-## Thread
-
-One long prompt eats more GPU than the model.
-
-On Llama 3.1 8B, one user at 128k tokens needs 16 GiB of KV cache. The weights are 15.0 GiB. The numbers come from the real config.json files (arithmetic, no inference run). Here's what it does to one card ↓
+[image: card]
 ---
-Same model, same 80 GB card:
-
-→ 119 users at 4k tokens
-→ 14 users at 32k
-→ 3 users at 128k
-
-The weights are paid once. The cache is paid per user, and it grows with what each person pastes.
+The memory is the KV cache, the keys and values every layer keeps for every token already read. Llama 3.1 8B needs 128 KiB per token. You pay for the weights once. You pay for the cache per user, times how much each one pasted.
 ---
-Where the 16 GiB comes from:
-
-2 x layers x kv_heads x head_dim x 2 bytes
-
-Llama 3.1 8B: 128 KiB per token. x 131,072 tokens = 16 GiB, for one person.
-
-Qwen2.5 7B keeps 56 KiB per token. One 128k user is 7 GiB, and 8 fit.
+The formula: 2 x layers x KV heads x head dim x bytes per value. To check it, I plugged in OPT-13B and got 800 KiB per token, the same figure the PagedAttention paper reports. All the inputs are in each model's config.json.
 ---
-Why isn't it worse? Grouped-query attention.
-
-Llama 3.1 8B shares 8 KV heads across 32 query heads. Without that, one 128k user needs 64 GiB and none fit.
-
-On the 70B it's 8x: 40 GiB per user as shipped, 320 GiB without.
+Going from 4k to 128k tokens cuts concurrency 34x to 41x on the same GPU, model and server code. Grouped-query attention is why it is not worse: it shrinks the cache 4x on Llama 3.1 8B and 8x on the 70B. Without it, one 128k user would need 64 GiB.
 ---
-The strongest objection: it's arithmetic, not a benchmark.
+Size for the KV cache first and add the weights second. Take bytes per token from config.json, multiply by your max context and peak concurrent users, and cap max context before you rent the GPU.
 
-An fp8 cache halves it (7 users at 128k, not 3). Prefix caching shares common prompts. Activations and framework overhead aren't subtracted either.
+## Link reply
+The config arithmetic for six open models, the 80 GB user counts and where it stops applying: <BLOG_URL>
+Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/your-context-window-is-a-memory-bill
 
-Those discount the bill. They don't remove it.
----
-Want the KV cache calculator? Reply KV and it lands in your DMs.
+## Long post (for when X Premium is active)
+On a self-hosted LLM, one long prompt can use more GPU memory than the model.
 
-It reads Hugging Face config.json files and prints cache per user and how many full-length users fit on your GPUs. Standard-library Python.
----
-Rule of thumb: bytes per token x your longest context x your concurrent long users, then add the weights. That's your memory floor.
+I wrote a script that reads real Hugging Face config.json files for six open models and does the VRAM arithmetic. It is config math, not a run on a real GPU.
 
-Can't say how many hit max context at once? Cap it before you buy the card.
+What I found:
+→ Llama 3.1 8B needs 128 KiB of KV cache per token, so one 128k-token user takes 16 GiB, against 15.0 GiB of weights
+→ On an 80 GB card (74.5 GiB), 119 users fit at 4k tokens and 3 fit at 128k
+→ Grouped-query attention shrinks the cache 4x on the 8B and 8x on the 70B. Without it, one 128k user would need 64 GiB
+→ An fp8 KV cache halves it: 8 GiB per user and 7 concurrent 128k users instead of 3
 
-Full write-up, code and raw output: https://www.0xadityaa.dev/blog/your-context-window-is-a-memory-bill
+The formula checks against a published number: OPT-13B comes out at 800 KiB per token, matching the PagedAttention paper.
 
-## Singles
+Limits: I ignored activations and framework buffers, so real concurrency is a little lower. Serving engines like vLLM recover memory my table does not, and models with multi-head latent attention break the formula. To size yours, take bytes per token from config.json, multiply by max context and peak users, then add the weights.
 
-119 users at 4k tokens. 3 at 128k.
+## X Article
+Title: Context Length Is a GPU Memory Bill
+Host post: If you self-host an LLM, size the GPU for the KV cache before the weights.
+One 128k-token prompt takes 16 GiB on Llama 3.1 8B, which is more than the model. Here is the formula and the user counts for six models.
 
-Same Llama 3.1 8B, same 80 GB card, same code. The only thing that changed is how much each person pastes.
-
-Your context cap sets your capacity.
----
-Most people size a GPU for the model. Computed from config.json, the cache says otherwise:
-
-→ Llama 3.1 8B at 128k: 16 GiB per user
-→ Its weights: 15.0 GiB
-→ Qwen2.5 7B at 128k: 7 GiB per user
-
-At long context, the cache is the bigger bill.
----
-Eight users at 128k on Llama 3.1 8B is 128 GiB of KV cache.
-
-The model itself is 15.0 GiB.
-
-That's the real cost of allowing long context.
----
-Grouped-query attention cuts Llama 3.1 8B's KV cache 4x.
-
-At 128k it's still 16 GiB per user, more than the 15.0 GiB of weights.
-
-Without it, 64 GiB. A 4x saving doesn't make the cache small.
----
-Memory floor for a self-hosted LLM:
-
-2 x layers x kv_heads x head_dim x 2 bytes, per token. Times max context, times concurrent users. Add the weights.
-
-Skip that sum and the fourth long-context user finds the limit for you.
-
-## CTA
-
-KV | the KV cache calculator | https://github.com/0xadityaa/Portfolio/tree/main/content/research/your-context-window-is-a-memory-bill
-
-## Reply prompts
-
-On a post about ever-bigger context windows: the self-hosting bill is KV cache. From config.json, Llama 3.1 8B needs 16 GiB per user at 128k, more than its 15.0 GiB of weights. That's 3 users on an 80 GB card.
-On a post about grouped-query attention: Llama 3.1 8B shares 8 KV heads across 32 query heads, so 128 KiB per token instead of 512. Without it, one 128k user would need 64 GiB.
-On a post about quantization: an fp8 KV cache takes Llama 3.1 8B's 128k cost from 16 GiB to 8 GiB per user, so 7 users on 80 GB instead of 3. Weight-only quantization leaves that term alone.
+## Follow-ups
+1. (+7 days) "vLLM and paged attention fix this." They recover wasted memory: older serving stacks used only 20.4% to 38.2% of their KV memory for real token states. But paging cannot shrink the cache itself. An fp8 KV cache can, to 8 GiB per user, and that takes 3 concurrent 128k users to 7.
+2. (+14 days) The sizing rule: bytes per token from config.json, times max context, times peak concurrent users, then add the weights. For Llama 3.1 8B that is 128 KiB per token, 16 GiB at 128k, and 3 users on an 80 GB card.
 
 ## Substack Note
+I wanted to know how many users one GPU really serves when they paste long prompts. So I wrote a script that reads real Hugging Face configs and does the memory arithmetic. No GPU run, just config math.
 
-One user pasting 128k tokens into Llama 3.1 8B needs 16 GiB of GPU memory for the cache alone. The model's weights are 15.0 GiB.
+For Llama 3.1 8B, the KV cache costs 128 KiB per token. One user pasting 128k tokens takes 16 GiB, and the model weighs 15.0 GiB. On an 80 GB H100, that is 119 users at 4k tokens and 3 at 128k. Grouped-query attention is the reason it is not worse: without it, one user would need 64 GiB.
 
-That's the KV cache: the keys and values a server saves for every token it has already read, so it doesn't recompute them. Llama 3.1 8B keeps 128 KiB per token. The weights are paid once. The cache is paid per user. On one 80 GB card that's 119 users at 4k tokens and 3 at 128k, same model, same card.
-
-Grouped-query attention is why it isn't worse. Llama 3.1 8B shares 8 key/value heads across 32 query heads, so without it one 128k user would need 64 GiB.
-
-This is arithmetic from real config files, not a benchmark. No GPU run happened, and fp8 cache and prefix sharing move the numbers. The table and the caveats are in the post.
-
-https://www.0xadityaa.dev/blog/your-context-window-is-a-memory-bill
+If you self-host, size for the cache first and the weights second, and cap max context before you rent the card. The post has the formula, six models and the limits of config arithmetic: <BLOG_URL>

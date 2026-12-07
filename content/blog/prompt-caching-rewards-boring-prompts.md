@@ -13,9 +13,9 @@ tags:
 devto_url: 'https://dev.to/0xadityaa/does-prompt-caching-always-save-h1m'
 crosspost_issue: 'https://github.com/0xadityaa/Portfolio/issues/166'
 ---
-Prompt caching cut my simulated input bill by 87.7%. At one request an hour, the same cache made the bill 14.1% bigger.
+**A 5-minute prompt cache costs 14.1% more than no cache when a prompt gets one request an hour.** At steady traffic the same cache cuts the input bill 87.7%, so the discount you are counting on may never arrive. Both numbers come from a cost model with Claude Sonnet 5.5 prices.
 
-So which side of that line are you on? If a prompt of yours gets a few requests an hour, or has the time stamped at the top, the discount you're counting on may never arrive.
+Two things decide which side you land on: how often requests arrive, and where the timestamp sits in your prompt. A 5-minute cache only beats no cache above 2.8 requests an hour, and a timestamp and user name at the top left 35.7% of my sample cacheable, against 98.4% once I moved them to the bottom.
 
 In my [earlier post](/blog/every-mcp-server-taxes-every-prompt) I leaned on caching as the answer to a big tool list. This time I wanted to know how far that answer goes. Here is the claim: **caching is the biggest price lever most LLM apps leave on the table, and you only get it if you control two things: the order of your prompt and how often traffic arrives.**
 

@@ -1,117 +1,51 @@
-## Hook
+## Card
+Hero "26%" in #D97757 on #30302E, no title text, with the caption "of 100-example evals scored the truly better prompt lower" and a second small line in #FAF9F5: "true gain: +3 points". Reuse public/images/blog/eval-ci-band-n100.svg if it fits.
 
-Your 100-example eval is lying about that 3-point win.
+## Launch thread
+If your 100-example eval says the new prompt is 3 points better, you cannot tell that from luck. In 5,000 simulated runs where it truly was 3 points better, it scored higher 68% of the time, tied 6%, and scored lower 26%.
 
-Simulated: the truly better system looked worse or tied in 1 run in 3.
-
-Only 7% of runs showed a clear win.
-
-How many examples do you ship prompt changes on?
-
-[image: public/images/blog/eval-size-power-paired-vs-unpaired.svg]
-
-## Thread
-
-Your 100-example eval is lying about that 3-point win.
-
-5,000 simulated runs. The truly better system looked worse or tied in a third of runs. Here's what it takes to see a 3-point gain ↓
+[image: card]
 ---
-Two systems, 83% vs 80% true accuracy. 100 examples, 5,000 runs.
-
-→ Better one scored higher 68%, tied 6%, lower 26%
-→ 95% interval on the gap: 21 points wide
-→ Clear win, interval above zero: 7%
-
-At 500 examples 21%. At 1,000, 40%.
+Only 7% of those runs cleared a 95% confidence interval above zero. The interval at 100 examples is 21 points wide, so your +3 is a dot inside a band from minus 8 to plus 13. At 1,000 examples an unpaired eval still caught the win only 40% of the time.
 ---
-Cheapest fix: score both systems on the same examples and compare pair by pair. Shared difficulty cancels.
-
-Same 100 examples, outcomes correlated at 0.5 (assumed):
-
-→ Two separate totals: clear win in 2.2% of runs
-→ Pair by pair: 11.1%
-
-Interval about 30% narrower.
+The cheap fix is to run both systems on the same examples and compare question by question. Most questions are easy or hard for both, and pairing cancels that. On the same data, detection went from 2.2% to 11.1%, and the interval shrank about 30% at 0.5 correlation.
 ---
-Examples needed to catch the gap 80% of the time:
-
-3 points: about 2,700 per system, or about 1,350 paired
-5 points: 933, or 465 paired
-10 points: 202, or 101 paired
-
-Paired figures assume the 0.5 correlation. It isn't measured on a real eval.
+How many examples to catch a 3-point gap 80% of the time: about 2,700 per system unpaired, about 1,350 paired. For 2 points it is 6,252 unpaired. Halve the gap and you roughly quadruple the examples you need.
 ---
-Strongest objection, Hamel Husain's: early on, reading real outputs beats chasing a metric. He's right. This is for choosing between two candidates on a number.
+When your eval ticks up two or three points, check your test set size against that table before you merge. If it is much smaller than the row for your gap, read the failures instead.
 
-Simulated binary scores on independent examples. Real evals are noisier.
----
-Want the simulation and the sample-size table? Reply EVAL and it lands in your DMs.
----
-Rule of thumb: look up the gap you care about. If your eval has fewer examples than the table says, don't call it a win. Read the outputs. If you can, score both systems on the same examples.
+## Link reply
+The simulation, the full sample-size table and where it stops applying: <BLOG_URL>
+Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/your-eval-set-is-too-small-to-tell
 
-Full write-up, code and raw output:
-https://www.0xadityaa.dev/blog/your-eval-set-is-too-small-to-tell
+## Long post (for when X Premium is active)
+A 100-example eval cannot tell a real 3-point gain from noise.
 
-## Singles
+I simulated System A at 80% accuracy and System B at 83%, with seeded NumPy draws, 5,000 runs per sample size from 25 to 1,000 examples.
 
-A real 3-point gain, 100 examples, 5,000 simulated runs.
+What I found:
+→ At 100 examples, B scored higher 68% of the time, tied 6%, and scored lower 26%
+→ Only 7% of runs cleared a 95% confidence interval above zero, and the interval was 21 points wide
+→ Even at 1,000 examples, an unpaired eval caught the win 40% of the time
+→ Pairing the systems on the same examples raised detection from 2.2% to 11.1% at 100 examples
+→ For 80% power on a 3-point gap: about 2,700 examples per system unpaired, about 1,350 paired at 0.5 correlation
 
-Clear win: 7% of runs.
-Looked worse or tied: 32%.
+The paired correlation is an assumption, 0.5, the same one Evan Miller's Anthropic paper uses. Yours is computable from your own results table, and a higher one helps more.
 
-An 80 to 83 jump on a small eval tells you less than it feels like.
+Limits: binary pass/fail only, independent examples, and no LLM judge noise, so these sizes are optimistic floors. If you have 40 outputs you have not read yet, read them first. Then check your test set against the table.
 
----
+## X Article
+Title: How Big Does Your Eval Need To Be
+Host post: If your eval suite has 100 examples, a real 3-point gain loses to a worse prompt 26% of the time.
+Here is the simulation, the sample-size table and the same-examples trick that halves what you need.
 
-Most evals score two systems as two separate totals. On the same 100 examples (correlation 0.5, assumed):
-
-- Separate totals: interval 21 points, clear win 2.2%
-- Pair by pair: interval 15 points, clear win 11.1%
-
-Same data. Only the analysis changed.
-
----
-
-The bill for catching a real gap 80% of the time, per system:
-
-- 10 points: 202 examples
-- 5 points: 933
-- 3 points: 2,712
-
-Halve the gap, roughly quadruple the examples.
-
----
-
-Pairing cuts the interval by 30% at a correlation of 0.5. At 0.3 it's 17%. At 0.7 it's 46%.
-
-It pays most when your two systems mostly agree. Two versions of one prompt probably do.
-
----
-
-Myth: 500 examples is plenty.
-
-Measured, for a real 3-point gain: 21% of simulated runs showed a clear win at 500, 40% at 1,000.
-
-Below 1,000 examples, a 3-point change is a coin you can't read.
-
-## CTA
-
-EVAL | the eval-size simulation with raw output and the sample-size table | https://github.com/0xadityaa/Portfolio/tree/main/content/research/your-eval-set-is-too-small-to-tell
-
-## Reply prompts
-
-In a 5,000-run simulation, a real 3-point gain on a 100-example eval showed a clear win (95% interval above zero) in 7% of runs. Do you score candidates on the same examples every time?
-
-On small evals: the 95% interval on a 3-point difference at 100 examples came out 21 points wide. Pair-by-pair comparison on the same examples cut it about 30%.
-
-Re "we went from 80 to 83": in a 5,000-run simulation a truly better system looked worse or tied on one 100-example eval in three. How many examples was this run on?
+## Follow-ups
+1. (+7 days) "I run both prompts on every example already." Then analyze it as pairs: McNemar's test only counts the questions where the two systems disagree. On the same 100-example data, two totals called a win 2.2% of the time, and pairs called it 11.1%.
+2. (+14 days) The table I keep next to my evals: 2 points needs 6,252 examples per system unpaired, 3 points 2,712, 5 points 933, 10 points 202. Paired at 0.5 correlation, a 3-point gap needs 1,352. Cut the gap in half and the examples roughly quadruple.
 
 ## Substack Note
+You tweak a prompt, run your 100-example eval, and accuracy goes from 80% to 83%. I wanted to know whether that tells you anything, so I simulated it: the new prompt truly 3 points better, 5,000 runs.
 
-On 100 examples, a system that's truly 3 points better looked worse or tied in one run out of three.
+At 100 examples it scored higher 68% of the time, tied 6%, and scored lower 26%. Only 7% of runs cleared a 95% confidence interval above zero. To catch a 3-point gap reliably you need about 2,700 examples per system, or about 1,350 if you run both systems on the same examples.
 
-The simulation: two systems, 83% against 80%, 5,000 runs at each eval size. At 100 examples the better one scored higher 68% of the time and lower 26%. The 95% interval on the gap was 21 points wide, and only 7% of runs could say "better" with it above zero. At 1,000 examples that rose to 40%.
-
-The cheapest fix is to score both systems on the same examples and compare them pair by pair. Most examples are easy or hard for both, so that noise cancels. With outcomes correlated at 0.5 (assumed), the interval got about 30% narrower and the examples needed for a 3-point gap halved, to about 1,350.
-
-Simulation, raw output and full tables: https://www.0xadityaa.dev/blog/your-eval-set-is-too-small-to-tell
+If you compare prompts or models, run them on identical examples and analyze the pairs. The post has the simulation, the sample-size table and where it stops applying: <BLOG_URL>
