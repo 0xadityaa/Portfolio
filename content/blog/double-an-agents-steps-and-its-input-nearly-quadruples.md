@@ -1,5 +1,6 @@
 ---
 title: Why Do Agent Costs Explode?
+socialTitle: 'Clearing old tool results made a cached agent run 4x pricier'
 publishedAt: '2026-11-14'
 summary: >-
   In the model, 10x the agent steps meant 55x the input tokens. Caching cut the bill 92%, but a per-step clear on top of it cost 4x more than caching alone.
@@ -11,13 +12,13 @@ tags:
   - caching
 draft: true
 ---
-Ten times the steps, 55 times the input tokens: 0.18 million at 10 steps, 10.1 million at 100. That is what I got when I priced an agent loop.
+Double an agent's steps and its input tokens nearly quadruple: 3.4 times from 25 to 50 steps, 3.7 times from 50 to 100. Ten times the steps cost 55 times the input, 0.18 million tokens at 10 steps against 10.1 million at 100, in a cost model of an agent loop.
 
-Three fixes are meant to tame that, and I priced all of them. One of them quietly undoes another.
+Three fixes are meant to tame that, and I priced all of them. One of them quietly undoes another: clearing old tool results on top of caching cost $7.20 for a 100-step run, against $1.72 for caching alone.
 
-If your agent makes dozens of tool calls per task, input is the part of the bill that grows fastest. Every step of an agent loop is a fresh request carrying the whole history, so the total grows with the square of the steps. The numbers come from a priced model, not a live API run. **The input bill of a long agent run is quadratic, and the three common fixes (clear old tool results, compact, cache) bend it differently, so pick the one that matches what your loop repeats.**
+If your agent makes dozens of tool calls per task, input is the part of the bill that grows fastest. Every step of an agent loop is a fresh request carrying the whole history, so the total grows with the square of the steps. **The input bill of a long agent run is quadratic, and the three common fixes (clear old tool results, compact, cache) bend it differently, so pick the one that matches what your loop repeats.**
 
-I priced five strategies on Claude Sonnet 5.5 at 10, 25, 50 and 100 steps. The model is [`model.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/double-an-agents-steps-and-its-input-nearly-quadruples/model.py), the prices are in [`prices.json`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/double-an-agents-steps-and-its-input-nearly-quadruples/prices.json), the tokenised tool outputs are in [`samples/`](https://github.com/0xadityaa/Portfolio/tree/main/content/research/double-an-agents-steps-and-its-input-nearly-quadruples/samples), and the full output is [`results/model.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/double-an-agents-steps-and-its-input-nearly-quadruples/results/model.txt).
+I priced five strategies on Claude Sonnet 5.5 at 10, 25, 50 and 100 steps. The numbers come from a priced model, not a live API run. The model is [`model.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/double-an-agents-steps-and-its-input-nearly-quadruples/model.py), the prices are in [`prices.json`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/double-an-agents-steps-and-its-input-nearly-quadruples/prices.json), the tokenised tool outputs are in [`samples/`](https://github.com/0xadityaa/Portfolio/tree/main/content/research/double-an-agents-steps-and-its-input-nearly-quadruples/samples), and the full output is [`results/model.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/double-an-agents-steps-and-its-input-nearly-quadruples/results/model.txt).
 
 ## The short version
 

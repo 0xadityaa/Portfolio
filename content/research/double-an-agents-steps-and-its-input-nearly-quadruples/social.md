@@ -1,71 +1,49 @@
-## Thread
+## Card
+Hero "$1.72 vs $7.20" on a 1200x675 PNG: two bars for a 100-step agent run with caching on, "caching alone" short in #FAF9F5 and "clearing old tool results on top" long in #D97757, on #30302E, no title text. Footnote "cost model, cache always warm". Reuse public/images/blog/agent-caching-vs-clearing.svg as the fallback.
 
-I priced an agent loop. 10x the steps meant 55x the input tokens: 0.18M at 10 steps, 10.1M at 100. Then I priced the three common fixes. One of them quietly undoes another.
+## Launch thread
+If you clear old tool results from your agent's context while prompt caching is on, you pay for it: $7.20 for a 100-step run against $1.72 for caching alone. Each step edits the middle of the history, so the cache rewrites everything after the edit. Cost model, cache always warm.
 
-[image: /images/blog/agent-input-tokens-by-strategy.svg]
+[image: the card]
 ---
-Every step resends the whole history, so step n carries everything from steps 1 to n-1 and the total grows with the square.
-
-Caching off, nothing cleared, simulated on Sonnet 5.5:
-→ 10 steps: 0.18M
-→ 100 steps: 10.1M
+Why the bill is big in the first place: every step resends the whole history. Doubling an agent's steps multiplied input by 3.4 (25 to 50) and 3.7 (50 to 100). Ten times the steps cost 55 times the input, 0.18M tokens at 10 steps against 10.1M at 100.
 ---
-Caching removes no tokens. It changes their price.
-
-100-step bill: $20.43 to $1.72, cache assumed always warm. Even at 10 steps: $0.39 to $0.10. A read costs 0.05x fresh input, a write 1.25x.
+Caching removes no tokens, it changes their price. A cache read costs 0.05x fresh input and a write 1.25x. The 100-step bill fell from $20.43 to $1.72, and the 10-step bill from $0.39 to $0.10.
 ---
-Clearing one old tool result per step, on top of caching: $7.20 against $1.72 for doing nothing.
-
-Each step edits the middle of the history, so the cache rewrites everything after the edit.
+Compacting every 25 steps cost $1.21 with caching on, the cheapest of the five. Clearing results older than 10 steps cost $7.20. Compaction rewrites the history once in a while. A sliding clear rewrites it every step.
 ---
-Turn caching on first. If you clear, clear in big batches, never one result per step.
+Turn caching on first and check your usage fields for cache reads. If you clear, clear in big batches. Caching is the money tool, and clearing and compaction are window and quality tools.
 
-Full post: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/double-an-agents-steps-and-its-input-nearly-quadruples
+## Link reply
+All five strategies, priced at 10 to 100 steps, with the monthly bill at three volumes: <BLOG_URL> and the model at https://github.com/0xadityaa/Portfolio/tree/main/content/research/double-an-agents-steps-and-its-input-nearly-quadruples
 
-## Singles
+## Long post (for when X Premium is active)
+Double your agent's steps and its input tokens nearly quadruple. I priced a 100-step agent loop on Sonnet 5.5 in a cost model to see which fix bends the curve.
 
-$20.43 to $1.72.
+Ten times the steps cost 55 times the input: 0.18 million tokens at 10 steps, 10.1 million at 100.
 
-That's my simulated 100-step agent run on Sonnet 5.5, caching off against on, cache assumed always warm. I guessed caching would barely help short runs. At 10 steps it still cuts $0.39 to $0.10.
----
-Clearing old tool results cuts 100-step agent input from 10.1M tokens to 3.7M.
+What I found:
+→ caching cut the 100-step bill from $20.43 to $1.72, with the cache assumed always warm
+→ clearing old tool results or compacting every 25 steps cut input from 10.1M to about 3.6M tokens
+→ a sliding clear with caching on cost $7.20 against $1.72 for caching alone
+→ compacting every 25 steps with caching on cost $1.21
 
-Until caching is on. Then clearing one result per step costs $7.20 and doing nothing costs $1.72.
+The model has no quality term: I assumed a 4,000-token summary loses nothing the agent needs. Look at the cache read fields in your own usage data and see whether your history is as stable as the model assumes.
 
-A clear that fires every step, under caching, is a regression.
----
-3.4x, then 3.7x.
+## X Article
+Title: Why Clearing Context Breaks Prompt Caching
+Host post: Your agent resends its whole history every step, and the fixes you reach for can cancel each other.
+I priced five strategies over 100 steps. Caching cut the bill from $20.43 to $1.72, and clearing on top of it cost $7.20.
 
-That's how much agent input grew when steps doubled (25 to 50, then 50 to 100). Pure squaring gives 4.
----
-A cached 100-step run pays 2.9x the input cost it paid at 50 steps, and ends at 190,730 tokens of context.
-
-The price flattens. The window doesn't.
----
-Compacting every 25 steps with caching on: $1.21 for a 100-step run. Caching alone: $1.72. No management, no caching: $20.43.
-
-The largest context drops from 190,730 tokens to 57,889.
-
-## Link post
-
-Caching cut a simulated 100-step agent bill from $20.43 to $1.72. Clearing one tool result per step on top of it pushed the bill back to $7.20.
-
-<BLOG_URL>
-[image: /images/blog/agent-input-tokens-by-strategy.svg]
-
-## Question
-
-When your agent loop clears or compacts context, do you do it every step or in batches, and did you check your cache reads afterwards?
+## Follow-ups
+1. (+7 days) "Just clear old results to save tokens." It does cut 100-step input from 10.1M to about 3.7M tokens. With caching on, a sliding clear cost $7.20 against $1.72 for doing nothing, because every step edits the middle of the history.
+2. (+14 days) The rule: caching first, then compaction for long runs, and clear tool results only in big batches. A 50k-trigger clear with caching cost $1.60. Check your usage fields for cache reads before you change anything else.
 
 ## Substack Note
+Double an agent's steps and its input tokens nearly quadruple: 3.4 times from 25 to 50 steps and 3.7 times from 50 to 100. In my cost model, ten times the steps cost 55 times the input, 0.18 million tokens at 10 steps against 10.1 million at 100.
 
-Ten times the agent steps meant 55 times the input tokens in my model: 0.18 million at 10 steps, 10.1 million at 100.
+Caching cut the 100-step bill on Sonnet 5.5 from $20.43 to $1.72, assuming the cache stays warm. It removes no tokens, it just prices them at 0.05x. The trap is clearing old tool results on top of it: a sliding clear with caching on cost $7.20, because every step edits the middle of the history and the cache rewrites everything after the edit. Compacting every 25 steps cost $1.21.
 
-I simulated a 100-step agent loop on Claude Sonnet 5.5 and priced the usual fixes, with the cache assumed always warm. Caching cut the bill from $20.43 to $1.72. Add the obvious cleanup on top, clearing one old tool result per step, and it climbs back to $7.20.
-
-The reason: a per-step clear edits the middle of the history, so the cache rewrites everything after the edit. Clearing in big batches avoids most of that.
-
-My model has no quality term, and a cached run still fills the context window.
+The model has no quality term, so treat clearing and compaction as window tools and caching as the money tool.
 
 <BLOG_URL>
