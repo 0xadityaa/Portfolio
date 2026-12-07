@@ -35,6 +35,20 @@ const OUTLIERS_PATH = path.join(process.cwd(), "content", "analytics", "outlier-
 const PUBLIC_DIR = path.join(process.cwd(), "public");
 const SUBSTACK_DIR = path.join(process.cwd(), "content", "substack");
 
+/**
+ * Recurring series grammar per pillar. Series branding compounds across posts
+ * (followers learn to save the next one); one-off hooks do not. The ledger
+ * records the series so the nightly review can track series-level saves.
+ */
+export const SERIES_BY_TOPIC = {
+  "agent-memory-harnesses": "why memory fails",
+  "mcp-context-cost": "the token bill",
+  "llm-evals-reliability": "your eval is lying",
+  "inference-caching-cost": "the cheap model trap",
+  "docs-for-agents": "docs for agents",
+  "distributed-systems": "the bill for scale",
+};
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function readJson(p, fallback) {
@@ -164,6 +178,7 @@ Return ONLY valid JSON:
 
   if (format === "thread") {
     return `- Format is THREAD: 3 to 5 posts, each <=260 chars. NO URL in posts[0]. Keep sentences flowing cleanly (not >40% 1-4 word fragments). Put live blog URL in the final post.
+- Include one numbered 1/2/3 mechanism list using the measured numbers (a list of mechanisms, never a findings summary). Numbered mechanism lists are the highest-save shape observed.
 Return ONLY valid JSON:
 {
   "title_candidates": ["5 concise titles"],
@@ -237,7 +252,13 @@ ${REPLY_VOICE_RULES}
 - If he has nothing sharp to add, skip. A skipped reply costs nothing; a bland one costs his reputation.
 
 ${REPLY_VOICE_EXAMPLES}
-- To a giveaway or announcement with no technical claim: skip
+- To a giveaway, announcement, hiring pitch, or joke with no technical claim: skip
+- "Nice, very interesting!" plus nothing else: skip (agreement with no mechanism, number, counterpoint, or artifact)
+- A post that only deserves a link to a paid book or course: skip (a plug is not a reply)
+
+Task: write ONE reply, 40 words at most (hard). Open with the point, never with agreement.
+It MUST contain exactly one of: (i) a mechanism from the evidence, (ii) a measured number with its condition, (iii) a concrete counterexample or failure mode, (iv) a named free artifact.
+If the post is an announcement, joke, or hiring pitch, or you have none of (i) through (iv), return {"skip": true}.
 
 Return ONLY JSON: {"reply": "text"} or {"skip": true}`;
 }
@@ -330,6 +351,7 @@ async function main() {
   const outliers = readJson(OUTLIERS_PATH, { outliers: [], reruns: [] });
   const caps = {
     ...(weights.safety_caps || {}),
+    human_approval_for_replies: weights.safety_caps?.human_approval_for_replies ?? true,
     max_posts_per_day: Math.min(weights.safety_caps?.max_posts_per_day ?? HARD_CEILINGS.factory_posts_per_day, HARD_CEILINGS.factory_posts_per_day),
     max_replies_per_day: Math.min(plan.reply_budget ?? HARD_CEILINGS.replies_per_day, weights.safety_caps?.max_replies_per_day ?? HARD_CEILINGS.replies_per_day, HARD_CEILINGS.replies_per_day),
     max_replies_per_run: Math.min(weights.safety_caps?.max_replies_per_run ?? HARD_CEILINGS.replies_per_cycle, HARD_CEILINGS.replies_per_cycle),
@@ -490,6 +512,7 @@ async function main() {
           format: "article",
           typefully_draft_id: createdArt.id,
           topic: focusTopic || research.topic_tag,
+          series: SERIES_BY_TOPIC[focusTopic || research.topic_tag] || null,
           hook_style: plannedSlot?.hook_style || research.hook_style,
           focus_slug: focusEvidence.slug,
           plan_date: plan.date,
@@ -527,6 +550,7 @@ async function main() {
           typefully_draft_id: created.id,
           target_tweet_id: chosenFormat === "quote" && quoteTarget ? quoteTarget.id : null,
           topic: focusTopic || research.topic_tag,
+          series: SERIES_BY_TOPIC[focusTopic || research.topic_tag] || null,
           hook_style: plannedSlot?.hook_style || research.hook_style,
           focus_slug: focusEvidence.slug,
           plan_date: plan.date,
@@ -544,27 +568,64 @@ async function main() {
     }
   }
 
-  // Stage 4b: Execute paced VIP replies via x-agent
+  // Stage 4b: paced VIP replies via x-agent.
+  // Outbound replies are drafted for human approval, never auto-sent: the Dec 2026
+  // session lock showed automated reply volume pattern-matches as bot behavior.
+  // Inbound reply-backs (engage.mjs) stay live; answering mentions is expected.
+  const requireApproval = caps.human_approval_for_replies ?? true;
   let repliesSent = 0;
+  let draftsQueued = 0;
   const maxRepliesRun = caps.max_replies_per_run ?? HARD_CEILINGS.replies_per_cycle;
   try {
-    const x = createXClient();
+    const x = requireApproval ? null : createXClient();
     for (const candidate of prioritizedReplies) {
-      if (repliesSent >= maxRepliesRun) break;
-      const budget = checkSafetyBudget({
-        actionKind: "reply",
-        targetAuthor: candidate.author,
-        targetTweetId: candidate.id,
-        ledger,
-        caps,
-      });
-      if (!budget.allowed) continue;
+      if (repliesSent + draftsQueued >= maxRepliesRun) break;
+      const alreadyTargeted = (ledger.items || []).some(
+        (i) =>
+          (i.kind === "reply" || i.kind === "reply_draft") &&
+          String(i.target_tweet_id) === String(candidate.id)
+      );
+      if (alreadyTargeted) continue;
+      if (requireApproval) {
+        const draftsToday = (ledger.items || []).filter(
+          (i) => i.kind === "reply_draft" && (i.plan_date || torontoDate(new Date(i.created_at))) === plan.date
+        ).length;
+        if (draftsToday >= (caps.max_replies_per_day ?? 6)) break;
+      } else {
+        const budget = checkSafetyBudget({
+          actionKind: "reply",
+          targetAuthor: candidate.author,
+          targetTweetId: candidate.id,
+          ledger,
+          caps,
+        });
+        if (!budget.allowed) continue;
+      }
 
       const replyJson = parseJsonBlock(runCliPrompt("claude", buildReplyPrompt(candidate)));
       if (!replyJson || replyJson.skip || !replyJson.reply) continue;
       const replyErrs = validateSocialPayload({ kind: "reply", posts: [replyJson.reply] });
       if (replyErrs.length > 0) {
         console.warn(`reply to @${candidate.author} rejected: ${replyErrs.join("; ")}`);
+        continue;
+      }
+
+      if (requireApproval) {
+        draftsQueued++;
+        seen.ids.push(`x:${candidate.id}`);
+        recordLedgerItem(ledger, {
+          id: `reply-draft:${candidate.id}`,
+          kind: "reply_draft",
+          format: "reply",
+          text: replyJson.reply,
+          target_tweet_id: String(candidate.id),
+          target_author: candidate.author,
+          focus_slug: focusEvidence?.slug || null,
+          plan_date: plan.date,
+          topic: candidate.evidence?.[0]?.tags?.[0] || focusTopic || "ai-eng",
+          created_at: new Date().toISOString(),
+          needs_approval: true,
+        });
         continue;
       }
 
@@ -603,7 +664,7 @@ async function main() {
   seen.updatedAt = new Date().toISOString();
   writeJson(SEEN_PATH, seen);
 
-  console.log(JSON.stringify({ ok: true, mode, planDate: plan.date, focus: focusEvidence?.slug, repliesSent, ledgerItems: ledger.items.length }));
+  console.log(JSON.stringify({ ok: true, mode, planDate: plan.date, focus: focusEvidence?.slug, repliesSent, draftsQueued, ledgerItems: ledger.items.length }));
 }
 
 main().catch((err) => {

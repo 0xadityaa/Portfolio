@@ -174,10 +174,34 @@ export function validateSocialPayload(payload) {
     for (const [index, post] of posts.entries()) {
       const str = String(post || "").trim();
       if (str.length > 200) errors.push(`reply.posts[${index}]: ${str.length} characters; a reply is one thought, 200 at most`);
-      if (/https?:\/\//i.test(str)) errors.push(`reply.posts[${index}]: no links in replies`);
+      const urls = str.match(/https?:\/\/\S+/gi) || [];
+      if (urls.length > 1) {
+        errors.push(`reply.posts[${index}]: at most one link per reply (found ${urls.length})`);
+      } else if (urls.length === 1) {
+        const at = str.indexOf(urls[0]);
+        // The one reply shape that beats all others is agree-and-extend with a named
+        // free artifact plus its link. Legalize exactly that; keep the ban on bare
+        // links, early links, and plugs. (Dec 2026 follow research.)
+        const namesArtifact =
+          /free|open source|github|docs|paper|benchmark|dataset|repro|template|guide|checklist|arxiv/i.test(str) ||
+          /[A-Z][a-z]+[A-Z][A-Za-z]+/.test(str);
+        if (at < 20 || !namesArtifact) {
+          errors.push(`reply.posts[${index}]: links only for a named free artifact, never bare or early in the reply`);
+        }
+      }
       for (const rx of STIFF_REPLY) {
         if (rx.test(str)) errors.push(`reply.posts[${index}]: reads like a memo (${rx}); say it like a person`);
       }
+    }
+  }
+
+  if ((kind === "post" || kind === "short") && posts.length > 1 && /https?:\/\/\S+/i.test(String(posts[1] || ""))) {
+    // A teaser opener with the payload in the link leaks a small account's few viewers
+    // off-platform for zero saves. The number, mechanism, or question lives in posts[0].
+    const opener = String(posts[0] || "").trim();
+    const words = opener.split(/\s+/).filter(Boolean).length;
+    if (!/\d/.test(opener) && !/\?/.test(opener) && words < 25) {
+      errors.push(`${kind}.posts[0]: teaser-only opener with the payload in the link; put the number, mechanism, or question in posts[0]`);
     }
   }
 
@@ -283,7 +307,26 @@ function runSelfTest() {
     kind: "reply",
     posts: ["per-step scores lie. 95% a step is a coin flip by step 14, score the whole run"],
   });
-  if (goodReply.length > 0) throw new Error(`Expected a casual reply to pass, got: ${goodReply.join("; ")}`);
+  if (goodReply.length > 0) {
+    throw new Error(`Expected a casual reply to pass, got: ${goodReply.join("; ")}`);
+  }
+  const artifactReply = validateSocialPayload({
+    kind: "reply",
+    posts: ["agree. nvidia auto-ontology is free and open source here: https://example.com/auto-ontology"],
+  });
+  if (artifactReply.length > 0) {
+    throw new Error(`Expected a named-artifact reply link to pass, got: ${artifactReply.join("; ")}`);
+  }
+  const bareLinkReply = validateSocialPayload({
+    kind: "reply",
+    posts: ["this is cool https://example.com/thing"],
+  });
+  if (bareLinkReply.length === 0) throw new Error("Expected a bare-link reply to fail");
+  const teaserPost = validateSocialPayload({
+    kind: "short",
+    posts: ["backend engineering in ten pages, worth a look", "https://www.0xadityaa.dev/blog/foo"],
+  });
+  if (teaserPost.length === 0) throw new Error("Expected a teaser-only opener with link follow-up to fail");
 
   console.log("social:check self-test passed.");
 }
