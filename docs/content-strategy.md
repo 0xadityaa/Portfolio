@@ -20,7 +20,7 @@ How Aditya's writing gets read, packaged, distributed, and monetized across `0xa
 
 ## Profile & packaging rules
 
-- **Bio:** `I measure what AI engineers guess about: token bills, agent reliability, evals, memory. Real runs, real numbers. Weekly deep dives on Substack + 0xadityaa.dev`
+- **Bio:** Aditya's own ("I like to build stuff, and yap about it / SWE • Architecture • AI Eng • Philosophy"). He restored it on 2026-12-07 after rejecting a positioning rewrite; the factory never edits the profile.
 - **Visual identity:** Every X post and X Article cover carries a 2x retina PNG (`1200x675`, rendered via `scripts/factory/render-card-png.mjs`) in `#30302E` charcoal, `#FAF9F5` ivory, and `#D97757` clay (the site palette in `docs/blog/style.md`) with `@0xadityaa` + `0xadityaa.dev` attribution and zero full-title text repeated inside the graphic.
 - **Frontmatter `socialTitle`:** Blog posts keep crisp 3–5 word site titles (`docs/blog/style.md`) while an optional `socialTitle` field provides high-CTR packaging for `dev.to` (`scripts/crosspost.mjs`), Substack, and X Articles.
 
