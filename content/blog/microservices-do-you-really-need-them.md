@@ -1,6 +1,6 @@
 ---
 title: 'Do You Need Microservices?'
-socialTitle: 'Splitting one operation across services turns it into a distributed transaction'
+socialTitle: 'I called the orchestrator hop waste. It owns the rollback when step 3 fails'
 publishedAt: '2026-06-17'
 summary: >-
   Split a monolith and every multi-step operation becomes a distributed
@@ -15,11 +15,9 @@ crosspost_issue: 'https://github.com/0xadityaa/Portfolio/issues/90'
 devto_url: 'https://dev.to/0xadityaa/microservices-do-you-really-need-them-4gfd'
 ---
 
-Feels like every team runs [microservices](https://martinfowler.com/articles/microservices.html) now. Split the monolith, they said. It'll scale better, they said. And honestly, they're not wrong. Still, chopping your app into a pile of independent services is the easy part. Keeping those services in sync when something blows up halfway through? That's the actual job.
+Our UI called an orchestrator, and the orchestrator called the real service. For a while I thought that extra hop was waste: call the service directly and you get one less network call, lower latency, simpler everything. I was wrong.
 
-I've spent the past year as an associate engineer shipping and scaling production microservices, working closely with solution architects and principal engineers. Early on, one thing really bugged me. Our UI called an orchestrator, and the orchestrator called the real service. Why add the extra hop? Just call the service directly. One less network call, lower latency, simpler everything... right?
-
-Boy, was I wrong.
+I've spent the past year as an associate engineer shipping and scaling production microservices, working closely with solution architects and principal engineers. It feels like every team runs [microservices](https://martinfowler.com/articles/microservices.html) now, and they're not wrong that it scales. Still, chopping your app into independent services is the easy part. Keeping those services in sync when something blows up halfway through is the actual job.
 
 So, do you really need microservices? **Only if you're ready to own distributed transactions, because that's what you sign up for the second each service gets its own database.** Once you cross that line, I'm firmly in the orchestrated saga camp, where one component owns the workflow instead of a bunch of services reacting blindly to each other's events.
 
@@ -53,7 +51,7 @@ Picture a restaurant kitchen.
 
 Services publish events and other services listen and react, with no central controller and everything decoupled.
 
-**The good part** is that services genuinely don't know about each other. On a whiteboard it looks like pure, textbook microservices.
+**The good part** is that services don't know about each other. On a whiteboard it looks like pure, textbook microservices.
 
 **The bad part** shows up as soon as a workflow grows past 3 or 4 services (my rule of thumb, not a measured threshold). Debugging turns into guesswork because there's no single place to check where a transaction stands. You end up stitching logs together from six services and praying the timestamps line up. Cyclic dependencies sneak in too, because services start listening to each other's failure events just to compensate for them.
 
@@ -97,7 +95,7 @@ Route through the orchestrator and the UI stays simple and focused. The orchestr
 
 ## Where I'd stop trusting this post
 
-**The orchestrator can become a single point of failure and a bottleneck.** AWS flags this directly in its own [guidance on saga orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html), and it's a completely fair hit. Every workflow now leans on one component, so it has to persist state, survive a restart mid-saga, and scale with all your traffic. That's why teams reach for a durable workflow engine like [AWS Step Functions](https://aws.amazon.com/step-functions/) or [Temporal](https://docs.temporal.io/) instead of rolling their own, which brings operational weight choreography avoids.
+**The orchestrator can become a single point of failure and a bottleneck.** AWS flags this directly in its own [guidance on saga orchestration](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-orchestration.html), and it's a fair hit. Every workflow now leans on one component, so it has to persist state, survive a restart mid-saga, and scale with all your traffic. That's why teams reach for a durable workflow engine like [AWS Step Functions](https://aws.amazon.com/step-functions/) or [Temporal](https://docs.temporal.io/) instead of rolling their own, which brings operational weight choreography avoids.
 
 **Simple flows don't need it.** If you only have two or three services and zero compensation logic, [choreography](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/saga-choreography.html) is less to build and less to run.
 
