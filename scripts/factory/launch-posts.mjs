@@ -34,6 +34,8 @@ import { buildDataCardSvg, renderSvgToPng } from "./render-card-png.mjs";
 import { createScheduledPost, createScheduledXArticle, uploadMedia } from "./typefully-client.mjs";
 
 const LAUNCHES_PATH = path.join(process.cwd(), "content", "analytics", "launches.json");
+// Live posts relaunched on X: [{ "slug": "...", "date": "YYYY-MM-DD" }]. The date is D0 (Toronto).
+const RELAUNCH_PATH = path.join(process.cwd(), "content", "analytics", "relaunch-queue.json");
 const RESEARCH_DIR = path.join(process.cwd(), "content", "research");
 const PUBLIC_DIR = path.join(process.cwd(), "public");
 const REPO_TREE = "https://github.com/0xadityaa/Portfolio/tree/main/content/research";
@@ -315,7 +317,7 @@ function draftTitle(slug, piece) {
 
 function planPost(post, social, now) {
   const slug = post.slug;
-  const d0 = torontoDate(publishTime(post.data.publishedAt));
+  const d0 = torontoDate(post.launchAt);
   const at = (days, time) => zonedToUtc(addDays(d0, days), time);
   const blogUrl = `${SITE_URL}/blog/${slug}`;
   const fill = (text) => String(text).replace(/<BLOG_URL>/g, blogUrl);
@@ -355,13 +357,24 @@ async function main() {
 
   const from = now.getTime() - WINDOW_BEFORE_DAYS * DAY_MS;
   const to = now.getTime() + WINDOW_AFTER_DAYS * DAY_MS;
+  const relaunchDates = new Map(
+    (readJson(RELAUNCH_PATH, { relaunches: [] }).relaunches || []).map((r) => [r.slug, r.date])
+  );
   const posts = loadPosts()
     .filter((p) => !p.data.draft && (!onlySlug || p.slug === onlySlug))
+    .map((p) => {
+      // A queued relaunch replaces the publish day as D0, but only once the post is live by then.
+      const published = publishTime(p.data.publishedAt);
+      const relaunch = relaunchDates.get(p.slug);
+      const relaunchAt = relaunch ? zonedToUtc(relaunch, "09:00") : null;
+      p.launchAt = relaunchAt && relaunchAt >= published ? relaunchAt : published;
+      return p;
+    })
     .filter((p) => {
-      const t = publishTime(p.data.publishedAt).getTime();
+      const t = p.launchAt.getTime();
       return t >= from && t <= to;
     })
-    .sort((a, b) => publishTime(a.data.publishedAt) - publishTime(b.data.publishedAt));
+    .sort((a, b) => a.launchAt - b.launchAt);
 
   const summary = [];
 

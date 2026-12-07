@@ -51,6 +51,9 @@ export function buildEvidenceIndex() {
     const raw = fs.readFileSync(path.join(BLOG_DIR, file), "utf8");
     const { data, content } = matter(raw);
     if (data.draft === true) continue;
+    // Never cite a post before it is live: its link would 404 and it would leak the launch.
+    const published = new Date(String(data.publishedAt).includes("T") ? data.publishedAt : `${data.publishedAt}T12:00:00Z`);
+    if (!(published.getTime() <= Date.now())) continue;
 
     entries.push({
       slug,
