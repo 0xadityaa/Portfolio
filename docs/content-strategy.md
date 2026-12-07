@@ -24,6 +24,10 @@ How Aditya's writing gets read, packaged, distributed, and monetized across `0xa
 - **Visual identity:** Every X post and X Article cover carries a 2x retina PNG (`1200x675`, rendered via `scripts/factory/render-card-png.mjs`) in `#30302E` charcoal, `#FAF9F5` ivory, and `#D97757` clay (the site palette in `docs/blog/style.md`) with `@0xadityaa` + `0xadityaa.dev` attribution and zero full-title text repeated inside the graphic.
 - **Frontmatter `socialTitle`:** Blog posts keep crisp 3–5 word site titles (`docs/blog/style.md`) while an optional `socialTitle` field provides high-CTR packaging for `dev.to` (`scripts/crosspost.mjs`), Substack, and X Articles.
 
+## Reply voice
+
+Replies sound like Aditya typing between builds, not a memo (his call, 2026-12-07): casual and sharp, one thought, usually under 160 characters and never over 200, lowercase starts and contractions welcome, a number only when it lands the point. No plugs for his posts, no links, no "I'd want", "worth noting", "same lesson", "quietly", exclamation marks or emoji. When there is nothing sharp to add, the factory skips the post. The prompt with examples is `buildReplyPrompt` in `scripts/factory/orchestrate-cycle.mjs`; `npm run social:check` rejects memo-style replies.
+
 ## Revenue target ($1,000 CAD/mo), X first
 
 X monetization comes first (Aditya, 2026-12-07). X Premium is active since 2026-12-07.

@@ -32,6 +32,19 @@ const DM_BAIT_PATTERNS = [
   /\bdrop a\b[^\n.!?]{0,30}\bdm\b/i,
 ];
 
+/** Phrases that make a reply read like a memo instead of a person (Aditya, 2026-12-07). */
+const STIFF_REPLY = [
+  /^(great|nice|interesting|love this|spot on|this\b|so true|agreed\b)/i,
+  /\bworth (applying|noting|checking|considering)\b/i,
+  /\bi'd (want|also|add)\b/i,
+  /\bthe right target\b/i,
+  /\bquietly\b/i,
+  /\bsame lesson\b/i,
+  /\bas someone who\b/i,
+  /\bmy (blog|post|research|article)\b/i,
+  /!/,
+];
+
 /** Openers that put the experimenter before the reader. */
 const LAB_NOTEBOOK_OPENER = /^(in my (simulation|test|experiment|benchmark)|i expected|i guessed|i simulated)\b/i;
 
@@ -132,6 +145,17 @@ export function validateSocialPayload(payload) {
     }
   }
 
+  if (kind === "reply") {
+    for (const [index, post] of posts.entries()) {
+      const str = String(post || "").trim();
+      if (str.length > 200) errors.push(`reply.posts[${index}]: ${str.length} characters; a reply is one thought, 200 at most`);
+      if (/https?:\/\//i.test(str)) errors.push(`reply.posts[${index}]: no links in replies`);
+      for (const rx of STIFF_REPLY) {
+        if (rx.test(str)) errors.push(`reply.posts[${index}]: reads like a memo (${rx}); say it like a person`);
+      }
+    }
+  }
+
   if (payload.substackNote) {
     const note = String(payload.substackNote).trim();
     if (note.length > 10000) {
@@ -182,6 +206,17 @@ function runSelfTest() {
 
   const badQuestion = validateSocialPayload({ kind: "question", posts: ["How big is your eval set?"] });
   if (badQuestion.length === 0) throw new Error("Expected question-only post to fail");
+
+  const stiffReply = validateSocialPayload({
+    kind: "reply",
+    posts: ["Evals that target where frontier models still fail are the right target. Same lesson from MCP."],
+  });
+  if (stiffReply.length === 0) throw new Error("Expected a memo-style reply to fail");
+  const goodReply = validateSocialPayload({
+    kind: "reply",
+    posts: ["per-step scores lie. 95% a step is a coin flip by step 14, score the whole run"],
+  });
+  if (goodReply.length > 0) throw new Error(`Expected a casual reply to pass, got: ${goodReply.join("; ")}`);
 
   console.log("social:check self-test passed.");
 }
