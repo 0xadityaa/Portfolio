@@ -1,5 +1,6 @@
 ---
 title: Is Exact Match Lying?
+socialTitle: 'If your eval uses exact match, it fails 18% of correct answers'
 publishedAt: '2026-11-14'
 summary: >-
   Exact match fails 18% of correct human answers. Token F1 at 0.5 fixes most of that, then passes 74 of 100 hand-written near-miss wrong answers.
@@ -12,7 +13,7 @@ draft: true
 
 Take a person who answered a question correctly and grade them with exact match. **18% of the time, the metric marks them wrong.** I scored people against other people to find that out.
 
-Softer metrics fix that. They also let wrong answers through, and I wrote 100 wrong answers by hand to count how many.
+Softer metrics fix that and let wrong answers through: 74 of the 100 wrong answers I wrote by hand passed token F1 at 0.5.
 
 If your eval grades answers against a reference string, whether it's QA, RAG or extraction, the metric you picked is quietly choosing which kind of wrong you accept.
 
