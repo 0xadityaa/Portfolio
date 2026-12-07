@@ -1,15 +1,15 @@
 ---
-title: 'Is the Cheap Model Cheaper?'
-socialTitle: 'Haiku is 40x cheaper per call and 4.4x dearer per useful answer'
-publishedAt: '2026-11-14'
+title: Is the Cheap Model Cheaper?
+socialTitle: Haiku is 40x cheaper per call and 4.4x dearer per useful answer
+publishedAt: '2027-01-04T14:00:00Z'
 summary: >-
-  Haiku 5.5 is 40x cheaper than Opus 5.5 per request, yet at $5 a wrong answer it costs 4.4x more per useful answer. The success rates are assumed.
+  Haiku 5.5 is 40x cheaper than Opus 5.5 per request, yet at $5 a wrong answer
+  it costs 4.4x more per useful answer. The success rates are assumed.
 tags:
   - ai
   - llm
   - cost
   - architecture
-draft: true
 ---
 
 Haiku 5.5 costs 40 times less than Opus 5.5 per request. When I priced a wrong answer at $5 in a cost model, it cost 4.4 times more per useful answer.
