@@ -15,7 +15,7 @@ A cascade, where Haiku answers and a Haiku-priced check decides whether to escal
 At $1 a wrong answer, a check that passes more than 28% of wrong answers loses to Opus alone. Build the check first, and price one wrong answer before you compare token prices.
 
 ## Link reply
-The full model, the break-even table and the leaky-check limits: <BLOG_URL> and the code at https://github.com/0xadityaa/Portfolio/tree/main/content/research/the-cheap-model-is-not-always-cheaper
+The full model, the break-even table and the leaky-check limits: <BLOG_URL> and the code at https://github.com/0xadityaa/blogs/tree/main/content/research/the-cheap-model-is-not-always-cheaper
 
 ## Long post (for when X Premium is active)
 Haiku 5.5 costs 40 times less than Opus 5.5 per request, and in my cost model it was still the more expensive way to get a useful answer.

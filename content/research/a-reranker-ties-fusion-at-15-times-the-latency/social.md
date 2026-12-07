@@ -13,7 +13,7 @@ It also breaks answers. After RRF the reranker rescued 58 questions and flipped 
 Fuse first: a few lines of code and one query embedding recovered 1.2 of the full pipeline's 2.1-point gain over BM25. Add a reranker when one to four chunks reach the model or the top result is the one that matters. At eight chunks or more, measure before paying 862 ms.
 
 ## Link reply
-The full comparison, with the latency table and where I would stop trusting it: <BLOG_URL> and the code and cached scores: https://github.com/0xadityaa/Portfolio/tree/main/content/research/a-reranker-ties-fusion-at-15-times-the-latency
+The full comparison, with the latency table and where I would stop trusting it: <BLOG_URL> and the code and cached scores: https://github.com/0xadityaa/blogs/tree/main/content/research/a-reranker-ties-fusion-at-15-times-the-latency
 
 ## Long post (for when X Premium is active)
 A cross-encoder reranker against plain rank fusion, on 1,675 SQuAD questions: both scored 92.4% recall at a 2,000-token context.

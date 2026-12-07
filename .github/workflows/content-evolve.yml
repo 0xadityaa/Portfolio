@@ -44,8 +44,23 @@ jobs:
       - name: Install dependencies
         run: npm install --force --no-audit --no-fund
 
-      - name: Install Claude Code CLI
-        run: npm install -g --no-audit --no-fund @anthropic-ai/claude-code
+      - name: Install agent CLIs
+        run: npm install -g --no-audit --no-fund @anthropic-ai/claude-code @google/gemini-cli opencode-ai
+
+      - name: Hydrate agent OAuth credentials
+        env:
+          GEMINI_CREDS: ${{ secrets.GEMINI_OAUTH_CREDS_JSON }}
+          OPENCODE_AUTH: ${{ secrets.OPENCODE_AUTH_JSON }}
+        run: |
+          umask 077
+          mkdir -p "$HOME/.gemini" "$HOME/.local/share/opencode"
+          if [ -n "$GEMINI_CREDS" ]; then
+            printf '%s' "$GEMINI_CREDS" > "$HOME/.gemini/oauth_creds.json"
+            printf '%s\n' '{"selectedAuthType":"oauth-personal","security":{"auth":{"selectedType":"oauth-personal"}}}' > "$HOME/.gemini/settings.json"
+          fi
+          if [ -n "$OPENCODE_AUTH" ]; then
+            printf '%s' "$OPENCODE_AUTH" > "$HOME/.local/share/opencode/auth.json"
+          fi
 
       - name: Sync recent X bookmarks (pinned x-mcp)
         if: inputs.dry_run != true

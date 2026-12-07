@@ -7,7 +7,7 @@
 ```bash
 cd workers/content-pulse
 npx wrangler login
-npx wrangler secret put GITHUB_DISPATCH_TOKEN   # GitHub fine-grained PAT with Actions/Contents write on 0xadityaa/Portfolio
+npx wrangler secret put GITHUB_DISPATCH_TOKEN   # GitHub fine-grained PAT with Actions/Contents write on private 0xadityaa/Portfolio
 npx wrangler deploy
 ```
 

@@ -16,7 +16,7 @@ Before you ship one: take 200 pairs that differ in one detail and 200 real parap
 
 ## Link reply
 The 0.85 sweep for three embedding models and what a 10% wrong share costs: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-your-semantic-cache-lying
+Code and data: https://github.com/0xadityaa/blogs/tree/main/content/research/is-your-semantic-cache-lying
 
 ## Long post (for when X Premium is active)
 A semantic cache at a 0.85 threshold served the wrong answer on 28% of its hits.

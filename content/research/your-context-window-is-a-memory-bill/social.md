@@ -16,7 +16,7 @@ Size for the KV cache first and add the weights second. Take bytes per token fro
 
 ## Link reply
 The config arithmetic for six open models, the 80 GB user counts and where it stops applying: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/your-context-window-is-a-memory-bill
+Code and data: https://github.com/0xadityaa/blogs/tree/main/content/research/your-context-window-is-a-memory-bill
 
 ## Long post (for when X Premium is active)
 On a self-hosted LLM, one long prompt can use more GPU memory than the model.

@@ -11,9 +11,9 @@ Prior art: [Kadavath et al., "Language Models (Mostly) Know What They Know"](htt
 
 ## Artifact
 
-Closed-book TriviaQA validation (rc.nocontext, 17,944 questions), a fixed-seed shuffle, answered in order for a 30-minute budget: 112 questions by Qwen2.5-1.5B-Instruct, then the same 112 by Qwen2.5-0.5B-Instruct. Greedy, 16 tokens, bf16, 4 threads, batches of 8. Everything is in [`content/research/does-it-know-its-wrong/`](https://github.com/0xadityaa/Portfolio/tree/main/content/research/does-it-know-its-wrong); commands and runtime in its README.
+Closed-book TriviaQA validation (rc.nocontext, 17,944 questions), a fixed-seed shuffle, answered in order for a 30-minute budget: 112 questions by Qwen2.5-1.5B-Instruct, then the same 112 by Qwen2.5-0.5B-Instruct. Greedy, 16 tokens, bf16, 4 threads, batches of 8. Everything is in [`content/research/does-it-know-its-wrong/`](https://github.com/0xadityaa/blogs/tree/main/content/research/does-it-know-its-wrong); commands and runtime in its README.
 
-### Expectation (written before the run, [`EXPECTATION.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/does-it-know-its-wrong/EXPECTATION.txt))
+### Expectation (written before the run, [`EXPECTATION.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/does-it-know-its-wrong/EXPECTATION.txt))
 
 1. Accuracy 30 to 40% for 1.5B, 15 to 25% for 0.5B.
 2. AUROC of sequence probability 0.75 to 0.85 for 1.5B; answer length under 0.6.
@@ -34,7 +34,7 @@ Closed-book TriviaQA validation (rc.nocontext, 17,944 questions), a fixed-seed s
 
 ### Environment and raw output
 
-Python 3.12.8, torch 2.7.1, transformers 4.52.4, numpy 2.2.6, macOS (Darwin 25.5.0), 8 cores, 4 threads used, 16 GB RAM shared with other jobs. Load average before the run 14.45, after 97.82 ([`uptime_before_run.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/does-it-know-its-wrong/results/uptime_before_run.txt), [`uptime_after_run.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/does-it-know-its-wrong/results/uptime_after_run.txt)). Raw output: [`analysis.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/does-it-know-its-wrong/results/analysis.txt). A first float32 attempt stalled on swap and was abandoned with no results used.
+Python 3.12.8, torch 2.7.1, transformers 4.52.4, numpy 2.2.6, macOS (Darwin 25.5.0), 8 cores, 4 threads used, 16 GB RAM shared with other jobs. Load average before the run 14.45, after 97.82 ([`uptime_before_run.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/does-it-know-its-wrong/results/uptime_before_run.txt), [`uptime_after_run.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/does-it-know-its-wrong/results/uptime_after_run.txt)). Raw output: [`analysis.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/does-it-know-its-wrong/results/analysis.txt). A first float32 attempt stalled on swap and was abandoned with no results used.
 
 ## Claims and sources
 
@@ -47,8 +47,8 @@ Python 3.12.8, torch 2.7.1, transformers 4.52.4, numpy 2.2.6, macOS (Darwin 25.5
 | Modern neural networks are poorly calibrated; ECE as the measure (abstract read only) | https://arxiv.org/abs/1706.04599 | 1 | 2026-11-27 |
 | Selective classification trades coverage for reliability (abstract read only) | https://arxiv.org/abs/1705.08500 | 1 | 2026-11-27 |
 | Counter: semantic equivalence makes sentence-level uncertainty hard; semantic entropy predicts accuracy better than baselines (abstract read only) | https://arxiv.org/abs/2302.09664 | 1 | 2026-11-27 |
-| The token-F1 rule (at least 0.5) and its cost in false passes | [`exact-match-would-fail-the-humans-too`](https://github.com/0xadityaa/Portfolio/blob/post/exact-match-would-fail-the-humans-too/content/blog/exact-match-would-fail-the-humans-too.md), branch `post/exact-match-would-fail-the-humans-too` | own | 2026-11-27 |
-| Every measured number | [`analysis.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/does-it-know-its-wrong/results/analysis.txt) | artifact | 2026-11-27 |
+| The token-F1 rule (at least 0.5) and its cost in false passes | [`exact-match-would-fail-the-humans-too`](https://github.com/0xadityaa/blogs/blob/main/content/blog/exact-match-would-fail-the-humans-too.md), branch `post/exact-match-would-fail-the-humans-too` | own | 2026-11-27 |
+| Every measured number | [`analysis.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/does-it-know-its-wrong/results/analysis.txt) | artifact | 2026-11-27 |
 
 ## From Aditya
 
@@ -63,7 +63,7 @@ Figures: `calibration-bands.svg` (share right by confidence band, with the mean 
 ### Where each of the six required things is
 
 1. Thesis in the first 150 words: the bold paragraph after the opening.
-2. Artifact: the run in [`content/research/does-it-know-its-wrong/`](https://github.com/0xadityaa/Portfolio/tree/main/content/research/does-it-know-its-wrong), two figures, the cutoff table.
+2. Artifact: the run in [`content/research/does-it-know-its-wrong/`](https://github.com/0xadityaa/blogs/tree/main/content/research/does-it-know-its-wrong), two figures, the cutoff table.
 3. Numbers with their papers: dataset, models and papers linked at first mention; checked 2026-11-27. The post has no cost claims.
 4. Links as the evidence trail: every dataset, model, paper and script is linked at first mention.
 5. Limits: "Where I'd stop trusting this post" (semantic entropy objection first, then sample size, my own grading, task scope).

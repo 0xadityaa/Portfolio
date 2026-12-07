@@ -64,7 +64,7 @@ Saving facts about yourself is the easy part. The hard part is step two: decidin
 
 Paste too little, and the model flies blind. Paste everything you've ever said, and you burn your token budget on trivia. Models also get measurably [worse at noticing facts buried in the middle](https://arxiv.org/abs/2307.03172) of a huge prompt anyway.
 
-I wanted numbers. I've been building a shared memory layer on the side called [Hivemind](https://gethivemind.xyz), which is that cross-tool cheat sheet. I pointed it at [LoCoMo](https://arxiv.org/abs/2402.17753), a public benchmark of long conversations and questions about them, and tested four ways of picking ten notes per question across the same 1,536 questions. The sources and caveats are in the [research note](https://github.com/0xadityaa/Portfolio/blob/main/content/research/why-ai-tools-forget-you.md).
+I wanted numbers. I've been building a shared memory layer on the side called [Hivemind](https://gethivemind.xyz), which is that cross-tool cheat sheet. I pointed it at [LoCoMo](https://arxiv.org/abs/2402.17753), a public benchmark of long conversations and questions about them, and tested four ways of picking ten notes per question across the same 1,536 questions. The sources and caveats are in the [research note](https://github.com/0xadityaa/blogs/blob/main/content/research/why-ai-tools-forget-you.md).
 
 | How the notes get picked | Found the note with the answer | Tokens pasted per question |
 | --- | --- | --- |
@@ -73,7 +73,7 @@ I wanted numbers. I've been building a shared memory layer on the side called [H
 | Meaning search (embeddings) | 70.4% | 389 |
 | Both searches fused, then filtered and packed | 79.5% | 465 |
 
-![Bars of tokens pasted per question: 18,853 for pasting everything against 465 for both searches fused, with how often each found the note](/images/blog/retrieval-tokens-vs-recall.svg "Same 1,536 LoCoMo questions, ten notes per question, offline harness. Sources and caveats in the [research note](https://github.com/0xadityaa/Portfolio/blob/main/content/research/why-ai-tools-forget-you.md).")
+![Bars of tokens pasted per question: 18,853 for pasting everything against 465 for both searches fused, with how often each found the note](/images/blog/retrieval-tokens-vs-recall.svg "Same 1,536 LoCoMo questions, ten notes per question, offline harness. Sources and caveats in the [research note](https://github.com/0xadityaa/blogs/blob/main/content/research/why-ai-tools-forget-you.md).")
 
 Three things stand out.
 

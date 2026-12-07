@@ -38,7 +38,7 @@ $$
 m = z_A - z_B
 $$
 
-Positive means the judge picked the first slot. Every pair runs twice, once as (model_a, model_b) and once swapped. The code is [`judge.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-your-llm-judge-guessing/judge.py), the statistics are [`analyze.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-your-llm-judge-guessing/analyze.py), and the raw margins are in [`raw-0.5b.jsonl`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-your-llm-judge-guessing/raw-0.5b.jsonl) and [`raw-1.5b.jsonl`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-your-llm-judge-guessing/raw-1.5b.jsonl).
+Positive means the judge picked the first slot. Every pair runs twice, once as (model_a, model_b) and once swapped. The code is [`judge.py`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-your-llm-judge-guessing/judge.py), the statistics are [`analyze.py`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-your-llm-judge-guessing/analyze.py), and the raw margins are in [`raw-0.5b.jsonl`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-your-llm-judge-guessing/raw-0.5b.jsonl) and [`raw-1.5b.jsonl`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-your-llm-judge-guessing/raw-1.5b.jsonl).
 
 Agreement counts per human vote. One more thing about the 825 pairs: 340 of them are the same matchup listed twice, once per model order, with different human voters. That makes 655 distinct matchups, and the 95% intervals resample those 655 instead of treating the mirrored pairs as strangers.
 
@@ -48,7 +48,7 @@ The same thing every time. Slot A, 825 times out of 825, in both orders. The sma
 
 That makes its one-order agreement with humans a tautology. Humans picked the first-listed answer in 51.4% of votes, and a judge that always says "first" agrees 51.4% of the time. Swapped, it drops to 48.6%.
 
-![Horizontal bars of the share of verdicts that pick the first slot: the 0.5B judge picks it in 100% of verdicts in both orders, the 1.5B judge in 25% and 33%.](/images/blog/judge-picks-first-slot.svg "Share of verdicts that pick the first slot, from [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-your-llm-judge-guessing/output.txt). Qwen2.5-0.5B on 825 pairs, Qwen2.5-1.5B on a seeded subset of 100 pairs.")
+![Horizontal bars of the share of verdicts that pick the first slot: the 0.5B judge picks it in 100% of verdicts in both orders, the 1.5B judge in 25% and 33%.](/images/blog/judge-picks-first-slot.svg "Share of verdicts that pick the first slot, from [`output.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-your-llm-judge-guessing/output.txt). Qwen2.5-0.5B on 825 pairs, Qwen2.5-1.5B on a seeded subset of 100 pairs.")
 
 Think of a coin that lands heads on every flip. You learn nothing from a flip, and you learn nothing from flipping it a second time with the sides swapped. The coin isn't perfectly constant, though.
 
@@ -62,7 +62,7 @@ $$
 
 If $$s > 0$$, the first model wins. That one subtraction takes the 0.5B judge from 51.4% to **63.2% agreement with humans** (59.5 to 66.8). It's a real signal, because the interval no longer touches 50.
 
-![Horizontal bars of agreement with human votes for the 0.5B judge on 825 pairs: 51.4% from one order, 63.2% from both orders subtracted, 73.2% for picking the longer answer, 82.6% between two humans.](/images/blog/judge-agreement-with-humans.svg "Agreement with human votes, Qwen2.5-0.5B, 825 pairs and 1,106 votes. Human against human uses the 236 pairs with two or more non-tie votes. Intervals and the other baselines are in [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-your-llm-judge-guessing/output.txt).")
+![Horizontal bars of agreement with human votes for the 0.5B judge on 825 pairs: 51.4% from one order, 63.2% from both orders subtracted, 73.2% for picking the longer answer, 82.6% between two humans.](/images/blog/judge-agreement-with-humans.svg "Agreement with human votes, Qwen2.5-0.5B, 825 pairs and 1,106 votes. Human against human uses the 236 pairs with two or more non-tie votes. Intervals and the other baselines are in [`output.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-your-llm-judge-guessing/output.txt).")
 
 Now the part that stings. A rule with zero parameters, "pick the longer answer by character count", agrees with humans **73.2% of the time** (70.0 to 76.5), counted per vote on the same 825 pairs. The 0.5B judge, even after the fix, loses to `len()`. Two humans agree with each other 82.6% (77.5 to 87.4), which is the ceiling to compare against.
 

@@ -11,7 +11,7 @@ Prior art: [Ethayarajh 2019](https://arxiv.org/abs/1909.00512) on anisotropy; th
 
 ## Artifact
 
-[`content/research/is-your-semantic-cache-lying/`](https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-your-semantic-cache-lying). 5,000 QQP validation pairs, seed 20261127, three models, 4 threads. Expectation: [`EXPECTATION.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-your-semantic-cache-lying/EXPECTATION.txt). Raw output: [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-your-semantic-cache-lying/output.txt).
+[`content/research/is-your-semantic-cache-lying/`](https://github.com/0xadityaa/blogs/tree/main/content/research/is-your-semantic-cache-lying). 5,000 QQP validation pairs, seed 20261127, three models, 4 threads. Expectation: [`EXPECTATION.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-your-semantic-cache-lying/EXPECTATION.txt). Raw output: [`output.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-your-semantic-cache-lying/output.txt).
 
 ### What happened
 
@@ -37,7 +37,7 @@ Python 3.12.8, torch 2.15.0, transformers 5.24.1, numpy 2.5.5, macOS (Darwin 25.
 | QQP is part of GLUE | https://arxiv.org/abs/1804.07461 | 1 | 2026-11-27 |
 | GPTCache is an open-source semantic cache | https://github.com/zilliztech/GPTCache | 1 | 2026-11-27 |
 | Quora's own description of label quality | https://quoradata.quora.com/First-Quora-Dataset-Release-Question-Pairs returned 403; not used | n/a | 2026-11-27 |
-| Every measured number | [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-your-semantic-cache-lying/output.txt) | artifact | 2026-11-27 |
+| Every measured number | [`output.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-your-semantic-cache-lying/output.txt) | artifact | 2026-11-27 |
 
 Counter-argument: QQP negatives are hard by construction and real traffic has many easy misses, so the false-hit share overstates it. It is the first item in the post's limits.
 

@@ -17,7 +17,7 @@ tags:
 
 I asked a small model for the capital of Australia at temperature 0, a hundred times. It said Sydney a hundred times. Perfectly consistent, perfectly wrong.
 
-Then I raised the temperature to 0.7 and asked a hundred more. It said Canberra 54 times ([raw output](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-temperature-zero-deterministic/output-sample.txt)).
+Then I raised the temperature to 0.7 and asked a hundred more. It said Canberra 54 times ([raw output](https://github.com/0xadityaa/blogs/blob/main/content/research/is-temperature-zero-deterministic/output-sample.txt)).
 
 Repeatable, though? On its own, yes: twenty greedy runs gave one output. Batched with other prompts in bf16, 75 of 200 outputs changed, and in fp32 none did. I ran [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) on my Mac's CPU, four threads, to find all of this out.
 
@@ -40,13 +40,13 @@ $$
 
 Small $$T$$ widens the gaps between scores, so the leader takes more of the mass. As $$T \to 0$$, all of it lands on $$\arg\max_i z_i$$. That is greedy decoding, and "temperature 0" is shorthand for it (a real API special-cases 0, since you can't divide by it).
 
-For "Pick a number between 1 and 10", the model gives 7 a 98.2% share at T=0.2 and 39.7% at T=1.0 ([`output-dist.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-temperature-zero-deterministic/output-dist.txt)). For "What is the capital of France?" Paris keeps 98.7% even at T=1.0. Temperature only matters where the model is torn. Temperature is the volume knob on the runner-up, and on an easy question there isn't one.
+For "Pick a number between 1 and 10", the model gives 7 a 98.2% share at T=0.2 and 39.7% at T=1.0 ([`output-dist.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-temperature-zero-deterministic/output-dist.txt)). For "What is the capital of France?" Paris keeps 98.7% even at T=1.0. Temperature only matters where the model is torn. Temperature is the volume knob on the runner-up, and on an easy question there isn't one.
 
-One trap for anyone reproducing this: Qwen's shipped generation config applies temperature 0.7, top-p 0.8, top-k 20 and a repetition penalty. [`common.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-temperature-zero-deterministic/common.py) overrides all four so the sweeps below are plain sampling.
+One trap for anyone reproducing this: Qwen's shipped generation config applies temperature 0.7, top-p 0.8, top-k 20 and a repetition penalty. [`common.py`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-temperature-zero-deterministic/common.py) overrides all four so the sweeps below are plain sampling.
 
 ## Does temperature zero give the best answer?
 
-Not reliably, and not by much either way. I wrote [50 short-answer questions](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-temperature-zero-deterministic/questions.py) (capitals, science, arithmetic, a few programming facts) and ran each at five settings, 30 samples per sampled setting. The intervals are a bootstrap over questions, 10,000 resamples ([`sweep50.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-temperature-zero-deterministic/sweep50.py), [`output-sweep50-redo.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-temperature-zero-deterministic/output-sweep50-redo.txt)).
+Not reliably, and not by much either way. I wrote [50 short-answer questions](https://github.com/0xadityaa/blogs/blob/main/content/research/is-temperature-zero-deterministic/questions.py) (capitals, science, arithmetic, a few programming facts) and ran each at five settings, 30 samples per sampled setting. The intervals are a bootstrap over questions, 10,000 resamples ([`sweep50.py`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-temperature-zero-deterministic/sweep50.py), [`output-sweep50-redo.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-temperature-zero-deterministic/output-sweep50-redo.txt)).
 
 | Setting | Mean accuracy | Difference from greedy (95% interval) |
 | --- | ---: | ---: |
@@ -56,7 +56,7 @@ Not reliably, and not by much either way. I wrote [50 short-answer questions](ht
 | T = 1.0 | 64.7% | -9.3 (-15.8, -3.1) |
 | T = 1.5 | 38.3% | -35.7 (-45.5, -26.1) |
 
-![Horizontal bars of mean accuracy over 50 questions: greedy 74.0 percent, temperature 0.2 74.7, 0.7 70.7, 1.0 64.7 and 1.5 38.3 percent.](/images/blog/temperature-accuracy-by-setting.svg "Mean accuracy over 50 questions, 30 samples per sampled setting, Qwen2.5-0.5B-Instruct on CPU. Raw numbers in [`results-sweep50.json`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-temperature-zero-deterministic/results-sweep50.json).")
+![Horizontal bars of mean accuracy over 50 questions: greedy 74.0 percent, temperature 0.2 74.7, 0.7 70.7, 1.0 64.7 and 1.5 38.3 percent.](/images/blog/temperature-accuracy-by-setting.svg "Mean accuracy over 50 questions, 30 samples per sampled setting, Qwen2.5-0.5B-Instruct on CPU. Raw numbers in [`results-sweep50.json`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-temperature-zero-deterministic/results-sweep50.json).")
 
 Up to 0.7, I can't separate sampling from greedy. That matches [Renze and Guven](https://arxiv.org/abs/2402.05201), who found no significant effect on problem-solving accuracy for temperatures from 0.0 to 1.0. I had predicted T=0.7 would land five to ten points under greedy. It landed 3.3 under, inside the noise. I was wrong.
 
@@ -70,9 +70,9 @@ On one machine, yes. I ran greedy 20 times on each of three prompts and got one 
 
 Floating-point addition isn't associative: $$(a + b) + c \ne a + (b + c)$$ in general. I summed the same 1,000,000 float32 numbers in eight orders and got six different totals, with a spread of 0.031 between ascending and descending sort (the shuffled orders stayed within 0.00018 of each other). A matmul picks its summation order from the shape of the work, so if the batch shape changes, the order might change.
 
-I checked that directly. The same prompt at batch size 1, then copied 2, 8 and 32 times: the logits were identical to the last bit, in fp32 and in bf16 (max difference 0.000e+00, [`output-determinism.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-temperature-zero-deterministic/output-determinism.txt)). I had predicted differences near 1e-5 and 1e-1. Wrong again: on this CPU, identical rows don't disturb each other.
+I checked that directly. The same prompt at batch size 1, then copied 2, 8 and 32 times: the logits were identical to the last bit, in fp32 and in bf16 (max difference 0.000e+00, [`output-determinism.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-temperature-zero-deterministic/output-determinism.txt)). I had predicted differences near 1e-5 and 1e-1. Wrong again: on this CPU, identical rows don't disturb each other.
 
-A real batch has different prompts, so it needs padding. I took 200 prompts, generated 64 tokens greedily for each one alone, then again inside a left-padded batch of 8 ([`determinism.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-temperature-zero-deterministic/determinism.py)).
+A real batch has different prompts, so it needs padding. I took 200 prompts, generated 64 tokens greedily for each one alone, then again inside a left-padded batch of 8 ([`determinism.py`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-temperature-zero-deterministic/determinism.py)).
 
 ![Two bars: no prompt out of 200 changed its greedy text in fp32 when batched, and 75 out of 200 changed in bf16.](/images/blog/greedy-flips-fp32-vs-bf16.svg "Prompts whose 64-token greedy text changed between batch size 1 and a left-padded batch of 8, 200 prompts. fp32: 0 (95% interval 0.0 to 1.9%). bf16: 75 (31.1% to 44.4%).")
 
@@ -80,7 +80,7 @@ fp32 changed nothing. bf16 changed 37.5% of the outputs, and the median flip sta
 
 ## Why does bf16 flip and fp32 doesn't?
 
-Because bf16 is coarse. It keeps eight significant bits, and the top logits here run from 15.6 to 26.1 ([`output-logit-scale.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-temperature-zero-deterministic/output-logit-scale.txt)). Between 16 and 32 the spacing is $$2^{4} \times 2^{-7} = 0.125$$, so two competing tokens often land on the same value or one step apart. When a different batch shape nudges one of them by a rounding error, argmax picks the other token.
+Because bf16 is coarse. It keeps eight significant bits, and the top logits here run from 15.6 to 26.1 ([`output-logit-scale.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-temperature-zero-deterministic/output-logit-scale.txt)). Between 16 and 32 the spacing is $$2^{4} \times 2^{-7} = 0.125$$, so two competing tokens often land on the same value or one step apart. When a different batch shape nudges one of them by a rounding error, argmax picks the other token.
 
 ![Bar chart of the 75 bf16 flips by the gap between the top two logits where the text first split: 43 at 0.000, 30 at 0.125 and 2 at 0.250.](/images/blog/greedy-flip-logit-gap.svg "Gap between the top two logits at the first differing token, for the 75 bf16 flips. Same run as the previous figure.")
 
@@ -98,7 +98,7 @@ The vendors say it plainly. Anthropic's [glossary](https://platform.claude.com/d
 
 **One small model on one CPU.** A 0.5B model's mistakes aren't a frontier model's mistakes, and a GPU kernel has its own summation order. I'd expect the shape of the result to travel, not the rates.
 
-**50 questions and 30 samples.** The T=0.7 gap includes zero. The first pass also had two grading bugs: my normaliser stripped the accent from "Brasília", so a correct greedy answer scored zero, and three answers were cut off at 8 tokens. I fixed both and reran those four questions at 24 tokens, all five settings, same seeds, so greedy and every sampled setting were rescored the same way. The other 46 keep their first-pass results (none of their accepted answers has an accent). The first-pass output is still in [`output-sweep50.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-temperature-zero-deterministic/output-sweep50.txt) (greedy 68.0%, T=0.7 67.2%).
+**50 questions and 30 samples.** The T=0.7 gap includes zero. The first pass also had two grading bugs: my normaliser stripped the accent from "Brasília", so a correct greedy answer scored zero, and three answers were cut off at 8 tokens. I fixed both and reran those four questions at 24 tokens, all five settings, same seeds, so greedy and every sampled setting were rescored the same way. The other 46 keep their first-pass results (none of their accepted answers has an accent). The first-pass output is still in [`output-sweep50.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-temperature-zero-deterministic/output-sweep50.txt) (greedy 68.0%, T=0.7 67.2%).
 
 **Padding and shape are tangled.** Identical rows gave bit-identical logits, and padded batches flipped. I can't say which of padding or batch shape does the damage. I also didn't test top-p or a hosted model.
 

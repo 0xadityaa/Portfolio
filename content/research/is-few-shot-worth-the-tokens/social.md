@@ -16,7 +16,7 @@ Before you add an example, print the exact string your model sees and check that
 
 ## Link reply
 Every template variant, the paired tests and the cost table at three volumes: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-few-shot-worth-the-tokens
+Code and data: https://github.com/0xadityaa/blogs/tree/main/content/research/is-few-shot-worth-the-tokens
 
 ## Long post (for when X Premium is active)
 Eight few-shot examples made a Qwen2.5-0.5B prompt 5.5 times longer and bought 3 points of accuracy.

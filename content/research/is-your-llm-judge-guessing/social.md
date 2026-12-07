@@ -13,7 +13,7 @@ A 1.5B judge moves the bias instead of removing it: slot B in 71% of verdicts, t
 Run every pair in both orders and count how often the judge picks one slot. Put "pick the longer answer" next to it. If your judge cannot beat len(), it is guessing with extra steps.
 
 ## Link reply
-The full write-up, with the agreement table and a one-pass fix: <BLOG_URL> and the code and raw margins: https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-your-llm-judge-guessing
+The full write-up, with the agreement table and a one-pass fix: <BLOG_URL> and the code and raw margins: https://github.com/0xadityaa/blogs/tree/main/content/research/is-your-llm-judge-guessing
 
 ## Long post (for when X Premium is active)
 A small LLM judge on MT-Bench: Qwen2.5-0.5B picked answer A on 825 of 825 pairs, and A again on all 825 with the answers swapped.

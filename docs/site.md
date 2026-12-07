@@ -24,6 +24,8 @@ Warm charcoal and clay, in the spirit of Claude's dark interface, with custom-dr
 
 The home page is the whole introduction, in this order: hero and bio, what he is building (`DATA.building`, one product at a time, with its own artwork), latest writing, selected projects, experience and education on one timeline beside the stack, then a bare row of social icons (no heading, no email button). Hobbies do not get a section. There is no about page; `/about` redirects home.
 
+Individual blog post pages (`/blog/[slug]`) render as pure Server Components and include `<Signature />`, a static subscribe card linking Substack (`DATA.contact.social.Substack.url`) and `/rss.xml`, and a link to the post's Markdown source on public `0xadityaa/blogs` (`DATA.blogsRepo`, since `0xadityaa/Portfolio` is private). Footer source links also point to `DATA.blogsRepo`, and `src/lib/markdown-pages.ts` mirrors both links in `.md` twins.
+
 ## Performance budget
 
 Every page is rendered to HTML on the server and served from Vercel's CDN, refreshed every 10 minutes (`revalidate = 600`) so a scheduled post appears on time. Keep it that way:

@@ -13,7 +13,7 @@ The middle was the lowest slot on every metric I recorded. On F1 it sits 10.4 po
 Only 20 of the 74 questions changed outcome with position, since 28 were right everywhere and 26 wrong everywhere. Test your own prompt by asking each question three times with the evidence first, middle and last, then compare per question.
 
 ## Link reply
-The full write-up with intervals, the 14.8-point detection limit and the code: <BLOG_URL> and https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-the-middle-really-lost
+The full write-up with intervals, the 14.8-point detection limit and the code: <BLOG_URL> and https://github.com/0xadityaa/blogs/tree/main/content/research/is-the-middle-really-lost
 
 ## Long post (for when X Premium is active)
 Six irrelevant paragraphs cost a 0.5B model 11.3 points of accuracy. Moving the answer to the middle of the prompt cost at most 9.5.

@@ -16,7 +16,7 @@ Before you add a server, run its tools/list and count the tokens. If it costs mo
 
 ## Link reply
 The token counts per server, the monthly bill at three volumes, and where caching stops helping: <BLOG_URL>
-Script and raw tool lists: https://github.com/0xadityaa/Portfolio/tree/main/content/research/every-mcp-server-taxes-every-prompt
+Script and raw tool lists: https://github.com/0xadityaa/blogs/tree/main/content/research/every-mcp-server-taxes-every-prompt
 
 ## Long post (for when X Premium is active)
 Ten MCP servers add 23,895 tokens to every request, before you type a word.

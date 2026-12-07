@@ -16,7 +16,7 @@ Log the probability of every answer, then pick the cutoff on graded examples you
 
 ## Link reply
 The measurements, the grading corrections and the cutoff table: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/does-it-know-its-wrong
+Code and data: https://github.com/0xadityaa/blogs/tree/main/content/research/does-it-know-its-wrong
 
 ## Long post (for when X Premium is active)
 A small model's probability for its own answer works as an "I don't know" switch.

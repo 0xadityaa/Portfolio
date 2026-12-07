@@ -16,7 +16,7 @@ Rule: turn any "small percentage applied repeatedly" into a half-life before you
 
 ## Link reply
 The decay table, the replacement curve and a second bug in the same file, a token-budget packer that ignored token size: <BLOG_URL>
-Research note: https://github.com/0xadityaa/Portfolio/blob/main/content/research/five-percent-a-day-sounds-gentle.md
+Research note: https://github.com/0xadityaa/blogs/blob/main/content/research/five-percent-a-day-sounds-gentle.md
 
 ## Long post (for when X Premium is active)
 A 5% daily age penalty in a ranking function has a half-life of 13.5 days.

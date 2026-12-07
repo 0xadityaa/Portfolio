@@ -130,7 +130,32 @@ export default async function BlogPost(props: BlogParams) {
       <FigureMotion />
       <Signature />
 
-      <footer className="mt-16 space-y-3 text-sm leading-relaxed text-muted-foreground">
+      <section
+        aria-label="Subscribe"
+        className="mt-12 rounded-2xl border border-border bg-card p-5 sm:p-6"
+      >
+        <h2 className="font-serif text-xl font-medium tracking-tight text-foreground">
+          Get the next benchmark in your inbox
+        </h2>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+          New experiments, cost models, and failure breakdowns go out weekly with raw code and data attached.
+        </p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+          <a
+            href={DATA.contact.social.Substack.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link"
+          >
+            Subscribe on Substack
+          </a>
+          <Link href="/rss.xml" prefetch={false} className="link">
+            RSS feed
+          </Link>
+        </div>
+      </section>
+
+      <footer className="mt-12 space-y-3 text-sm leading-relaxed text-muted-foreground">
         <p>
           That&apos;s a wrap. I&apos;m{" "}
           <Link href="/" className="link">
@@ -145,7 +170,7 @@ export default async function BlogPost(props: BlogParams) {
         <p>
           Caught a mistake?{" "}
           <a
-            href={`${DATA.repo}/blob/main/content/blog/${post.slug}.md`}
+            href={`${DATA.blogsRepo}/blob/main/content/blog/${post.slug}.md`}
             target="_blank"
             rel="noopener noreferrer"
             className="link"

@@ -16,7 +16,7 @@ Finding the note is not answering. With a tiny model answering the questions, ac
 
 ## Link reply
 The four retrieval setups, the token costs and what I did not measure: <BLOG_URL>
-Sources and caveats: https://github.com/0xadityaa/Portfolio/blob/main/content/research/why-ai-tools-forget-you.md
+Sources and caveats: https://github.com/0xadityaa/blogs/blob/main/content/research/why-ai-tools-forget-you.md
 
 ## Long post (for when X Premium is active)
 AI memory is a search plus a paste, so memory quality is retrieval quality.

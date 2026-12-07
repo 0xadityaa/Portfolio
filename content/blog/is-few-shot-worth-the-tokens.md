@@ -19,7 +19,7 @@ Examples in a prompt are billed on every request. And if you hand-build prompts 
 
 **On this 0.5B model and task, eight shots added no measurable gain and 418 tokens to every request. A mismatched template scored 25% and 31% because the answer position broke, which says nothing about whether the model can classify.**
 
-I ran Qwen2.5-0.5B-Instruct on CPU with four template variants and four shot counts. The prompt with no chat template scored highest, 70% with no examples and 77% with eight, but only one of its three example sets clears p < 0.05, so I'd call that a hint, not a finding. The scripts, predictions and logs are in [the artifact folder](https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-few-shot-worth-the-tokens).
+I ran Qwen2.5-0.5B-Instruct on CPU with four template variants and four shot counts. The prompt with no chat template scored highest, 70% with no examples and 77% with eight, but only one of its three example sets clears p < 0.05, so I'd call that a hint, not a finding. The scripts, predictions and logs are in [the artifact folder](https://github.com/0xadityaa/blogs/tree/main/content/research/is-few-shot-worth-the-tokens).
 
 ## The short version
 
@@ -49,7 +49,7 @@ The four templates:
 - **Llama-2 template.** The same prompt in Llama-2's `[INST]` format, what you get by copying a template from the wrong model card.
 - **No template.** Plain text: the instruction, then "Article: ..." and "Category: ..." pairs, ending on "Category:".
 
-The shared prefix runs once and its cache serves all 100 articles; a cached run matches a full forward pass to within 6e-5 in logit, per [`run-0.5b.part2.log`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-few-shot-worth-the-tokens/run-0.5b.part2.log). The code is [`run.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-few-shot-worth-the-tokens/run.py), the summaries are [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-few-shot-worth-the-tokens/output.txt), and the predictions are in [`raw-0.5b.jsonl`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-few-shot-worth-the-tokens/raw-0.5b.jsonl).
+The shared prefix runs once and its cache serves all 100 articles; a cached run matches a full forward pass to within 6e-5 in logit, per [`run-0.5b.part2.log`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-few-shot-worth-the-tokens/run-0.5b.part2.log). The code is [`run.py`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-few-shot-worth-the-tokens/run.py), the summaries are [`output.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-few-shot-worth-the-tokens/output.txt), and the predictions are in [`raw-0.5b.jsonl`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-few-shot-worth-the-tokens/raw-0.5b.jsonl).
 
 | Prompt | Shots | Tokens per query | Accuracy | Per example set | Label mass |
 | --- | --- | --- | --- | --- | --- |
@@ -67,7 +67,7 @@ Zero shots has one set. Tokens are Qwen tokens for the full prompt. The mismatch
 
 ## Do more examples help?
 
-Barely, and not smoothly. One shot dropped accuracy in all three sets, by 5, 11 and 7 points; the sign test against zero shots gives p = 0.125, 0.001 and 0.039 ([`paired.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-few-shot-worth-the-tokens/paired.txt)). At one shot the model calls 61% of articles Business, its worst skew of any count.
+Barely, and not smoothly. One shot dropped accuracy in all three sets, by 5, 11 and 7 points; the sign test against zero shots gives p = 0.125, 0.001 and 0.039 ([`paired.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-few-shot-worth-the-tokens/paired.txt)). At one shot the model calls 61% of articles Business, its worst skew of any count.
 
 Three shots put it back at 65%. Eight reached 69%, but the sets disagree (66, 68 and 73) and none clears p = 0.05 against zero shots (best: set 3, p = 0.065). That's no detectable gain, not a small one: 69% on 100 articles is anywhere from 59% to 77%.
 
@@ -81,7 +81,7 @@ Llama-2's format has the same problem with no examples: label mass 0.000, accura
 
 One result I didn't expect, and would call a hint: the prompt with no template at all beat the model's own, by 4 points at zero shots (one set) and by 7 to 10 points at eight, in all three sets. Paired on the same articles at eight shots, no template got 13 right that the own template missed, against 3 the other way (p = 0.021), then 10 against 3 (p = 0.092) and 13 against 6 (p = 0.167). Only the first set clears p = 0.05, so three sets pointing the same way is a hint, not proof. I expected the opposite (I wrote down beforehand that it would cost a few points), and I can't say from this run why the plain cue works.
 
-![Accuracy against prompt tokens for Qwen2.5-0.5B on 100 AG News articles. The model's own template scores 66% at 0 shots and 69% at 8. No template scores 70% and 77%. A Llama-2 template scores 31% at 0 shots and 58% at 8, and a chat template missing its assistant header scores 25%, both because the answer position broke.](/images/blog/few-shot-vs-template.svg "Accuracy against prompt tokens, Qwen2.5-0.5B-Instruct, 100 AG News articles. The 25% and 31% points have label mass 0.000: the answer position broke, so they say nothing about ability. From [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-few-shot-worth-the-tokens/output.txt). Bars run from the lowest to the highest of three example sets. The figure is drawn by [`make_figure.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-few-shot-worth-the-tokens/make_figure.py).")
+![Accuracy against prompt tokens for Qwen2.5-0.5B on 100 AG News articles. The model's own template scores 66% at 0 shots and 69% at 8. No template scores 70% and 77%. A Llama-2 template scores 31% at 0 shots and 58% at 8, and a chat template missing its assistant header scores 25%, both because the answer position broke.](/images/blog/few-shot-vs-template.svg "Accuracy against prompt tokens, Qwen2.5-0.5B-Instruct, 100 AG News articles. The 25% and 31% points have label mass 0.000: the answer position broke, so they say nothing about ability. From [`output.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-few-shot-worth-the-tokens/output.txt). Bars run from the lowest to the highest of three example sets. The figure is drawn by [`make_figure.py`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-few-shot-worth-the-tokens/make_figure.py).")
 
 ## What do the tokens cost?
 
@@ -99,7 +99,7 @@ For dollars I use [Claude Sonnet 5.5](https://platform.claude.com/docs/en/about-
 | 100,000 | $83.53 | $4.18 |
 | 10,000,000 | $8,353.33 | $417.67 |
 
-Fixed examples at the front of a prompt are what a cache rewards, as in [Does Prompt Caching Always Save?](/blog/prompt-caching-rewards-boring-prompts). Caching fixes the bill, not the length: the 418 tokens still fill the context window. The script is [`cost.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-few-shot-worth-the-tokens/cost.py), with its output in [`cost.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-few-shot-worth-the-tokens/cost.txt).
+Fixed examples at the front of a prompt are what a cache rewards, as in [Does Prompt Caching Always Save?](/blog/prompt-caching-rewards-boring-prompts). Caching fixes the bill, not the length: the 418 tokens still fill the context window. The script is [`cost.py`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-few-shot-worth-the-tokens/cost.py), with its output in [`cost.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-few-shot-worth-the-tokens/cost.txt).
 
 ## Where I'd stop trusting this post
 
@@ -109,7 +109,7 @@ Fixed examples at the front of a prompt are what a cache rewards, as in [Does Pr
 
 **Template format isn't one thing.** [Sclar et al.](https://arxiv.org/abs/2310.11324) report accuracy differences of up to 76 points from meaning-preserving formatting changes, so four variants sample a far bigger space. And a model that would generate the right label after a wrong template looks dead in the 25% and 31% rows, because I only scored label logits. 
 
-**I didn't run the 1.5B model.** I planned Qwen2.5-1.5B-Instruct, but the shared machine stalled one set for an hour. Load readings are in the [README](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-few-shot-worth-the-tokens/README.md).
+**I didn't run the 1.5B model.** I planned Qwen2.5-1.5B-Instruct, but the shared machine stalled one set for an hour. Load readings are in the [README](https://github.com/0xadityaa/blogs/blob/main/content/research/is-few-shot-worth-the-tokens/README.md).
 
 ## The takeaway
 

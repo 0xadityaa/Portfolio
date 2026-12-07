@@ -2,11 +2,12 @@
 
 How Aditya's writing gets read, packaged, distributed, and monetized across `0xadityaa.dev`, X, Substack, and dev.to. `docs/blog/workflow.md` covers how a blog essay is drafted; this document governs the autonomous 24/7 distribution and revenue loop around it.
 
-## Baseline (2026-12-06)
+## Baseline & setup status (2026-12-07)
 
-- **X (`@0xadityaa`):** 33 followers, 108 following, 133 posts, `is_blue_verified: false`.
-- **Published social output (Nov 16 – Dec 5):** 38 Typefully-posted tweets produced 1,054 total views (mean 27.7, median 20.5, min 8, max 178), 57 likes, 0 retweets, and 0 bookmarks.
-- **Triage completed:** All 120 stale pre-scheduled drafts (`needs-review`) were paused back to `draft` (`paused-pre-factory`), and all 17 open `Post:` PRs (`#135`–`#165`) were labelled `hold` so we relaunch cleanly at one pillar per week with X Articles.
+- **X (`@0xadityaa`):** Early-stage account with X Premium active (`is_blue_verified: true`, 34 followers on 2026-12-06). Goal: reach **500 verified followers** for X Original Content Rewards.
+- **Public vs private repos:** `0xadityaa/Portfolio` is private (site, analytics ledger, automation). Public article links and reproducible benchmark artifacts live at `https://github.com/0xadityaa/blogs`, synced automatically via `.github/workflows/sync-blogs.yml`.
+- **Flagship "Start Here" post:** `scripts/factory/publish-start-here.mjs` builds and publishes/schedules a 4-card conversion post showcasing core benchmarks (`23,895` MCP tokens, `48.8%` step-14 loop decay, `2.8 req/hr` cache break-even, `17 -> 10.8M` int4 perplexity) with `0xadityaa.dev/blog`, `github.com/0xadityaa/blogs`, and `substack.com/@0xadityaa` links in the reply.
+- **Substack pack & capture:** `npm run substack:pack` (`scripts/factory/export-substack-pack.mjs`) builds Substack-ready `issue.md` files and 1200px PNG figures in `content/substack/`, while every blog post page carries a Server-Component subscribe card linking `https://substack.com/@0xadityaa` and `/rss.xml`.
 
 ## What failed and how the factory fixes it
 
@@ -40,12 +41,11 @@ Track weekly: followers and verified followers, verified impressions over the tr
 
 ## 24/7 Serverless Autonomous Loop
 
-- **Edge Pulse (`workers/content-pulse/`):** Cloudflare Worker cron (`*/30 * * * *`) watches HN/ArXiv AI breakouts and dispatches `content-factory-pulse` to GitHub Actions.
+- **Edge Pulse (`workers/content-pulse/`):** Cloudflare Worker cron (`*/30 * * * *`) watches HN/ArXiv AI breakouts and dispatches `content-factory-pulse` to private `0xadityaa/Portfolio` GitHub Actions (`GITHUB_DISPATCH_TOKEN` PAT required).
 - **Multi-Provider Factory (`.github/workflows/content-factory.yml`):**
-  1. `scripts/factory/radar.mjs` scans X VIPs, niche search outliers (`V/F > 15x`, `Bm/L > 1.3`), HN, ArXiv, and optional Grok (`XAI_API_KEY`).
-  2. **Claude Pro (`claude -p`)** verifies numbers against `content/blog/` & `content/research/` (`evidence-index.mjs`).
-  3. **Gemini Pro (`gemini -p` with Claude fallback)** packages titles, 3-line reader-stake hooks, X/Substack copy, and PNG data cards.
-  4. **OpenCode Go + Node Publisher** validates via `npm run social:check`, uploads PNG media, schedules Typefully `x` / `x_article` / `substack` slots, and sends rate-capped VIP replies (`scripts/factory/x-client.mjs`).
+  1. `scripts/factory/radar.mjs` scans the 35-account Blue-verified-weighted watchlist in `content/analytics/vip-watchlist.json` (plus `author_verified` and builder-tier boosts from `enrichWithFxTwitter`), niche search outliers (`V/F > 15x`, `Bm/L > 1.3`), HN, ArXiv, and optional Grok (`XAI_API_KEY`).
+  2. **Claude Pro / Gemini Pro / OpenCode Go (`scripts/factory/cli-llm.mjs`)** use 3-way bidirectional fallbacks (`claude <-> gemini <-> opencode`, plus `runCliJson` fallback on non-JSON quota banners) so no step stalls on a 5-hour quota window.
+  3. **Node Publisher & Safety Gates** validate via `npm run social:check`, upload PNG media, schedule Typefully `x` / `x_article` / `substack` slots, and send rate-capped VIP replies (`scripts/factory/x-client.mjs`).
 - **Self-Evolution (`.github/workflows/content-evolve.yml`):** Daily `scripts/factory/evolve.mjs` updates `content/analytics/ledger.json`, recalculates `strategy-weights.json` by `Bookmarks/View` and `Bookmarks/Likes`, queues 5 fresh variations for any `>=3x` outlier (`outlier-queue.json`), and queues 60-day winner reruns.
 
 ### Launch sequence
