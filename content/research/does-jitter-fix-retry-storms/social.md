@@ -1,63 +1,46 @@
-## Thread
+## Card
+Hero "5.7% to 50.9%" in clay (#D97757) with the line "2,400 clients, 1,000 RPM limit: plain backoff vs full jitter", and beneath it a second line in #FAF9F5 "sustained overload: 85.3% of calls wasted", on a #30302E background, 1200x675, no title text. Reuse the bars in public/images/blog/retry-overload-calls-per-success.svg as the lower half.
 
-In my simulation, 2,400 clients hit a 1,000 RPM API at once. Plain backoff got 5.7% an answer. Full jitter got 50.9%.
+## Launch thread
+Your 429 handler needs pacing, not just jitter. In a simulation of 2,400 clients against a 1,000 RPM limit, full jitter lifted success from 5.7% to 50.9%, then wasted 85.3% of calls once the overload was sustained.
 
-Then I made the overload permanent. Jitter did nothing. Simulated, with parameters I assumed, not production data ↓
-[image: /images/blog/retry-herd-calls-per-second.svg]
+[image: the card]
 ---
-Without jitter, every client sleeps the same 1, 2, 4, 8 seconds, so the herd comes back in eight walls of about 2,300 calls each against a capacity of 16.7 a second.
-
-Full jitter spreads the same retries into a smear. Calls per success: 137.7 vs 14.5.
+Plain backoff makes every client sleep the same 1, 2, 4, 8 seconds, so the herd returns in eight walls of about 2,300 calls against a capacity of 16.7 a second. Full jitter spreads the same retries into a decaying smear: 14.5 calls per success against 137.7.
 ---
-Under sustained 1.5x overload, retry-at-once, backoff, 25% jitter and full jitter all hold goodput at the limit (16.5/s) and waste 84% to 87% of their calls.
-
-Jitter reorders who gets rejected. It doesn't shrink the queue.
+At a sustained 1.5x overload, retry-at-once, plain backoff, 25% jitter and full jitter all held goodput at the limit and wasted 84% to 87% of their calls. Jitter reorders who gets rejected, it does not shrink the queue.
 ---
-What worked: a shared client-side token bucket at 0.9 of the limit, then shedding any call that would wait over 30 s.
+What cut the waste was a shared client-side token bucket at 0.9 of the limit (1.4 calls per success), then shedding any call that would wait over 30 s: 1.0 calls per success, p99 down from 118.8 s to 39.0 s, and 33.8% of requests refused.
 
-→ calls per success 6.8 → 1.0
-→ wasted calls 85.3% → 0.0%
-→ p99 118.8 s → 39.0 s
-→ 33.8% of requests refused
----
-A breaker fixes a different failure, at a price. In a simulated 80% brownout it cut wasted calls from 68.0% to 3.3% and cost 44% of goodput.
+## Link reply
+The simulator, the three scenarios and every assumed parameter: <BLOG_URL> and https://github.com/0xadityaa/Portfolio/tree/main/content/research/does-jitter-fix-retry-storms
 
-Pace first, jitter the rest, shed at your timeout.
+## Long post (for when X Premium is active)
+Your retry jitter fixes a thundering herd and does nothing for sustained overload. In a simulation, 2,400 clients that wake up at once against a 1,000 requests a minute limit got 5.7% answered with plain backoff and 50.9% with full jitter.
 
-Full post: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/does-jitter-fix-retry-storms
+Then I kept the limit and made the traffic permanent: 25 requests a second against a limit of 16.7. Full jitter wasted 85.3% of its calls and plain backoff wasted 83.6%.
 
-## Singles
+→ Herd: retry-at-once 1.0%, plain backoff 5.7%, the SDK's 25% jitter shape 33.0%, full jitter 50.9%
+→ Overload: a shared token bucket cut calls per success from 6.8 to 1.4, and shedding took it to 1.0
+→ Shedding cut p99 from 118.8 s to 39.0 s and refused 33.8% of requests
+→ Brownout: a circuit breaker cut wasted calls from 68.0% to 3.3% and cost 44% of goodput
 
-With the SDK default of 3 attempts, a simulated herd of 2,400 simultaneous requests got 2.8% through with full jitter and 2.1% with plain backoff. Three tries can't spread a herd.
----
-A circuit breaker that counts 429s as failures refused 93% of my simulated overload traffic and dropped goodput from 16.5/s to 1.7/s. A 429 means you're too fast, not that they're down.
----
-In my simulation, full jitter cut calls per success in a herd from 137.7 to 14.5. Under sustained overload, the same jitter left it at 6.8, against 6.1 for plain backoff.
----
-If rejected calls debit your rate limit, as OpenAI's docs say they do, full jitter in my simulated 2,400-client herd falls from 50.9% success to 2.3%. A pacer in front of it stays at 73.6%.
----
-In my simulation, a paced queue with no shed bound wasted 30.4% of its calls on requests whose deadline had almost run out. A 30 s wait cap took that to 0.0% and p99 from 118.8 s to 39.0 s.
+The client count, traffic and every threshold are my assumptions, so rerun the simulator with your own traffic; if you run a fleet, check what share of your calls are retries during an overload.
 
-## Link post
+## X Article
+Title: Jitter Fixes Herds, Not Overload
+Host post: If your 429 handler is exponential backoff plus jitter, it fixes one retry problem and ignores the other.
+In my simulation, jitter took 2,400 clients from 5.7% to 50.9% success and then wasted 85.3% of calls under sustained overload. Here is what fixed that.
 
-In my simulation, jitter took a 2,400-client herd from 5.7% to 50.9% success. Under sustained overload it changed nothing: 85% of calls still wasted. A breaker fixes brownouts but cost 44% of goodput. Assumed parameters, not production data.
-
-<BLOG_URL>
-[image: /images/blog/retry-overload-calls-per-success.svg]
-
-## Question
-
-When your LLM client gets a 429, does it back off with jitter, honor Retry-After, or pace itself under the limit first?
+## Follow-ups
+1. (+7 days) The objection is that jitter already spreads the load. It does for a herd. Under sustained 1.5x overload, jitter moved calls per success from 6.1 to 6.8, the wrong way, and only pacing brought it to 1.4.
+2. (+14 days) Rule for your retry stack: pace your own calls at about 90% of the published limit with one shared bucket, use full jitter on what still fails, and shed any call that would wait longer than your call timeout.
 
 ## Substack Note
+2,400 clients that wake up at once and call an API limited to 1,000 requests a minute: in my simulation, 5.7% get an answer inside two minutes with plain exponential backoff and 50.9% with full jitter. One line of code separates them.
 
-In a simulation, 2,400 clients hit an API limited to 1,000 requests a minute at the same moment. With plain exponential backoff, 5.7% got an answer inside two minutes. With full jitter, 50.9% did.
+Then I kept the limit and made the traffic permanent, 25 requests a second against 16.7. The same line did nothing: full jitter wasted 85.3% of its calls and plain backoff wasted 83.6%. What cut the waste was pacing my own calls with a shared token bucket (1.4 calls per success) and shedding any call that would wait over 30 s (1.0, with p99 down from 118.8 s to 39.0 s).
 
-The limit and token-bucket shape come from Anthropic's docs and the formulas from the AWS jitter post. The client count, traffic and thresholds are my assumptions, and no real API was called. Then I changed the traffic to 25 requests a second against a 16.7 limit, forever. Jitter changed nothing: full jitter wasted 85.3% of its calls, plain backoff 83.6%.
-
-What helped was pacing my own calls at 90% of the limit and shedding anything that would wait over 30 seconds. Wasted calls went to 0%. A circuit breaker is a third tool for a third failure: in an 80% brownout it cut waste from 68% to 3.3%, and cost 44% of goodput.
-
-The tables, figures and simulator are in the post:
+A circuit breaker solves a third problem, a sick provider, and in my 80% brownout it cut wasted calls from 68.0% to 3.3% at a cost of 44% of goodput. The client count, traffic and every threshold are my assumptions.
 
 <BLOG_URL>

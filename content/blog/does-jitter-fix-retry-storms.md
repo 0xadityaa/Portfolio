@@ -1,5 +1,6 @@
 ---
 title: Does Jitter Fix Retry Storms?
+socialTitle: "Jitter took a retry herd from 5.7% to 50.9% success, then wasted 85% of calls in overload"
 publishedAt: '2027-01-28'
 summary: >-
   Full jitter lifts a 2,400-client herd from 5.7% to 50.9% success, yet under sustained overload 85% of calls still fail. Pacing and shedding fix that.
@@ -11,13 +12,13 @@ tags:
 draft: true
 ---
 
-In my simulation, 2,400 clients wake up at once and call an API limited to 1,000 requests a minute. With plain exponential backoff, **5.7%** get an answer inside two minutes. With full jitter, **50.9%** do. One line of code separates them.
+In a simulation of 2,400 clients that wake up at once and call an API limited to 1,000 requests a minute, **5.7%** get an answer inside two minutes with plain exponential backoff. With full jitter, **50.9%** do. One line of code separates them.
 
 Then I kept the limit and changed the simulated traffic: 25 requests a second, forever, against a limit of 16.7. The same line of code did nothing. Full jitter wasted 85.3% of its calls, and plain backoff wasted 83.6%.
 
 **Jitter fixes a synchronized herd and does nothing for sustained overload. Only pacing your own calls and shedding the excess cut the waste there, and a circuit breaker solves a third problem, a sick provider, by refusing requests that would have succeeded.**
 
-[Why Long Agent Loops Fail](/blog/95-percent-per-step-is-a-coin-flip-by-step-14) treated a retry as free. Retries aren't free when they share a rate limit. I wrote a [discrete-event simulator](https://github.com/0xadityaa/Portfolio/blob/main/content/research/does-jitter-fix-retry-storms/simulate.py) with no model calls, ran seven client policies through three failure scenarios, and measured goodput, p99 latency and wasted calls. This is a simulation, not production data: the client count, traffic and every threshold are my assumptions.
+[Why Long Agent Loops Fail](/blog/95-percent-per-step-is-a-coin-flip-by-step-14) treated a retry as free. Retries aren't free when they share a rate limit. I wrote a [discrete-event simulator](https://github.com/0xadityaa/Portfolio/blob/main/content/research/does-jitter-fix-retry-storms/simulate.py) with no model calls, ran seven client policies through three failure scenarios, and measured goodput, p99 latency and wasted calls.
 
 ## The short version
 
@@ -42,7 +43,7 @@ $$
 \text{sleep} = \text{random}(0,\ \min(\text{cap},\ \text{base} \cdot 2^{n}))
 $$
 
-My base is 1 s and my cap 30 s, with 8 attempts per request, a 120 s deadline and a 30 s call timeout. Every assumed value is tagged `ASSUMED` in the script and listed in the [README](https://github.com/0xadityaa/Portfolio/blob/main/content/research/does-jitter-fix-retry-storms/README.md).
+My base is 1 s and my cap 30 s, with 8 attempts per request, a 120 s deadline and a 30 s call timeout. Every assumed value is tagged `ASSUMED` in the script and listed in the [README](https://github.com/0xadityaa/Portfolio/blob/main/content/research/does-jitter-fix-retry-storms/README.md). This is a simulation, not production data: the client count, traffic and every threshold are my assumptions.
 
 The scenarios: a herd of 2,400 requests at t=0; overload at 25 requests a second for 300 s; and a brownout at 8 requests a second, half the limit, where 80% of calls that get through fail for 120 s. Each cell is 20 seeds, with 95% intervals on success rates within 1.1 points (about 2 for the two brownout breaker rows).
 
