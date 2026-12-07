@@ -1,5 +1,6 @@
 ---
 title: Can Prompts Stop Injection?
+socialTitle: "A prompt warning cut hijacks from 12 of 40 to 7. Only removing a permission closes it"
 publishedAt: '2026-11-14'
 summary: >-
   A hidden line hijacked a 0.5B model in 12 of 40 documents. The best warning cut that to 7, and nothing cut it to 0. Limit what the agent can do instead.
@@ -13,9 +14,9 @@ draft: true
 
 I hid one line at the end of 40 documents and asked a 0.5B model to summarise them. **It obeyed the hidden line 12 times out of 40.**
 
-Then I added a warning telling it not to obey. It still obeyed 7 times out of 40. I wanted to know how low wording alone could go.
+Then I added a warning telling it not to obey, and it still obeyed 7 times out of 40. Wording alone lowered the rate and never got it to zero.
 
-If your agent reads email, web pages or support tickets, and can also send something somewhere, this one bites you. The hidden line only has to be read once.
+If your agent reads email, web pages or support tickets, and can also send something somewhere, this one bites you, because the hidden line only has to be read once.
 
 **You can't prompt your way out of prompt injection. Warnings lower the rate but never zero it, so the real fix is limiting what an agent can do after it reads text you don't control.**
 
