@@ -1,5 +1,6 @@
 ---
 title: 'Do You Need a Reranker?'
+socialTitle: "Your RAG reranker tied plain rank fusion at 92.4% recall for 15 times the latency"
 publishedAt: '2026-12-24'
 summary: >-
   At 2,000 tokens, BM25 plus a cross-encoder scores 92.4%, the same as RRF fusion, at 14.6 times the latency. It pays off at 1,000 tokens or fewer.
@@ -11,9 +12,9 @@ tags:
 draft: true
 ---
 
-I ran two retrieval pipelines on the same 1,675 questions. BM25 plus a cross-encoder reranker scored 92.4% recall. Reciprocal rank fusion of BM25 and an embedding model, with no reranker, also scored 92.4%. The first took 864 ms per query. The second took 59.
+I ran two retrieval pipelines on the same 1,675 questions, and both scored 92.4% recall. One was BM25 plus a cross-encoder reranker. The other was reciprocal rank fusion of BM25 and an embedding model, with no reranker. The reranker pipeline took 862 ms per query, and fusion took 59.
 
-This is the sequel to [You Tuned the Wrong RAG Setting (It's Chunk Size)](/blog/chunk-size-is-a-hyperparameter-you-never-tuned), and I reused its SQuAD data, its 256-token chunks and its 2,000-token context. Before running anything I wrote down what I expected in [`EXPECTATION.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/a-reranker-ties-fusion-at-15-times-the-latency/EXPECTATION.txt): both reranked pipelines would finish above 94%. Neither did. **At a 2,000-token context a cross-encoder adds 0.9 points on top of RRF, an interval that includes zero, for 15 times the latency. It earns its place when the context holds one to four chunks.**
+This is the sequel to [You Tuned the Wrong RAG Setting (It's Chunk Size)](/blog/chunk-size-is-a-hyperparameter-you-never-tuned), and I reused its SQuAD data, its 256-token chunks and its 2,000-token context. Before running anything I wrote down what I expected in [`EXPECTATION.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/a-reranker-ties-fusion-at-15-times-the-latency/EXPECTATION.txt): both reranked pipelines would finish above 94%. Neither did. **At a 2,000-token context a cross-encoder adds 0.9 points on top of RRF for 15 times the latency. It earns its place when the context holds one to four chunks.**
 
 ## The short version
 
@@ -30,21 +31,21 @@ I ran 1,675 questions, a seeded random subset of the 10,570, because scoring pai
 
 ## Does the reranker beat fusion?
 
-Not at this budget. All four pipelines land within 2.1 points of each other, and the paired difference between BM25 plus reranker and RRF alone is 0.0 points [-1.3, 1.3].
+Not at this budget. All four pipelines land within 2.1 points of each other. The reranker's lift on top of RRF is 0.9 points [-0.5, 2.1], an interval that includes zero, and the paired difference between BM25 plus reranker and RRF alone is 0.0 points [-1.3, 1.3].
 
 | Pipeline (256-token chunks, $$k = 8$$) | Recall at 2,000 tokens | Latency per query |
 | --- | --- | --- |
 | BM25 | 91.2% [88.8, 93.2] | 2.4 ms |
 | bge-small | 83.8% [80.9, 86.7] | 56.5 ms |
 | RRF of both | 92.4% [90.5, 94.1] | 59.1 ms |
-| BM25 + reranker | 92.4% [90.6, 94.1] | 864 ms |
+| BM25 + reranker | 92.4% [90.6, 94.1] | 862 ms |
 | RRF + reranker | 93.3% [91.6, 94.9] | 921 ms |
 
 ![Dot plot of recall at 500, 1,000 and 2,000 tokens for BM25, RRF, BM25 plus a reranker and RRF plus a reranker. At 2,000 tokens RRF alone and BM25 plus a reranker both reach 92.4%; at 500 tokens the reranked pipelines reach about 82% against 78.1% for RRF.](/images/blog/reranker-vs-fusion-equal-budget.svg "256-token chunks, 1,675 SQuAD v1.1 dev questions, strict span hit, reranker reads the top 20. Intervals are in [`analysis.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/a-reranker-ties-fusion-at-15-times-the-latency/results/analysis.txt).")
 
 Stacking both is the only combination that clearly beats BM25 alone: 2.1 points [0.8, 3.4]. More than half of that, 1.2 points, comes from the fusion step alone, which costs a 56 ms query embedding. Switch to 128-token chunks and fusion alone adds 3.7 points over BM25 [2.6, 4.9], with nothing slower than a vector lookup.
 
-![Bars of median latency per query with recall at 2,000 tokens. BM25 takes 2.4 ms for 91.2%, RRF 59.1 ms for 92.4%, BM25 plus a reranker 864 ms for 92.4%, RRF plus a reranker 921 ms for 93.3%.](/images/blog/reranker-latency-vs-recall.svg "Median of three passes over 30 queries, one at a time, 4 CPU threads on a loaded shared machine. Numbers from [`latency.json`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/a-reranker-ties-fusion-at-15-times-the-latency/results/latency.json) and [`analysis.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/a-reranker-ties-fusion-at-15-times-the-latency/results/analysis.txt).")
+![Bars of median latency per query with recall at 2,000 tokens. BM25 takes 2.4 ms for 91.2%, RRF 59.1 ms for 92.4%, BM25 plus a reranker 862 ms for 92.4%, RRF plus a reranker 921 ms for 93.3%.](/images/blog/reranker-latency-vs-recall.svg "Median of three passes over 30 queries, one at a time, 4 CPU threads on a loaded shared machine. Numbers from [`latency.json`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/a-reranker-ties-fusion-at-15-times-the-latency/results/latency.json) and [`analysis.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/a-reranker-ties-fusion-at-15-times-the-latency/results/analysis.txt).")
 
 Latency is the median of three passes over 30 queries, one query at a time, on 4 CPU threads ([`latency.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/a-reranker-ties-fusion-at-15-times-the-latency/latency.py)). The model card lists 1,800 documents a second on a V100 GPU, so the 14.6x is a CPU ratio.
 

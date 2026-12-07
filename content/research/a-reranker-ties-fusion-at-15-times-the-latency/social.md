@@ -1,82 +1,48 @@
-## Thread
+## Card
+Hero "92.4% = 92.4%" with two labelled bars beneath, "BM25 + reranker 862 ms" in clay and "RRF fusion 59 ms" in ink, and the line "same 1,675 questions". Reuse the idea of `public/images/blog/reranker-latency-vs-recall.svg` (note: that SVG still shows 864 ms and needs 862). 1200x675, palette #30302E / #FAF9F5 / #D97757, no title text.
 
-I ran two retrieval pipelines on 1,675 SQuAD questions.
-
-BM25 + a cross-encoder reranker: 92.4% recall.
-Plain RRF fusion, no reranker: 92.4%.
-
-Latency per query: 864 ms vs 59.
-
-At a 2,000-token context the reranker adds 0.9 points, and the interval includes zero ↓
-
-[image: /images/blog/reranker-vs-fusion-equal-budget.svg]
+## Launch thread
+If your RAG pipeline has a reranker, here is what it bought me over plain rank fusion on 1,675 questions: 92.4% recall each. The reranker took 862 ms a query. Fusion took 59. It starts to pay when only one to four chunks reach the model.
 ---
-Where it does earn its place: a tight context.
-
-RRF + reranker, lift over RRF alone:
-→ 2,000 tokens: +0.9 [-0.5, 2.1]
-→ 1,000 tokens: +2.4 [0.7, 4.0]
-→ 500 tokens: +3.6 [1.5, 5.4]
+The two pipelines: BM25 plus a 22.7M-parameter cross-encoder reranking the top 20, against reciprocal rank fusion of BM25 and bge-small with no reranker. SQuAD dev questions, 256-token chunks, 2,000-token context. Latency is one query at a time on 4 CPU threads.
 ---
-For the single best chunk the gap is bigger.
-
-RRF alone is right 63.0% of the time. Add the reranker and it's 72.1% (+9.1 points [6.3, 11.6]).
-
-BM25's own top chunk is right 71.1%, reranked 72.2%. The reranker is an ordering tool, not a recall tool.
+Where the reranker earns its place is a tight context. Its lift over RRF: +0.9 points at 2,000 tokens (interval includes zero), +2.4 at 1,000 tokens, +3.6 at 500. For the single best chunk, RRF alone is right 63.0% of the time and reranked it is 72.1%.
 ---
-Caveat: the reranker is a 22.7M-parameter model trained on MS MARCO, and SQuAD questions were written with the paragraph open, which rewards keywords.
-
-BEIR reports rerankers as the best zero-shot on average, at high compute cost. A harder corpus could favor the reranker.
+It also breaks answers. After RRF the reranker rescued 58 questions and flipped 43 that were already right. Net 15 of 1,675. Reranking 50 chunks instead of 20 took 2.5 times as long and added 0.0 points on RRF.
 ---
-Fuse first. Add a reranker when one to four chunks reach the model, or when the top result is the one that matters.
+Fuse first: a few lines of code and one query embedding recovered 1.2 of the full pipeline's 2.1-point gain over BM25. Add a reranker when one to four chunks reach the model or the top result is the one that matters. At eight chunks or more, measure before paying 862 ms.
 
-Full post: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/a-reranker-ties-fusion-at-15-times-the-latency
+## Link reply
+The full comparison, with the latency table and where I would stop trusting it: <BLOG_URL> and the code and cached scores: https://github.com/0xadityaa/Portfolio/tree/main/content/research/a-reranker-ties-fusion-at-15-times-the-latency
 
-## Singles
+## Long post (for when X Premium is active)
+A cross-encoder reranker against plain rank fusion, on 1,675 SQuAD questions: both scored 92.4% recall at a 2,000-token context.
 
-My first pass put a reranker's lift over BM25 at 2.3 points, on 300 questions. On 1,675 it's 1.2, with an interval of 0.0 to 2.3.
+The reranker pipeline took 862 ms a query on 4 CPU threads. BM25 plus bge-small plus fusion took 59. What else I measured:
 
-The extra 1,375 questions took the headline almost in half. 300 questions is noise.
----
-The reranker broke 43 questions RRF had already answered right. It rescued 58.
+→ the reranker's lift over fusion was 0.9 points [-0.5, 2.1] at 2,000 tokens, 2.4 at 1,000 and 3.6 at 500
+→ for the single best chunk, 63.0% right with fusion and 72.1% with the reranker
+→ it rescued 58 questions and flipped 43 that fusion had right
+→ reranking 50 chunks instead of 20 cost 2.5 times the time and added 0.0 points
 
-Net: 15 of 1,675 questions, or 0.9 points.
----
-At 500 tokens of context, adding a second retriever made recall worse: RRF 78.1%, BM25 alone 81.8%.
+So the reranker is an ordering tool. It matters when one to four chunks reach the model and matters less when eight do.
 
-A cross-encoder pulled RRF back to 81.7%. The fusion needed the reranker to fix its ordering.
----
-Reranking 50 chunks instead of 20 took 2.5 times as long (2,124 ms against 862 ms).
+Caveat: the reranker was trained on MS MARCO, SQuAD rewards keyword matching, and my CPU was loaded, so the 15 times will shrink on a GPU. Run your own top 20 through a cross-encoder and compare it with fusion at your real chunk count.
 
-On RRF it added 0.0 points [-1.9, 2.0]. A deeper pool bought me latency and nothing else.
----
-A weak retriever gains the most from a reranker: bge-small went from 83.7% to 89.7%.
+## X Article
+Title: What a Reranker Buys Over Rank Fusion
+Host post: Your RAG pipeline adds a reranker and the query gets 15 times slower. On 1,675 questions it matched plain rank fusion at 92.4% recall.
+The article covers where it does pay off, with the latency table and the interval for each budget.
 
-Fusing it with BM25 scored 91.7% on the same 300 questions, with no reranker. The cheaper fix won.
-
-## Link post
-
-I expected a reranker to beat fusion. At a 2,000-token context it ties it: 92.4% against 92.4%, at 14.6 times the latency.
-
-It only pulls ahead when one to four chunks reach the model.
-
-<BLOG_URL>
-
-[image: /images/blog/reranker-vs-fusion-equal-budget.svg]
-
-## Question
-
-How many chunks reach your model per query, and did you ever measure your reranker against plain RRF fusion instead of BM25 alone?
+## Follow-ups
+1. (+7 days) The objection was that SQuAD flatters keyword search. Fair: the reranker's 0.9-point lift at 2,000 tokens has an interval of -0.5 to 2.1. It was 3.6 points at 500 tokens, so the answer depends on how many chunks you send.
+2. (+14 days) The rule I apply: fuse BM25 and an embedding model first, then measure a reranker at your real chunk count. At 862 ms for 20 chunks on CPU, it needs a gap you can see.
 
 ## Substack Note
+92.4% against 92.4%. On 1,675 SQuAD questions at a 2,000-token context, BM25 plus a cross-encoder reranker scores the same recall as plain reciprocal rank fusion of BM25 and an embedding model. The reranker takes 862 ms per query on 4 CPU threads. The fusion takes 59.
 
-92.4% against 92.4%. On 1,675 SQuAD questions at a 2,000-token context, BM25 plus a cross-encoder reranker scores the same recall as plain reciprocal rank fusion of BM25 and an embedding model. The reranker takes 864 ms per query on 4 CPU threads. The fusion takes 59.
+The reranker's lift over fusion is 0.9 points, with an interval from -0.5 to 2.1. It does earn its place when the context is small: at 1,000 tokens it adds 2.4 points to fusion, at 500 tokens 3.6, and for the single best chunk 9.1. It also flips answers: 58 rescued, 43 broken.
 
-The paired lift of the reranker over fusion is 0.9 points, with an interval from -0.5 to 2.1. It does earn its place when the context is small: at 1,000 tokens it adds 2.4 points to fusion, at 500 tokens 3.6, and for the single best chunk 9.1.
-
-It also flips answers: 58 rescued, 43 broken.
-
-I wrote up pool depth, the weak-retriever case and where I'd stop trusting the result, with code and raw output.
+I wrote up pool depth, the weak-retriever case and where I would stop trusting the result, with code and raw output.
 
 <BLOG_URL>
