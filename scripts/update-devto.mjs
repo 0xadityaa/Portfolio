@@ -46,7 +46,7 @@ for (const post of posts) {
   }
   const body = JSON.stringify({
     article: {
-      title: data.title,
+      title: data.socialTitle || data.title,
       body_markdown: toDevtoMath(absolutize(post.content.trim())),
       description: data.summary,
       canonical_url: post.url,
