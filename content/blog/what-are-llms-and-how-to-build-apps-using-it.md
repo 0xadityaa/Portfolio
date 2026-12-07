@@ -1,5 +1,6 @@
 ---
 title: 'What Are LLMs, Really?'
+socialTitle: 'An LLM only predicts the next token; the useful part is the scaffolding you build'
 publishedAt: '2025-02-18'
 summary: >-
   An LLM just predicts the next token. Everything useful is the scaffolding

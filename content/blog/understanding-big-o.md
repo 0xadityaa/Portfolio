@@ -1,5 +1,6 @@
 ---
 title: Big O, Minus the Math
+socialTitle: 'Double your array and O(n^2) code does roughly four times the work'
 publishedAt: '2024-09-23'
 summary: 'Big O is just how much more work your code does when the input grows. Four common shapes, JavaScript examples, and what they cost at real sizes.'
 tags:

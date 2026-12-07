@@ -1,5 +1,6 @@
 ---
 title: 'How Does JavaScript Run?'
+socialTitle: 'JavaScript runs your code in two passes, memory first, so hoisting stops surprising you'
 publishedAt: '2024-09-26'
 summary: 'Every bit of JavaScript runs in an execution context built in two passes: memory first, then code. Trace that by hand and the weird stuff stops being weird.'
 tags:

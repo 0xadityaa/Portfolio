@@ -1,5 +1,6 @@
 ---
 title: 'What Exactly Is MCP?'
+socialTitle: 'MCP is a common plug for AI tools: write a tool once, use it in every app that speaks it'
 publishedAt: '2025-03-08'
 summary: >-
   MCP is a standard plug for AI tools. Write a tool once and any app that speaks
