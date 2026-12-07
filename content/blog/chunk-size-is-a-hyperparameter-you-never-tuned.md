@@ -1,15 +1,15 @@
 ---
-title: 'Did You Tune Chunk Size?'
-socialTitle: 'Your RAG chunk size moves recall 5 to 6 points. The retriever moves it 2'
-publishedAt: '2026-11-14'
+title: Did You Tune Chunk Size?
+socialTitle: Your RAG chunk size moves recall 5 to 6 points. The retriever moves it 2
+publishedAt: '2026-12-18T14:00:00Z'
 summary: >-
-  Across 10,570 SQuAD questions, chunk size moved recall 5 to 6 points. Swapping the retriever, each at its best size, moved it 2.
+  Across 10,570 SQuAD questions, chunk size moved recall 5 to 6 points. Swapping
+  the retriever, each at its best size, moved it 2.
 tags:
   - ai
   - rag
   - retrieval
   - evals
-draft: true
 ---
 
 When I swapped the retriever, recall moved by 2 points. When I changed the chunk size, it moved by 5 to 6. Both are measured on the same 10,570 questions.
