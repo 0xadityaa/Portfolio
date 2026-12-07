@@ -1,5 +1,6 @@
 ---
 title: Writing a JSON Parser
+socialTitle: 'Writing a JSON parser takes two small programs: a tokenizer and a recursive parser'
 publishedAt: '2024-11-15'
 summary: 'A JSON parser is two small programs: a tokenizer and a recursive descent parser. I built both in TypeScript on Deno to see how they tick.'
 tags:

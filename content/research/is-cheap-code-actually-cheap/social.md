@@ -1,72 +1,50 @@
-## Thread
+## Card
+Bar chart from public/images/blog/jevons-coal-output.svg: Britain's coal output rising from 72 to 292 million tonnes a year, with the 1913 bar in #D97757 and the rest in #FAF9F5 on #30302E.
 
-In 1913 Britain mined about 292 million tonnes of coal, roughly 4x its 1850s average. Engines had been getting more efficient for generations.
+## Launch thread
+Writing a line of code got cheap. Owning one did not, because someone still has to read it, test it, patch it and eventually delete it. Jevons showed in 1865 that cheaper inputs grow demand, and cheap AI code follows the same arithmetic.
 
-Jevons saw the pattern in 1865: efficiency did not save coal, it made more of it worth burning. Now point that at AI-written code ↓
-
-[image: /images/blog/jevons-coal-output.svg]
+[image: card]
 ---
-Jevons wrote it as arithmetic: coal used = number of works x coal per work.
-
-Efficiency shrinks the second term and makes the first one grow. If demand for the work is elastic (elasticity above 1), the total goes up.
-
-It is a bet on how hungry demand is, not a law.
+Britain mined about 72 million tonnes of coal a year in the 1850s and 292 million in 1913, while engines kept getting more efficient. Jevons wrote that coal burned is works times coal per work, and efficiency shrinks only the second term.
 ---
-Same shape for code. Writing a line got cheap. Owning one did not: someone still reads, tests, patches and deletes it.
-
-Dijkstra, 1988: lines of code are "lines spent", not "lines produced".
-
-GitHub counted 986M commits in 2025, up 25%. (Observational, GitHub says, not causal.)
+When demand is elastic, with elasticity above 1, efficiency raises total use. That is a bet on how hungry demand is and not a law, and Sorrell's 2009 review finds the evidence far from conclusive.
 ---
-So what gets scarce? Reading. A reviewer reads a diff at human speed, whoever wrote it.
-
-Seneca had the same problem with books: "it is enough to possess only as many books as you can read."
-
-Same rule for code.
+Dijkstra said in 1988 to count lines of code as lines spent, not lines produced. GitHub counted more than 986 million commits in 2025, up 25%, and it calls that an observational signal and not a causal claim.
 ---
-My bet: the scarce skills are the unglamorous ones. Reading a diff closely. Deleting what is not earning its upkeep. Saying no to what is cheap to build and expensive to keep.
+What runs short is reading. A reviewer reads a diff at the speed of a person, whoever wrote it, and Seneca had the same problem with books: it is enough to possess only as many as you can read. Same rule for code.
 
-Full post: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-cheap-code-actually-cheap.md
+## Link reply
+The arithmetic, the coal chart, the GitHub and DORA numbers with their caveats, and where my argument fails: <BLOG_URL>
+Research note: https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-cheap-code-actually-cheap.md
 
-## Singles
+## Long post (for when X Premium is active)
+Cheap code is only cheap to write. Owning it is not cheap, and the cheaper the first gets, the more of the second you end up holding.
 
-In the 1850s Britain mined about 72 million tonnes of coal a year. In 1913, 292 million.
+William Stanley Jevons made the argument about coal in 1865. Each generation of steam engine got more work out of a ton of coal, and Britain burned more coal, not less. Annual output averaged about 72 million tonnes in the 1850s and reached 292 million in 1913, roughly four times as much.
 
-Steam engines had been getting more efficient for generations. Efficiency did not shrink coal use. It grew it.
----
-Jevons, 1865: "It is wholly a confusion of ideas to suppose that the economical use of fuel is equivalent to a diminished consumption."
+His mechanism is arithmetic: coal burned is the number of works times the coal each one uses. Efficiency shrinks the second term and makes the first one grow. If demand is elastic enough, the total goes up.
 
-Swap "fuel" for "code" and the sentence still holds up.
----
-Dijkstra, 1988: count lines of code as lines spent, not lines produced.
+For software, the same shape:
+→ Writing a line got cheap
+→ Someone still reads, tests, patches and deletes it
+→ Dijkstra, 1988: lines of code are lines spent, not lines produced
+→ GitHub counted more than 986 million commits in 2025, up 25%, though it calls that observational and not causal
 
-Every generated line is one someone has to read, patch and eventually delete. Cheap to write is not cheap to own.
----
-GitHub merged 43.2 million pull requests a month in 2025, up 23%.
+What gets scarce is review. A reviewer reads at human speed. The strongest objection is that the same models can review, test and delete code, and if review gets cheaper as fast as writing did, my argument closes. I have not measured upkeep per line, and Jevons's paradox is a case, not a law.
 
-A reviewer still reads a diff at the speed of a person reading. One of those numbers moved.
----
-Seneca, letter 2: "since you cannot read all the books which you may possess, it is enough to possess only as many books as you can read."
+## X Article
+Title: Cheap Code Is Expensive to Own
+Host post: If AI writes more of your code, the cost that grows is the part that was never cheap: reading, patching and deleting it.
+Jevons saw the same pattern with coal in 1865. Here is the arithmetic and where it stops holding.
 
-Written well before anyone had to review generated code.
-
-## Link post
-
-Efficient engines made Britain burn more coal. Cheap AI code follows the same arithmetic.
-
-What runs short is judgment: reading, review, and deciding what not to build.
-
-<BLOG_URL>
-
-## Question
-
-What share of last month's merged changes did a second person read line by line, and has that share moved since your team started using AI to write code?
+## Follow-ups
+1. (+7 days) "AI can review code too." It can, and that is the strongest objection to my argument. If review gets cheaper at the rate writing did, the gap closes. I have not tested that, and it may already be happening where I have not looked.
+2. (+14 days) A check for your own repo: take last month's merged changes and count how many a second person read line by line. That ratio is your review capacity, and it tells you how much code you can afford to keep adding.
 
 ## Substack Note
+In 1913 Britain mined about 292 million tonnes of coal, roughly four times its average in the 1850s. Steam engines had been getting more efficient for generations. In 1865 William Stanley Jevons wrote that it is a confusion of ideas to suppose that using fuel economically means using less of it.
 
-In 1913 Britain mined about 292 million tonnes of coal, roughly four times its average in the 1850s. Steam engines had been getting more efficient for generations. In 1865 William Stanley Jevons described what that does: it is a confusion of ideas, he wrote, to suppose that using fuel economically means using less of it. Efficiency makes more of the work worth doing.
-
-I think code is on the same path. Writing a line has become cheap. Owning one has not, because somebody still has to read it, test it, patch it and eventually delete it. GitHub counted 986 million commits in 2025, up 25%, and a reviewer still reads a diff at the speed of a person.
+I think code is on the same path. Writing a line has become cheap. Owning one has not, because somebody still has to read it, test it, patch it and eventually delete it. GitHub counted more than 986 million commits in 2025, up 25%, and a reviewer still reads a diff at the speed of a person.
 
 So what runs short is judgment: reading closely, deleting, and saying no to what is cheap to build and expensive to keep. I wrote it up with the arithmetic, two charts and a Stoic: <BLOG_URL>

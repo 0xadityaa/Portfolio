@@ -1,5 +1,6 @@
 ---
 title: 'What Is Semantic Search?'
+socialTitle: 'In semantic search the hard part is vector size and index, not the embedding model'
 publishedAt: '2025-04-06'
 summary: >-
   Semantic search matches meaning, not keywords. The embedding model was the

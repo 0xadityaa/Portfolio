@@ -1,5 +1,6 @@
 ---
 title: 'What Is Hoisting, Really?'
+socialTitle: 'Why your var is undefined and your let throws: declarations register first'
 publishedAt: '2024-09-30'
 summary: 'JavaScript registers every declaration before it runs any code. That one fact explains undefined from var, callable functions, and the temporal dead zone.'
 tags:

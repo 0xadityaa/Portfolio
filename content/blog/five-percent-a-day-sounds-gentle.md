@@ -1,6 +1,6 @@
 ---
 title: 'Is 5% a Day Gentle?'
-socialTitle: 'A 5% daily decay meant a perfect two-month-old note lost to this morning''s'
+socialTitle: 'A 5% daily age penalty left a month-old note with a fifth of its score'
 publishedAt: '2026-10-10T05:18:22Z'
 updated: '2026-11-27'
 summary: >-
@@ -15,13 +15,11 @@ crosspost_issue: 'https://github.com/0xadityaa/Portfolio/issues/122'
 devto_url: 'https://dev.to/0xadityaa/5-a-day-sounds-gentle-it-isnt-1f9h'
 ---
 
-I found a bug recently that I still find funny, mostly because it looked harmless when I wrote it.
+A 5% daily age penalty has a half-life of 13.5 days. In my ranking code, a perfect match from two months ago could almost never beat a mediocre note from this morning, and after six months a note kept one ten-thousandth of its score.
 
-While building [Hivemind](https://gethivemind.xyz), my side-project memory layer for AI tools, I had a ranking function that scores every saved note and picks the best ones to send to the model. Tucked inside that scoring math was one tiny line: an age penalty. Older notes lose 5% of their score per day. Recent context usually matters more, right? Five percent sounds gentle, almost polite.
+While building [Hivemind](https://gethivemind.xyz), my side-project memory layer for AI tools, I had a ranking function that scores every saved note and picks the best ones to send to the model. Tucked inside that scoring math was one tiny line: older notes lose 5% of their score per day. Recent context usually matters more, right? Five percent sounds gentle, almost polite, and it looked harmless when I wrote it. My benchmark stayed green anyway, because every test note had the same age: zero.
 
-It was erasing every note older than a month.
-
-**Compounding turns "a little" into "basically zero" much faster than intuition expects, and a test suite can only catch bugs your test data can express.**
+**Compounding turns "a little" into "basically zero" much faster than intuition expects, and a test suite can only catch bugs your test data can express. I fixed the decay with a 180-day half-life and a floor of 0.35, and I now test with notes of different ages.**
 
 ## The short version
 
@@ -34,7 +32,7 @@ It was erasing every note older than a month.
 
 Worse than it sounds. It isn't 5% once. It's 5% of whatever is left, every single day, stacked on top of itself. That's [exponential decay](https://en.wikipedia.org/wiki/Exponential_decay), the same math that governs radioactive isotopes.
 
-Guess first: if a note loses 5% a day, how much of its score is left after six months? "Maybe a third?" sounds plausible. Here is what happens:
+If a note loses 5% a day, how much of its score is left after six months? A third sounds plausible. Here is what happens:
 
 | Age of the note | Score multiplier ($$0.95^{\text{days}}$$) |
 | --- | --- |

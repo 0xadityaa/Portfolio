@@ -1,6 +1,6 @@
 ---
 title: Empty Folders Are Lies
-socialTitle: 'Why my AI memory app stopped filing notes into folders'
+socialTitle: 'A folder filter hid my notes from every question asked outside their repo'
 publishedAt: '2026-10-10T05:28:22Z'
 updated: '2026-11-27'
 summary: >-
@@ -15,11 +15,11 @@ crosspost_issue: 'https://github.com/0xadityaa/Portfolio/issues/122'
 devto_url: 'https://dev.to/0xadityaa/a-folder-that-contains-nothing-is-a-lie-5gnp'
 ---
 
-Have you ever stopped to wonder why Gmail doesn't have folders?
+In my AI memory project I filed every note by the app or repo where it was written, and a question asked from anywhere else could not see it. The note was sitting in the database and the search returned nothing, which defeated the point of the product.
 
-It has [labels](https://support.google.com/mail/answer/118708). One email can wear three labels at once, or none at all, and peeling a label off doesn't delete the message. For years I assumed that was a quirky Google UI choice. Then I built a side project and hit the exact problem labels exist to solve.
+Gmail avoids this with [labels](https://support.google.com/mail/answer/118708) instead of folders: one email can wear three labels at once, or none at all, and peeling a label off doesn't delete the message. For years I assumed that was a quirky Google UI choice. Then I built a side project and hit the exact problem labels exist to solve.
 
-**A folder forces you to decide where something belongs at the moment you save it. That's a bet on where you'll need it later, and for some kinds of data you lose that bet constantly.**
+**A folder forces you to decide where something belongs at the moment you save it. That's a bet on where you'll need it later, and for AI memory you lose that bet constantly. I made "where it was written" a ranking weight instead of a wall.**
 
 ## The short version
 

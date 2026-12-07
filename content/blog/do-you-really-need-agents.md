@@ -1,5 +1,6 @@
 ---
 title: 'Do You Really Need Agents?'
+socialTitle: 'Before you build an agent, check a fixed workflow is not cheaper and faster'
 publishedAt: '2025-03-30'
 summary: >-
   Usually not. Most LLM features are cheaper, faster, and easier to trust as a

@@ -1,5 +1,6 @@
 ---
 title: How Spell Checkers Think
+socialTitle: 'How a spell checker finds your typo: edit distance plus a dictionary'
 publishedAt: '2024-11-11'
 summary: 'A spell checker is edit distance plus a dictionary. Here''s how Levenshtein distance works, with code and a visualizer that shows the matrix filling in.'
 tags:

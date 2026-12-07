@@ -1,5 +1,6 @@
 ---
 title: 'How Do LLMs Read Text?'
+socialTitle: 'You are billed in tokens, not words: 2,294 characters became 484 tokens'
 publishedAt: '2025-09-28'
 summary: >-
   A model never sees your text. It sees a list of integers called tokens, and

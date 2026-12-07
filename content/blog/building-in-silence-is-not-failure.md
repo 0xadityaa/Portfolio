@@ -1,6 +1,6 @@
 ---
 title: Building in Silence
-socialTitle: 'I built side projects to three upvotes. A Van Gogh letter helped'
+socialTitle: 'My side projects got three upvotes. A Van Gogh letter helped me keep building'
 publishedAt: '2026-11-17T17:51:58.352Z'
 updated: '2026-11-27'
 summary: >-
