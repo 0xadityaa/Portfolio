@@ -6,5 +6,5 @@ export const hackernews = {
   name: "Hacker News",
   field: "hackernews_url",
   manual: (post) =>
-    `Only if the post is a strong fit. [Open the submit form, filled in](https://news.ycombinator.com/submitlink?u=${encodeURIComponent(post.url)}&t=${encodeURIComponent(post.data.title)}).`,
+    `Only if the post is a strong fit. [Open the submit form, filled in](https://news.ycombinator.com/submitlink?u=${encodeURIComponent(post.url)}&t=${encodeURIComponent(post.data.socialTitle || post.data.title)}).`,
 };

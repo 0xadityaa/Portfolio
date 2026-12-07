@@ -43,6 +43,17 @@ for (const post of loadPosts()) {
 
   if (String(data.title).length > 60) fail("title is over 60 characters");
   if (String(data.summary).length > 160) fail("summary is over 160 characters");
+  if (data.socialTitle !== undefined) {
+    const social = String(data.socialTitle);
+    if (social.length < 40 || social.length > 90) fail(`socialTitle is ${social.length} characters; keep it 40 to 90`);
+    if (social.trim().toLowerCase() === String(data.title).trim().toLowerCase()) {
+      fail("socialTitle repeats the title; state the reader's stake and the result instead");
+    }
+    if (/[—–]/.test(social)) fail("socialTitle contains an em or en dash");
+    for (const phrase of STOCK_PHRASES) {
+      if (social.toLowerCase().includes(phrase)) fail(`socialTitle uses the stock phrase "${phrase}"`);
+    }
+  }
   if (data.tags?.length > 5) fail("more than 5 tags");
   // Quoted text is verbatim, so dashes inside a blockquote are not ours to change.
   const unquoted = content.replace(/^>.*$/gm, "");

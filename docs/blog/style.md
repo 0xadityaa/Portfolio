@@ -23,7 +23,7 @@ Aditya's own, from his rewrites of the first eight posts. **First person, techni
 
 **Technical.** Precise terms, real numbers and mechanisms. Explain the how, not the vibe. Exact figures stay exact (23,895; 79.5%), then get translated once ("forty times the token cost on every single question").
 
-**Blunt.** State the finding in plain words, no wind-up, no hedging beyond what the evidence needs. "Ten servers add 23,895 tokens to every request." Short sentences are fine. Alternate a long explaining sentence with a short verdict.
+**Blunt.** State the finding in plain words, no wind-up, no hedging beyond what the evidence needs. "Ten servers add 23,895 tokens to every request." Short sentences are fine when the sentence before earns them: a long explaining sentence, then a short verdict. Never stack more than two short sentences; a run of four-word fragments reads as a telegram, not a friend talking.
 
 **Witty.** Dry and occasional: one well-placed line per section at most, only where it sharpens the point. One homely analogy per section, concrete and domestic (a diner, a binder, a sticky note); the diner binder is about the ceiling.
 
@@ -32,6 +32,7 @@ Aditya's own, from his rewrites of the first eight posts. **First person, techni
 ### Shape
 
 - **Open on a moment, a number or a question**, then state the thesis in bold by the third or fourth paragraph. "Have you ever wondered why Gmail doesn't have folders?" "If one user pastes a 128k-token prompt into Llama 3.1 8B, that single request eats 16 GiB of GPU memory."
+- **The first three paragraphs state the finding at full strength.** The only qualifier allowed before the short version is one clause saying what kind of evidence it is ("in a simulation", "config arithmetic"). Intervals, assumptions and "I did not test X" go in the section where that number is discussed, or in "Where I'd stop trusting this post". A reader who leaves after paragraph three should leave with the claim, not the doubts.
 - **Paragraphs** run four to six sentences, with an occasional one-line punch between them ("Brutal.").
 - **Bold** marks the thesis, headline numbers, "First / Second / Third" lead-ins and the lead of each "Where I'd stop trusting this post" item. Five to ten per post. None in an essay on a philosophy topic.
 - **Headings** name the idea plainly, ask the reader's real question ("What the ratio looks like", "Wait, doesn't prompt caching solve this?"), or describe his process ("How I actually counted the menu"). The fixed frame headings are **The short version**, **Where I'd stop trusting this post** and **The takeaway**. The short version is four bullets that read like findings said aloud, each with one hard number.
@@ -50,6 +51,7 @@ These override anything above that conflicts with them.
 2. **Link every artifact.** Any mention of a script, results file, dataset or "the repo" links to the exact file: `https://github.com/0xadityaa/Portfolio/blob/main/content/research/<slug>/<file>`, or `/tree/main/...` for a folder. Never a bare `results.md`. Results that fit in a small table (up to about twelve rows) go in the post; bigger ones get the key rows and a link to the full file.
 3. **Technical, blunt, witty, never weird**, as above. Edit at the sentence level; keep his first person and structure.
 4. **Titles are 3 to 5 words**, short and conversational, often a question ("Do You Really Need Agents?", "What Exactly Is MCP?"). The number and the finding go in the opening and the summary. The slug stays as it is.
+   **Every post also sets `socialTitle`** (added 2026-12-06): 40 to 90 characters, the stake for a named reader plus the measured result, no dashes. It is what X link cards, the OG image, dev.to and Hacker News show, where a yes/no question with no stake gets scrolled past. "Is Your Eval Too Small?" stays on the page; the card says "A 100-example eval catches a real 3-point gain 7% of the time". Lead with what the reader runs or pays for (their bill, their eval, their agent), not with the model size or the method.
 5. **Posts take 5 to 7 minutes to read, 8 at most**, by the badge in `calculateReadingTime` (`src/lib/blog-utils.ts`: prose only, no code, tables, image lines or URLs, at 230 words a minute). Above 8, cut the weakest sentences (repetition, restated caveats, filler transitions) and keep every number, figure and link. Under 5 is fine; never pad.
 6. **Formulas are math, not code.** Write them as in "Formulas" below. Code blocks and backticks are for real code and identifiers only.
 
@@ -83,11 +85,19 @@ Every post has a short version near the top, under the heading "The short versio
 
 ## Format details
 
-- The title is 3 to 5 words (see the corrections above). The claim lives in the first 150 words, not the title. The file name stays the slug and does not have to match the title.
+- The title is 3 to 5 words and `socialTitle` carries the stake and the number (see the corrections above). The claim lives in the first 150 words. The file name stays the slug and does not have to match the title.
 - The summary says what the reader walks away with, in 160 characters at most, stated as fact ("Fan-out, payload size, and retry loops are what make event-driven systems expensive"), never as a promise to teach.
 - No H1 in the body. Inline code for identifiers, service names, and config keys. Fenced blocks carry a language.
 - Diagrams and charts go in `public/images/blog/` with alt text that says what the picture shows. Draw them as SVG with their own background, in the site's colours (`#30302E` background, `#FAF9F5` ink, `#D97757` for the one thing to notice), so they also read correctly on dev.to.
 - When a published post changes in substance, set `updated: YYYY-MM-DD` in frontmatter; the page shows it next to the date. No dated note in the body. If a correction came from a reader, thank them by name where the fix is.
+
+## Packaging for X and Substack
+
+The post is written once; how it travels is set in `docs/content-strategy.md`. Three rules from the December 2026 research (`docs/research/x-growth-2026-12.md`) apply to every social cut written from a post:
+
+- **One launch per post.** One thread (or X Article) with an image on the first post, the link in a reply, and at most two later cuts, each a week apart and each answering a reply or objection. Seven cuts of the same number in three days compete with each other.
+- **The first line names the reader's stake or a design rule**, then the number. Not "I ran Qwen2.5-0.5B on 825 pairs" but "If a small LLM judge grades your outputs, it may be picking a slot, not an answer: 825 of 825 times it chose A."
+- **No question-only posts** and no lab-notebook openers ("In my simulation", "I expected"). `npm run social:check` rejects both.
 
 ## Before the pull request
 

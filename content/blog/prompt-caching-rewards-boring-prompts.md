@@ -1,5 +1,6 @@
 ---
 title: Does Prompt Caching Always Save?
+socialTitle: 'Your 5-minute prompt cache costs 14.1% more than no cache at one request an hour'
 publishedAt: '2026-11-30T13:00:00Z'
 summary: >-
   Prompt caching cut the simulated input bill 88%, yet below 3 requests an hour

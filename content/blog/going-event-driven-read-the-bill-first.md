@@ -1,5 +1,6 @@
 ---
 title: 'Should You Go Event-Driven?'
+socialTitle: 'One event fanned out to 12 Lambdas costs about $5,900 per billion'
 publishedAt: '2026-06-19'
 summary: >-
   Events are billed per event, per consumer, and per kilobyte. I did the math at

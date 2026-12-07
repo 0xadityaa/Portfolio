@@ -17,6 +17,12 @@ const POSTS_DIR = path.join(process.cwd(), "content", "blog");
 
 export type BlogPostMetadata = {
   title: string;
+  /**
+   * Packaging title for social cards, dev.to and X: the stake for a named
+   * reader plus the measured result, 40 to 90 characters. The page heading
+   * keeps `title`. See docs/blog/style.md.
+   */
+  socialTitle?: string;
   /** YYYY-MM-DD (goes live at 12:00 UTC that day) or a full ISO timestamp. */
   publishedAt: string;
   summary: string;

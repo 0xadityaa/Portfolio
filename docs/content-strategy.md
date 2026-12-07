@@ -16,10 +16,12 @@ How Aditya's writing gets read, packaged, distributed, and monetized across `0xa
 4. **Off-platform link penalties & banned bait:** Bare links in `posts[0]` and "Reply X and I'll DM" bait depressed reach. Fix: `npm run social:check` (`scripts/check-social.mjs`) blocks links in `posts[0]`, DM bait, em/en dashes, emoji, and stock hype phrases before Typefully scheduling.
 5. **Pillar off-platform:** Long-form X reading happens inside X Articles (`x_article`) and Substack newsletters. Fix: every weekly pillar ships simultaneously as a canonical blog post (`0xadityaa.dev`), `dev.to` syndication (`socialTitle`), standalone `x_article`, and Substack Newsletter Issue (`content/substack/`).
 
+6. **One finding recut seven ways:** the December research (`docs/research/x-growth-2026-12.md`) found long single posts, X Articles and self-quotes that answer an objection earn the saves; seven short cuts of one number earn nothing. Fix: each post's `content/research/<slug>/social.md` holds one launch package (card, launch thread, link reply, long post for X Premium, X Article title and host post, two follow-ups a week apart, Substack Note), checked by `npm run social:check`, which now also rejects question-only posts and lab-notebook openers.
+
 ## Profile & packaging rules
 
 - **Bio:** `I measure what AI engineers guess about: token bills, agent reliability, evals, memory. Real runs, real numbers. Weekly deep dives on Substack + 0xadityaa.dev`
-- **Visual identity:** Every X post and X Article cover carries a 2x retina PNG (`1200x675`, rendered via `scripts/factory/render-card-png.mjs`) in `#272725` charcoal, `#FAF9F5` ivory, and `#DB8061` clay with `@0xadityaa` + `0xadityaa.dev` attribution and zero full-title text repeated inside the graphic.
+- **Visual identity:** Every X post and X Article cover carries a 2x retina PNG (`1200x675`, rendered via `scripts/factory/render-card-png.mjs`) in `#30302E` charcoal, `#FAF9F5` ivory, and `#D97757` clay (the site palette in `docs/blog/style.md`) with `@0xadityaa` + `0xadityaa.dev` attribution and zero full-title text repeated inside the graphic.
 - **Frontmatter `socialTitle`:** Blog posts keep crisp 3–5 word site titles (`docs/blog/style.md`) while an optional `socialTitle` field provides high-CTR packaging for `dev.to` (`scripts/crosspost.mjs`), Substack, and X Articles.
 
 ## Pure Writing Revenue Target ($1,000 CAD/mo)

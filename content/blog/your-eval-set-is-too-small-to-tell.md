@@ -1,5 +1,6 @@
 ---
 title: Is Your Eval Too Small?
+socialTitle: 'A real 3-point gain loses to a worse prompt 26% of the time at 100 examples'
 publishedAt: '2026-11-26T23:24:56.270Z'
 updated: '2026-11-27'
 summary: >-

@@ -1,5 +1,6 @@
 ---
 title: Why Long Agent Loops Fail
+socialTitle: 'A 95% reliable agent fails half of its 14-step runs'
 publishedAt: '2026-11-26T23:24:46.550Z'
 updated: '2026-11-27'
 summary: >-

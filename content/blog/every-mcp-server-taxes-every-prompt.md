@@ -1,5 +1,6 @@
 ---
 title: 'What Do MCP Servers Cost?'
+socialTitle: 'Ten MCP servers add 23,895 tokens to every request you send'
 publishedAt: '2026-11-16T20:17:56.100Z'
 updated: '2026-11-27'
 summary: >-

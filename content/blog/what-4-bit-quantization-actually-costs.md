@@ -1,5 +1,6 @@
 ---
 title: What Does 4-Bit Really Cost?
+socialTitle: 'At 4 bits, one setting decides between a 19% quality cost and a broken model'
 publishedAt: '2026-12-03T13:00:00Z'
 summary: >-
   Plain 4-bit rounding took a small model from perplexity 17 to 10.8 million.

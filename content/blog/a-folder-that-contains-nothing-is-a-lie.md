@@ -1,5 +1,6 @@
 ---
 title: Empty Folders Are Lies
+socialTitle: 'Why my AI memory app stopped filing notes into folders'
 publishedAt: '2026-10-10T05:28:22Z'
 updated: '2026-11-27'
 summary: >-

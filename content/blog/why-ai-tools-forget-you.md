@@ -1,5 +1,6 @@
 ---
 title: 'Why Does AI Forget You?'
+socialTitle: 'AI memory is a search plus a paste, and the search gets 79.5% right'
 publishedAt: '2026-10-10T05:08:22Z'
 updated: '2026-11-27'
 summary: >-

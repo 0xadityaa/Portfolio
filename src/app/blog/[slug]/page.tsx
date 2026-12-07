@@ -31,7 +31,9 @@ export async function generateMetadata(props: BlogParams): Promise<Metadata | un
 
   if (!post) return undefined;
 
-  const { title, publishedAt: publishedTime, summary: description, image, tags } = post.metadata;
+  const { title, socialTitle, publishedAt: publishedTime, summary: description, image, tags } = post.metadata;
+  // Link cards on X, Substack and Slack show the packaging title; the page keeps the short one.
+  const cardTitle = socialTitle || title;
 
   return {
     title,
@@ -39,7 +41,7 @@ export async function generateMetadata(props: BlogParams): Promise<Metadata | un
     keywords: tags,
     alternates: pageAlternates(`/blog/${post.slug}`),
     openGraph: {
-      title,
+      title: cardTitle,
       description,
       type: "article",
       publishedTime,
@@ -50,7 +52,7 @@ export async function generateMetadata(props: BlogParams): Promise<Metadata | un
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: cardTitle,
       description,
     },
   };

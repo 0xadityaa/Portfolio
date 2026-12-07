@@ -1,5 +1,6 @@
 ---
 title: 'Is 5% a Day Gentle?'
+socialTitle: 'A 5% daily decay meant a perfect two-month-old note lost to this morning''s'
 publishedAt: '2026-10-10T05:18:22Z'
 updated: '2026-11-27'
 summary: >-
