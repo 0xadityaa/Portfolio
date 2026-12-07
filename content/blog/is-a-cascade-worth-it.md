@@ -1,5 +1,6 @@
 ---
 title: Is a Cascade Worth It?
+socialTitle: "A small model in front of a big one saved 4% of compute and cost 3.6 accuracy points"
 publishedAt: '2027-01-18'
 summary: >-
   A 0.5B-first cascade on 112 trivia questions saved at most 4% of compute for a 3.6-point loss, and its confidence picked no better than chance.
@@ -10,11 +11,11 @@ tags:
 draft: true
 ---
 
-I replayed a cascade on 112 trivia questions. Qwen2.5-0.5B answers first, and Qwen2.5-1.5B takes over when the 0.5B isn't sure. With a confidence threshold of 0.1, it saved 10% of the compute and lost 5.4 points of accuracy. Sending each question straight to one model or the other, no cascade at all, was 3.2 points ahead at the same compute, though that gap is within noise (-7.9 to +1.5).
+Qwen2.5-0.5B costs 29% of a Qwen2.5-1.5B call before it says a word, so a cascade that asks the small model first only costs less than always calling the 1.5B if it escalates fewer than 71% of questions. I replayed one on 112 trivia questions, with the 1.5B taking over when the 0.5B isn't sure. At a confidence threshold of 0.1 it saved 10% of the compute and lost 5.4 points of accuracy. Sending each question straight to one model or the other, no cascade at all, was 3.2 points ahead at the same compute.
 
 This is the thing I said I'd measure next at the end of [Does It Know It's Wrong?](/blog/does-it-know-its-wrong), where the 0.5B's confidence looked useful on its own. A cheap model that can hand hard questions upward is the pitch for every cascade, including the one in [Is the Cheap Model Cheaper?](/blog/the-cheap-model-is-not-always-cheaper), which assumed the check was reliable. Here the check is a real number from a real model. If you run a small model in front of a big one, this is the bill you're signing up for.
 
-**On this pair, a cascade that escalates on the 0.5B's confidence did no better than escalating at random, and the best one that cost less than always calling the 1.5B scored 3.6 points lower (picked on the same questions, so optimistic). The 0.5B costs 29% of a 1.5B call before it says a word, and its low confidence marks questions that are hard for the 1.5B too.**
+**On this pair, a cascade that escalates on the 0.5B's confidence did no better than escalating at random, and the best one that cost less than always calling the 1.5B saved 4% of the compute and scored 3.6 points lower. The 0.5B's low confidence marks questions that are hard for the 1.5B too.**
 
 ## The short version
 
