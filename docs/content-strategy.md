@@ -24,13 +24,15 @@ How Aditya's writing gets read, packaged, distributed, and monetized across `0xa
 - **Visual identity:** Every X post and X Article cover carries a 2x retina PNG (`1200x675`, rendered via `scripts/factory/render-card-png.mjs`) in `#30302E` charcoal, `#FAF9F5` ivory, and `#D97757` clay (the site palette in `docs/blog/style.md`) with `@0xadityaa` + `0xadityaa.dev` attribution and zero full-title text repeated inside the graphic.
 - **Frontmatter `socialTitle`:** Blog posts keep crisp 3–5 word site titles (`docs/blog/style.md`) while an optional `socialTitle` field provides high-CTR packaging for `dev.to` (`scripts/crosspost.mjs`), Substack, and X Articles.
 
-## Pure Writing Revenue Target ($1,000 CAD/mo)
+## Revenue target ($1,000 CAD/mo), X first
 
-Monetization comes strictly from writing and publishing across X and Substack (no SaaS dependency):
+X monetization comes first (Aditya, 2026-12-07). X Premium is active since 2026-12-07.
 
-1. **Substack Paid Tier + Founding Memberships:** Paid deep-dive tier (~$8–$10 USD/mo = ~$11–$14 CAD) offering weekly reproducible benchmark repos, prompt-eval suites, and agent architecture teardowns.
-2. **Newsletter & X Thread Dev-Tool Sponsorships:** Dedicated weekly issue + X Article/thread sponsor slots ($150–$350 CAD/slot once Substack reaches 500–1,000+ targeted AI engineers).
-3. **X Original Content Rewards & Creator Subscriptions:** Requires X Premium (`is_blue_verified: true`) and 500k verified impressions per 90 days; original X Articles and high-bookmark threads drive verified impressions while VIP replies feed follower discovery.
+1. **X Original Content Rewards.** X closed the old Creator Revenue Sharing program in 2026 and replaced it with Original Content Rewards, applied for in Creator Studio. Third-party summaries agree on an active Premium subscription, at least **500 verified followers**, and a 90-day window of verified impressions, with a stricter originality review; the exact impression bar is reported inconsistently, so read it from Creator Studio before planning around a number. The account is at 33 followers, so the gate to work towards is verified followers, and the levers are the two that earn them: one long, saveable launch per post (X Article plus thread, `scripts/factory/launch-posts.mjs`) and specific replies under larger accounts in the same niche.
+2. **Substack paid tier** (about USD 8/month): roughly 111 paid subscribers reach CAD 1,000 on their own, about 3,000 free subscribers at 3.5% conversion. Month 12 to 18 is the base case (`docs/research/x-growth-2026-12.md`).
+3. **Sponsorships** are a bonus until the list passes about 5,000: a slot at 3,000 subscribers is worth roughly CAD 55 to 111.
+
+Track weekly: followers and verified followers, verified impressions over the trailing 90 days, bookmarks per 1,000 views on launches, and Substack subscribers. Check eligibility in Creator Studio at 500 verified followers.
 
 ## 24/7 Serverless Autonomous Loop
 
