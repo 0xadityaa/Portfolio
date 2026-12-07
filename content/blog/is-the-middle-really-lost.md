@@ -1,5 +1,6 @@
 ---
 title: Is the Middle Really Lost?
+socialTitle: "Six extra paragraphs in your prompt cost 11.3 points, more than the middle slot did"
 publishedAt: '2027-01-14'
 summary: >-
   A 0.5B model answered 45.9% of questions right with the evidence in the middle of seven paragraphs and 55.4% with it last. On 74 questions, that is borderline.
@@ -11,11 +12,11 @@ tags:
 draft: true
 ---
 
-With the answer paragraph in the middle of a seven-paragraph prompt, Qwen2.5-0.5B got **45.9%** of 74 questions right. With the same paragraph last, same question, same six distractors in the same order, it got **55.4%**. First place got 51.4%.
+Six irrelevant paragraphs cost Qwen2.5-0.5B 11.3 points of accuracy on 74 questions, measured against the answer paragraph alone (62.2%). Where the answer paragraph sat among them mattered less. With it in the middle of seven paragraphs the model got **45.9%** right. With the same paragraph last, same question and same six distractors in the same order, it got **55.4%**, and first place got 51.4%.
 
-That looks like the famous "lost in the middle" effect. It also looks like what you get from 74 coin-flippy questions. Which is it?
+That is the shape of the famous "lost in the middle" effect, and the middle was the lowest slot on all three metrics I recorded. I went in expecting recency: end best, start second, middle worst, a spread of 3 to 8 points.
 
-I went in expecting recency: end best, start second, middle worst, a spread of 3 to 8 points. **On the accuracy metric I fixed in advance, the middle is the lowest slot but the evidence is borderline: 9.5 points under the end (the interval excludes zero) and 5.4 under the start (it does not). Two secondary metrics show a clearer dip, and the six distractors cost as much as the dip or more.** So the practical order of operations is: cut the context first, then worry about where things sit.
+**Clutter cost at least as much as position here, and the middle slot cost at most 9.5 points against the end. So the practical order of operations is: cut the context first, then worry about where things sit.**
 
 ## The short version
 
@@ -51,7 +52,7 @@ My guess about recency was half right. The end beat the start on accuracy and lo
 
 ## Is that dip noise?
 
-Not settled. On the primary metric, the one I fixed before running, the picture is mixed:
+Not settled, and how far to trust the size of the dip depends on which metric you read. On the primary metric, the one I fixed before running, the picture is mixed:
 
 - Middle minus end: **-9.5 points**, interval -18.1 to -1.3. That excludes zero.
 - Middle minus start: -5.4 points, interval -15.8 to +5.3. That does not.

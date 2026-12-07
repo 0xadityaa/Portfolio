@@ -1,68 +1,48 @@
-## Thread
+## Card
+Hero number "11.3 points" in clay (#D97757) for six distractor paragraphs, set against "9.5 at most" for moving the answer to the middle, on a #30302E background with #FAF9F5 text, 1200x675, no title text. Reuse the bars in public/images/blog/middle-of-the-context-dip.svg (51.4 first, 45.9 middle, 55.4 last, 62.2 alone) as the lower half.
 
-A 0.5B model got 55.4% of questions right with the answer paragraph last, and 45.9% with it in the middle. Same question, same six distractors, same order.
+## Launch thread
+If you pack retrieved chunks into a prompt, cutting them may beat reordering them: six extra paragraphs cost a 0.5B model 11.3 points of accuracy, and moving the answer to the middle cost at most 9.5.
 
-Is that lost in the middle, or noise on 74 questions? ↓
-
-[image: /images/blog/middle-of-the-context-dip.svg]
+[image: the card]
 ---
-On the accuracy metric I fixed before running, the case is borderline.
-
-Middle minus end: -9.5 points, interval -18.1 to -1.3. Middle minus start: -5.4, interval -15.8 to +5.3, which crosses zero. Permutation test on the whole curve: p = 0.18.
+Same 74 SQuAD questions, seven paragraphs each, with the answer paragraph at slot 1, 4 or 7 and the six distractors fixed in order. Correct: 51.4% first, 45.9% in the middle, 55.4% last, and 62.2% with the answer paragraph alone.
 ---
-Two secondary metrics point the same way. On F1 the middle sits 10.4 points under the start and 10.5 under the end, both intervals clear of zero.
-
-Same 222 answers, no correction for multiple looks. They support the direction, not the size.
+The middle was the lowest slot on every metric I recorded. On F1 it sits 10.4 points under the start and 10.5 under the end, and on gold-answer log-probability the permutation p is below 0.001.
 ---
-Six distractor paragraphs cost 11.3 points of accuracy against the answer paragraph alone (62.2%), on the same 74 questions. Position moved accuracy by 9.5 points at most.
+Only 20 of the 74 questions changed outcome with position, since 28 were right everywhere and 26 wrong everywhere. Test your own prompt by asking each question three times with the evidence first, middle and last, then compare per question.
 
-Clutter costs about as much as position, or more.
----
-Cut the context before you reorder it, and keep your best chunk off the middle slot. On 74 questions I'm calling the dip borderline, not proven.
+## Link reply
+The full write-up with intervals, the 14.8-point detection limit and the code: <BLOG_URL> and https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-the-middle-really-lost
 
-Full post: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-the-middle-really-lost
+## Long post (for when X Premium is active)
+Six irrelevant paragraphs cost a 0.5B model 11.3 points of accuracy. Moving the answer to the middle of the prompt cost at most 9.5.
 
-## Singles
+I put one SQuAD answer paragraph at slot 1, 4 or 7 of seven paragraphs (1,087 to 1,593 tokens) for 74 questions, with the same six distractors in the same order each time.
 
-Only 20 of 74 questions changed outcome with the answer's position. 28 were right everywhere and 26 wrong everywhere.
+→ Answer last: 55.4% correct
+→ Answer first: 51.4%
+→ Answer in the middle: 45.9%
+→ Answer paragraph alone: 62.2%
 
-A position effect can only live in that last quarter, which is why 74 questions is thin.
----
-I expected a recency effect from a 0.5B model. I got a shallow U: 51.4% with the answer first, 45.9% in the middle, 55.4% last.
+So the clutter cost more than the worst position did, and the middle was the lowest slot on accuracy, F1 and gold-answer log-probability.
 
-But middle minus start has an interval of -15.8 to +5.3. Borderline, not settled.
----
-Six distractor paragraphs cost a 0.5B model 11.3 points of accuracy. Moving the answer from the end into the middle cost 9.5.
+On the accuracy metric I fixed before the run, middle minus end is -9.5 points with an interval of -18.1 to -1.3, while middle minus start crosses zero and this sample only detects gaps of about 15 points. To check your own model, ask 100 graded questions three times with the evidence first, middle and last, and compare per question.
 
-On F1, the secondary metric, it is 14.7 against 10.5. Clutter costs at least as much as position on both.
----
-Seven paragraphs with no answer in them: 4.0% correct (25 questions). The answer paragraph alone: 62.2%.
+## X Article
+Title: Cut the Context Before You Reorder It
+Host post: If you stuff retrieved chunks into a prompt, you are paying 11.3 points of accuracy for the clutter before position even enters.
+I measured both on 74 questions, and here is the full curve with the intervals.
 
-I had guessed 70 to 85% for that ceiling. A 0.5B model fails plenty of these with nothing in the way.
----
-A 74-question paired sample can only detect a 14.8-point gap at 80% power.
-
-A real 5-point middle penalty can sit inside that. A null from a sample this size would not have meant "no effect".
-
-## Link post
-
-With the answer in the middle of seven paragraphs, a 0.5B model scores 9.5 points lower than with it last. Borderline on 74 questions. Six distractors cost 11.3 points, so cut context before you reorder it.
-
-<BLOG_URL>
-
-[image: /images/blog/middle-of-the-context-dip.svg]
-
-## Question
-
-When you pack retrieved chunks into a prompt, do you keep them in rank order, or put the best one first and the second best last? Did you ever test it?
+## Follow-ups
+1. (+7 days) If 74 questions is too few to trust a middle dip, the clutter number is the sturdier one: six distractors cost 11.3 points, with an interval of -20.8 to -2.2 that stays below zero.
+2. (+14 days) Before you try any ordering trick on retrieved chunks, test the prompt with the bottom half of the chunks removed, and keep your best chunk off the middle slot.
 
 ## Substack Note
+Six irrelevant paragraphs cost Qwen2.5-0.5B 11.3 points of accuracy on 74 SQuAD questions, measured against the answer paragraph alone (62.2%). Moving the answer from last place to the middle cost 9.5 points at most: 55.4% last, 51.4% first, 45.9% in the middle, with the same question and the same six distractors in the same order.
 
-Qwen2.5-0.5B answered 55.4% of 74 questions correctly with the relevant paragraph last among seven, and 45.9% with it in the middle. Same question, same six distractors, same order. Is that lost in the middle, or noise?
+On the accuracy metric I fixed before the run, middle minus end is -9.5 points (interval -18.1 to -1.3), but middle minus start is -5.4 (-15.8 to +5.3) and the permutation test gives p = 0.18, so I call the dip borderline. F1 and gold-answer log-probability show a clearer dip, though they reuse the same answers.
 
-Borderline. On the accuracy metric I fixed in advance, middle minus end is -9.5 points (interval -18.1 to -1.3), but middle minus start is -5.4 (-15.8 to +5.3) and a permutation test on the whole curve gives p = 0.18. The secondary metrics, F1 and gold-answer log-probability, show a clearer dip, though they reuse the same answers with no multiple-comparison correction.
-
-The six distractors cost 11.3 points, as much as position does, so I would trim the prompt before reordering it. The post covers what 74 questions can and cannot detect.
+The practical order is to cut the context first and reorder second. The post covers what 74 questions can and cannot detect.
 
 <BLOG_URL>
