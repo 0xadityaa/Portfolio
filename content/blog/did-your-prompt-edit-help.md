@@ -1,14 +1,16 @@
 ---
 title: Did Your Prompt Edit Help?
-socialTitle: "A whitespace-only prompt edit gained 3 of 300 cases. My real edit gained 7 and broke 6"
-publishedAt: '2027-02-01'
+socialTitle: >-
+  A whitespace-only prompt edit gained 3 of 300 cases. My real edit gained 7 and
+  broke 6
+publishedAt: '2027-01-11T14:00:00Z'
 summary: >-
-  A whitespace-only prompt edit netted +3 cases of 300 (p = 0.38). Two actual edits netted +6 and +7. Calling a 2-point change takes about 1,000 cases.
+  A whitespace-only prompt edit netted +3 cases of 300 (p = 0.38). Two actual
+  edits netted +6 and +7. Calling a 2-point change takes about 1,000 cases.
 tags:
   - ai
   - evals
   - prompting
-draft: true
 ---
 
 A prompt edit that changed only whitespace netted +3 cases out of 300 (p = 0.38). The edit I meant, one sentence of category definitions, took accuracy from 67.0% to 69.3% on 300 news articles: seven more cases right, +7 net (p = 0.17). A persona edit netted +6 (p = 0.11).
