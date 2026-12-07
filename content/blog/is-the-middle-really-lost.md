@@ -1,15 +1,18 @@
 ---
 title: Is the Middle Really Lost?
-socialTitle: "Six extra paragraphs in your prompt cost 11.3 points, more than the middle slot did"
-publishedAt: '2027-01-14'
+socialTitle: >-
+  Six extra paragraphs in your prompt cost 11.3 points, more than the middle
+  slot did
+publishedAt: '2027-01-15T14:00:00Z'
 summary: >-
-  A 0.5B model answered 45.9% of questions right with the evidence in the middle of seven paragraphs and 55.4% with it last. On 74 questions, that is borderline.
+  A 0.5B model answered 45.9% of questions right with the evidence in the middle
+  of seven paragraphs and 55.4% with it last. On 74 questions, that is
+  borderline.
 tags:
   - ai
   - llm
   - context
   - evals
-draft: true
 ---
 
 Six irrelevant paragraphs cost Qwen2.5-0.5B 11.3 points of accuracy on 74 questions, measured against the answer paragraph alone (62.2%). Where the answer paragraph sat among them mattered less. With it in the middle of seven paragraphs the model got **45.9%** right. With the same paragraph last, same question and same six distractors in the same order, it got **55.4%**, and first place got 51.4%.
