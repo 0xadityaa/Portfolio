@@ -111,7 +111,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/analytics/launches.json content/analytics/ content/substack/ 2>/dev/null || true
+          # One path at a time: a single missing path makes the whole `git add` fail, which once
+          # silently dropped launches.json and the ledger on every run.
+          for p in content/analytics content/substack; do
+            if [ -e "$p" ]; then git add "$p"; fi
+          done
           if ! git diff --cached --quiet; then
             git commit -m "chore(factory): record ${{ steps.cfg.outputs.mode }} cycle"
             git pull --rebase origin main
