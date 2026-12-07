@@ -1,5 +1,6 @@
 ---
 title: Is Your LLM Judge Guessing?
+socialTitle: "If a small LLM grades your evals, it may be picking a slot: 825 of 825 picks were A"
 publishedAt: '2027-01-04'
 summary: >-
   A 0.5B judge picked answer A on all 825 MT-Bench pairs, in both orders. Subtracting the two orders lifts agreement with humans from 51% to 63%.
@@ -12,9 +13,9 @@ draft: true
 
 Qwen2.5-0.5B picked answer A on 825 of 825 MT-Bench pairs. Then I swapped the two answers and it picked A on 825 of 825 again.
 
-So is a small model judging anything, or just reading the slot labels? If you grade outputs with an LLM judge, and especially a cheap one, you're betting your numbers on the answer.
+It was reading the slot labels, not the answers. If you grade outputs with an LLM judge, and especially a cheap one, your numbers depend on whether yours does the same.
 
-**A small judge's verdict mostly tells you which slot an answer sat in. Run every pair in both orders and subtract the margins and a real signal appears, but at 0.5B a rule that picks the longer answer still beats it, and at 1.5B the margin tracks length.**
+**A small judge's verdict mostly tells you which slot an answer sat in. Run every pair in both orders and subtract the margins and a real signal appears, but a rule that picks the longer answer still beats it.** At 1.5B the margin tracks answer length instead.
 
 ## The short version
 
