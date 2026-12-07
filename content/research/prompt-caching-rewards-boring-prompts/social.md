@@ -1,82 +1,50 @@
-## Thread
+## Card
+Hero "+14.1%" in #D97757 next to "-87.7%" in #FAF9F5 on #30302E, no title text, with the two small captions "1 request an hour, 5-minute cache" and "steady traffic". Reuse public/images/blog/cache-cost-vs-traffic.svg if it fits.
 
-Prompt caching cut my simulated input bill 87.7%. At 1 request an hour, the same 5-minute cache made it 14.1% bigger.
+## Launch thread
+Your 5-minute prompt cache costs 14.1% more than no cache if the prompt gets one request an hour. At steady traffic the same cache cuts the input bill 87.7%. Two things decide which side you are on.
 
-Two things decide which side you land on ↓
-
-[image: /images/blog/cache-cost-vs-traffic.svg]
+[image: card]
 ---
-Traffic first. At 1 request an hour, a 5-minute cache hits 8.1% of the time, and every miss pays the write fee again.
-
-Hit rate is 1 - e^(-rate x TTL). A year of simulated Poisson arrivals per rate matched it within noise.
+First, traffic. A cache write on Claude Sonnet 5.5 pays for itself after one read on a 5-minute TTL and two on a 1-hour TTL. The 5-minute cache only beats no cache above 2.8 requests an hour. The 1-hour cache gets there at 0.72.
 ---
-Break-even for a 6,000-token prompt on Claude Sonnet 5.5, against no cache:
-
-→ 5-minute cache: above 2.8 requests an hour
-→ 1-hour cache: above 0.72
-
-At 1 an hour: 5-minute is 14.1% dearer, 1-hour is 22.6% cheaper.
+Second, order. A timestamp and user name at the top of my system prompt left 35.7% of it cacheable. At the bottom, 98.4%. Shuffle the tool list on each request and it falls to 2.7%, the same content with no cache.
 ---
-Order is the other lever. I tested a 1,677-token support-bot prompt:
-
-→ timestamp and name at the top: 35.7% cacheable
-→ at the bottom: 98.4%
-→ tools shuffled per request: 2.7%
+As a monthly bill, input only: one request an hour costs $9.36 with no cache, $10.68 on the 5-minute cache and $7.24 on the 1-hour one. One a minute costs $561.60, $73.31 and $69.12.
 ---
-Put per-request values last, serialise tools in a fixed order, and check the cached-token count on a real response. Below about 1 request an hour per prefix, expect no savings.
+Put everything that changes per request after everything that does not, serialize tools in a fixed order, then read the cached-token count on a real response. Zero means your prefix is not stable.
 
-Full post: <BLOG_URL>
+## Link reply
+The break-even math, the traffic simulation and the prompt-order test: <BLOG_URL>
 Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/prompt-caching-rewards-boring-prompts
 
-## Singles
+## Long post (for when X Premium is active)
+A prompt cache can cost more than no cache, and where your timestamp sits can cost you most of the discount.
 
-I found a cache that makes the bill 14.1% bigger.
+I wrote a break-even calculator, a traffic simulation and a prompt-order test, with Claude Sonnet 5.5 prices copied on 2026-11-14 and a prompt of 6,000 static tokens plus 500 per request. None of it makes live API calls.
 
-Claude Sonnet 5.5, 5-minute TTL, 1 request an hour, 6,000-token static prompt. The same cache at steady traffic cuts input cost 87.7%.
+What I found:
+→ A cache write pays for itself after one read (5-minute TTL) or two (1-hour TTL)
+→ At steady traffic the input bill drops 87.7%. At one request an hour, the 5-minute cache costs 14.1% more than none
+→ The 5-minute cache beats no cache above 2.8 requests an hour, the 1-hour cache above 0.72
+→ A timestamp and name at the top of the system prompt left 35.7% cacheable. At the bottom, 98.4%
 
-The discount comes from your traffic, not the API.
----
-Most prompts open with the current time and the user's name. I measured a 1,677-token prompt:
+The hit rate followed 1 - e^(-rate x TTL) within noise, so you can estimate your own from your request rate. Split traffic across a thousand users with their own prefixes and ten requests a minute becomes 0.6 an hour each, which is the losing row.
 
-→ top of the system prompt: 35.7% cacheable
-→ bottom: 98.4%
+Limits: input tokens only, so output costs dilute the saving on a whole bill, and I did not measure time to first token. To check yours, count requests per hour per prefix and read the cached-token field on a real response.
 
-One line moved, tenfold gap in blended input price.
----
-A 1-hour cache write costs 60% more than a 5-minute one. Above about 0.5 requests an hour it's still the cheaper cache.
+## X Article
+Title: When Prompt Caching Costs More
+Host post: If your prompt gets fewer than 3 requests an hour, a 5-minute prompt cache can cost more than none.
+Here is the break-even math, the traffic simulation and the one-line prompt change that took cacheable share from 35.7% to 98.4%.
 
-The write comes due so rarely that the longer TTL wins.
----
-Count requests per prefix, not per app.
-
-10 requests a minute across 1,000 users with their own prefixes is 0.6 an hour each. That's the row where a 5-minute cache costs more than none.
----
-Shuffle the order of five tool definitions on every request and 2.7% of the prompt stays cacheable.
-
-Same content, no cache. Serialising tools from an unordered map is the easiest way to get there.
-
-## Link post
-
-Prompt caching cut my simulated input bill 87.7%. At 1 request an hour, the same 5-minute cache made it 14.1% bigger.
-
-Traffic rate and prompt order decide which side you get.
-
-<BLOG_URL>
-
-[image: /images/blog/cache-cost-vs-traffic.svg]
-
-## Question
-
-How many requests an hour does your busiest prompt prefix get, and have you checked its cached-token count?
+## Follow-ups
+1. (+7 days) "My provider caches automatically, so this does not apply." The order rule still does: a cache matches an exact prefix, so an early timestamp misses everything after it. In my test that left 35.7% cacheable, against 98.4% with it at the bottom.
+2. (+14 days) The rule I use: below about one request an hour per prefix, do not expect savings. Above about three, either TTL pays, and on Claude Sonnet 5.5 the 1-hour one is cheaper in this model. At one an hour the 5-minute cache cost 14.1% more than none.
 
 ## Substack Note
+Prompt caching is sold as a discount. In my cost model it cut the input bill by 87.7% at steady traffic. At one request an hour, the same 5-minute cache made the bill 14.1% bigger, because the write fee came due every time the cache went cold.
 
-Prompt caching cut my simulated input bill by 87.7%. At one request an hour, the same 5-minute cache made it 14.1% bigger.
+Two things decide which side you land on. The 5-minute cache only beats no cache above 2.8 requests an hour. And where the timestamp sits matters: at the top of my system prompt, 35.7% was cacheable. At the bottom, 98.4%.
 
-Two things decide it. Traffic comes first. On Claude Sonnet 5.5 with a 6,000-token static prompt, a 5-minute cache only beats no cache above 2.8 requests an hour. The 1-hour cache breaks even at 0.72, and a napkin formula gives your own hit rate: 1 minus e^(-rate x TTL).
-
-Order is the second. Caches match an exact prefix, so anything that changes per request has to come last. In a 1,677-token sample prompt, a timestamp and user name at the top left 35.7% cacheable. At the bottom, 98.4%.
-
-I called no live API, and the post lists what stays uncovered. Code and raw output are in the repo.
-
-<BLOG_URL>
+If you pay for LLM input, count requests per hour per prompt prefix and read the cached-token field on a real response. The post has the break-even table, the simulation and where the model stops being trustworthy: <BLOG_URL>
