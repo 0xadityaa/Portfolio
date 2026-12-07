@@ -1,5 +1,6 @@
 ---
 title: Is Your Semantic Cache Lying?
+socialTitle: "A semantic cache at a 0.85 threshold served the wrong answer on 28% of its hits"
 publishedAt: '2027-01-11'
 summary: >-
   On a hard Quora test set, a MiniLM semantic cache at 0.85 gave the wrong answer on 28% of hits. Unrelated queries aren't the problem. Near misses are.
@@ -11,13 +12,13 @@ tags:
 draft: true
 ---
 
-"Is it safe to use castor oil at 36 weeks to induce labor?" and "Is it safe to use castor oil at 39 weeks to induce labor?" have a cosine similarity of **0.989** under MiniLM. Any semantic cache with a threshold below that returns the first answer to the second asker. Those are different questions with different answers.
+"Is it safe to use castor oil at 36 weeks to induce labor?" and "Is it safe to use castor oil at 39 weeks to induce labor?" have a cosine similarity of **0.989** under MiniLM. A semantic cache with a threshold below that returns the first answer to the second asker. Those are different questions with different answers.
 
 A semantic cache in front of an LLM saves tokens and latency, and this is the failure it risks: a confident answer to the wrong question. How often does it happen, and can a threshold stop it?
 
-**Raising the similarity threshold does not make a semantic cache safe. The "narrow cone" of embedding space, where even unrelated text scores high, is real but mostly a distraction. The damage comes from near-duplicate questions that differ in one detail, and in my test a MiniLM cache at 0.85 returned the wrong answer on 28% of its hits.**
+**Raising the similarity threshold does not make a semantic cache safe. The damage comes from near-duplicate questions that differ in one detail, and in my test on Quora question pairs a MiniLM cache at 0.85 returned the wrong answer on 28% of its hits.**
 
-Read that 28% as a worst case, not a production rate. QQP's non-duplicate pairs are mostly related questions, so almost every close neighbour is a near miss, and a real cache also sees plenty of easy misses.
+The "narrow cone" of embedding space, where even unrelated text scores high, is real but mostly a distraction here. Read that 28% as a worst case, not a production rate: QQP's non-duplicate pairs are mostly related questions, so almost every close neighbour is a near miss, and a real cache also sees plenty of easy misses.
 
 I measured it on 5,000 Quora question pairs with three small embedding models. The numbers are below, and every script and output is in [the artifact folder](https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-your-semantic-cache-lying). The provider-side kind that reuses an identical prompt prefix is a separate story in [Does Prompt Caching Always Save?](/blog/prompt-caching-rewards-boring-prompts). This post is about the kind that decides two different strings mean the same thing.
 
