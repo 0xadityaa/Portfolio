@@ -1,5 +1,6 @@
 ---
 title: 'Is It Retrieval or Generation?'
+socialTitle: "Before you tune your RAG: 33 failures lacked the answer, 34 had it in context"
 publishedAt: '2027-01-25'
 summary: >-
   A small RAG pipeline's 67 wrong answers split 33 retrieval misses to 34 generation misses, once an AI model read the 75 the grader flagged.
@@ -11,11 +12,11 @@ tags:
 draft: true
 ---
 
-A small local RAG pipeline answered 200 questions and 75 came back marked wrong. Twelve of those 75 were right, or arguably right.
+A small local RAG pipeline answered 200 questions, and **67 of its answers were wrong: 33 never had the answer in the context, and 34 had it sitting right there.** Neither "fix retrieval" nor "get a better model" is the obvious first move, because whichever you pick, you leave about half the failures where they were.
 
-That was the first surprise in a failure analysis of one pipeline: BM25 and an embedding model fused, a reranker on top, and a 1.5B model reading the top two chunks. The second is the one you can use. **Corrected, 67 answers were wrong: 33 never had the answer in the context, and 34 had it sitting right there. Neither "fix retrieval" nor "get a better model" is the obvious first move.**
+The pipeline is BM25 and an embedding model fused, a reranker on top, and a 1.5B model reading the top two chunks. The grader first marked 75 answers wrong, and that count was off in both directions: 12 of those 75 were right, or arguably right, and 4 of the answers it passed were wrong. Fixing both turns a split of 35 and 40 into 33 and 34.
 
-The correction came from Claude, an AI model that read every flagged answer in one pass, with no second reader. This is the third post on the same retriever. [Did You Tune Chunk Size?](/blog/chunk-size-is-a-hyperparameter-you-never-tuned) picked the chunks and [Do You Need a Reranker?](/blog/a-reranker-ties-fusion-at-15-times-the-latency) picked the ranking, and I reused both unchanged. Neither measured an answer: a "hit" meant a chunk contained the gold span. This post adds the reader.
+This is the third post on the same retriever. [Did You Tune Chunk Size?](/blog/chunk-size-is-a-hyperparameter-you-never-tuned) picked the chunks and [Do You Need a Reranker?](/blog/a-reranker-ties-fusion-at-15-times-the-latency) picked the ranking, and I reused both unchanged. Neither measured an answer: a "hit" meant a chunk contained the gold span. This post adds the reader.
 
 ## The short version
 
@@ -46,7 +47,7 @@ Two ceilings follow. A perfect retriever, with the reader unchanged, gives 75.3%
 
 ## Were all 75 really wrong?
 
-No. Claude read every one, and 12 were right or arguably right. The reader wrote "6" for "six" and "William Hanna and Joseph Barbera" for "Hanna-Barbera". Two of the 12 are arguable calls, counted as right: "take Fort Duquesne" for "dislodge the French" (question 36) and a Huguenot answer (question 86).
+No. Claude, an AI model, read every flagged answer in one pass, with no second reader, and 12 were right or arguably right. The reader wrote "6" for "six" and "William Hanna and Joseph Barbera" for "Hanna-Barbera". Two of the 12 are arguable calls, counted as right: "take Fort Duquesne" for "dislodge the French" (question 36) and a Huguenot answer (question 86).
 
 The grader also errs the other way, which is what [Is Exact Match Lying?](/blog/exact-match-would-fail-the-humans-too) said it would. Of the 21 answers that passed on F1 without matching exactly, Claude found 16 right, 4 wrong and 1 arguable. "182 million tons" passed for 43 million, and "polynomial-time algorithms" passed for "exponential-time". All four wrong passes had the answer in the context, so they count as generation misses. Accuracy goes from 62.5% as graded to 66.5% corrected, and the split of wrong answers goes from 35 and 40 to **33 and 34**.
 
