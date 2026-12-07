@@ -1,0 +1,15 @@
+Written before the first run, 2026-11-28.
+
+Setup: one rate-limited API (1,000 requests per minute, token bucket), three failure scenarios, seven client policies, 20 seeds each.
+Scenarios: (1) herd: 2,400 requests arrive at t=0; (2) steady overload: Poisson arrivals at 1.5x the limit for 300 s; (3) brownout: 8 requests/s (half the limit) with an 80% provider failure rate for 120 s.
+Policies: retry-only, exponential backoff, 25% jitter (the SDK's shape), full jitter, gateway token bucket, circuit breaker, and the full stack (gateway + shedding + breaker).
+
+1. Herd. Retry-only burns all 8 attempts inside about a second, so most requests fail fast: success under 50%, and over 80% of calls wasted.
+   Un-jittered backoff retries in waves at 1, 3, 7, 15 s, so calls per request stay high. Full jitter cuts total calls by more than half against un-jittered backoff, as in the AWS post, and succeeds on more requests.
+   The gateway (paced at 0.9 of the limit) has almost no 429s and wastes under 5% of calls.
+2. Steady overload. Goodput for every unpaced policy sits near the limit (16.7/s) because the limiter hands out tokens regardless. The gateway sits near 15/s by design (0.9x), a 10% cost.
+   The difference is waste: retry-only over 80% wasted calls, full jitter 40 to 60%, gateway under 5%.
+   p99 latency of successful requests: gateway without shedding close to the 120 s deadline (the queue fills); with a 10 s shed bound under about 20 s.
+3. Brownout. The breaker cuts wasted calls by more than half against full jitter, but loses goodput during the window because it also blocks the 20% of calls that would have succeeded. I expect it to cost between 10% and 30% of goodput in this scenario, and to add a recovery delay of up to its 30 s open time.
+4. 25% jitter (the SDK shape) lands between un-jittered and full jitter; closer to un-jittered in the herd.
+5. If failed requests debit the bucket (reject cost 1, as OpenAI documents), retry-only collapses toward zero goodput in scenario 2. With reject cost 0 it does not collapse.
