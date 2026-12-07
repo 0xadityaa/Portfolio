@@ -78,7 +78,71 @@
         }
       },
       "skipped": {}
+    },
+    "every-mcp-server-taxes-every-prompt": {
+      "publishedAt": "2026-11-16T20:17:56.100Z",
+      "pieces": {
+        "article": {
+          "draftId": 12464929,
+          "scheduledFor": "2026-12-08T17:00:00.000Z",
+          "title": "launch / every-mcp-server-taxes-every-prompt / article"
+        },
+        "thread": {
+          "draftId": 12464932,
+          "scheduledFor": "2026-12-08T22:00:00.000Z",
+          "title": "launch / every-mcp-server-taxes-every-prompt / thread"
+        },
+        "long": {
+          "draftId": 12464933,
+          "scheduledFor": "2026-12-10T14:30:00.000Z",
+          "title": "launch / every-mcp-server-taxes-every-prompt / long"
+        },
+        "followup-1": {
+          "draftId": 12464934,
+          "scheduledFor": "2026-12-16T00:00:00.000Z",
+          "title": "launch / every-mcp-server-taxes-every-prompt / followup-1"
+        },
+        "followup-2": {
+          "draftId": 12464935,
+          "scheduledFor": "2026-12-23T00:00:00.000Z",
+          "title": "launch / every-mcp-server-taxes-every-prompt / followup-2"
+        }
+      },
+      "skipped": {},
+      "updatedAt": "2026-12-07T01:41:07.917Z"
+    },
+    "prompt-caching-rewards-boring-prompts": {
+      "publishedAt": "2026-11-30T13:00:00Z",
+      "pieces": {
+        "article": {
+          "draftId": 12464936,
+          "scheduledFor": "2026-12-10T17:00:00.000Z",
+          "title": "launch / prompt-caching-rewards-boring-prompts / article"
+        },
+        "thread": {
+          "draftId": 12464937,
+          "scheduledFor": "2026-12-10T22:00:00.000Z",
+          "title": "launch / prompt-caching-rewards-boring-prompts / thread"
+        },
+        "long": {
+          "draftId": 12464938,
+          "scheduledFor": "2026-12-12T14:30:00.000Z",
+          "title": "launch / prompt-caching-rewards-boring-prompts / long"
+        },
+        "followup-1": {
+          "draftId": 12464940,
+          "scheduledFor": "2026-12-18T00:00:00.000Z",
+          "title": "launch / prompt-caching-rewards-boring-prompts / followup-1"
+        },
+        "followup-2": {
+          "draftId": 12464941,
+          "scheduledFor": "2026-12-25T00:00:00.000Z",
+          "title": "launch / prompt-caching-rewards-boring-prompts / followup-2"
+        }
+      },
+      "skipped": {},
+      "updatedAt": "2026-12-07T01:41:19.837Z"
     }
   },
-  "updatedAt": "2026-12-07T01:38:49.819Z"
+  "updatedAt": "2026-12-07T01:41:19.837Z"
 }

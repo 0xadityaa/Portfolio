@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T14:30:00Z",
+  "updatedAt": "2026-12-07T01:44:59.168Z",
   "account": {
     "handle": "0xadityaa",
     "followers": 33,
@@ -8,5 +8,46 @@
     "baseline_bookmarks": 0,
     "substack_subscribers": 0
   },
-  "items": []
+  "items": [
+    {
+      "id": "tf:12464953",
+      "kind": "quote",
+      "typefully_draft_id": 12464953,
+      "target_tweet_id": "2129721041362784583",
+      "topic": "llm-evals-reliability",
+      "hook_style": "decision_threshold",
+      "scheduled_for": "2026-12-07T19:12:00.000Z",
+      "created_at": "2026-12-07T01:41:50.488Z"
+    },
+    {
+      "id": "reply:2129753229462475207",
+      "kind": "reply",
+      "tweet_id": "2129753229462475207",
+      "url": "https://x.com/0xadityaa/status/2129753229462475207",
+      "target_tweet_id": "2129721041362784583",
+      "target_author": "hu_intheworld",
+      "topic": "llm",
+      "created_at": "2026-12-07T01:41:53.633Z"
+    },
+    {
+      "id": "reply:2129753618790371543",
+      "kind": "reply",
+      "tweet_id": "2129753618790371543",
+      "url": "https://x.com/0xadityaa/status/2129753618790371543",
+      "target_tweet_id": "2129347584938688905",
+      "target_author": "mathieu_brglt",
+      "topic": "microservices",
+      "created_at": "2026-12-07T01:43:26.441Z"
+    },
+    {
+      "id": "reply:2129754007656923391",
+      "kind": "reply",
+      "tweet_id": "2129754007656923391",
+      "url": "https://x.com/0xadityaa/status/2129754007656923391",
+      "target_tweet_id": "2129721349061144696",
+      "target_author": "ashtonchew",
+      "topic": "ai",
+      "created_at": "2026-12-07T01:44:59.168Z"
+    }
+  ]
 }
