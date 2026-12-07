@@ -79,10 +79,12 @@ function checkProseText(text, label, errors, { allowDashesInQuotes = true } = {}
 /**
  * Validate a structured social payload:
  * {
- *   kind: "post" | "thread" | "quote" | "reply" | "x_article",
+ *   kind: "post" | "short" | "long" | "thread" | "carousel" | "quote" | "reply" | "x_article" | "article",
  *   posts?: string[],
  *   substackNote?: string,
- *   articleMarkdown?: string
+ *   articleMarkdown?: string,
+ *   minLongChars?: number,
+ *   mediaCount?: number
  * }
  */
 export function validateSocialPayload(payload) {
@@ -91,7 +93,8 @@ export function validateSocialPayload(payload) {
     return ["Payload must be a JSON object"];
   }
 
-  const kind = payload.kind || "post";
+  const rawKind = payload.kind || "post";
+  const kind = rawKind === "short" ? "post" : rawKind === "article" ? "x_article" : rawKind;
   if (kind === "question") {
     // Asking a small audience for their data reads as an empty room (11 views a question, Dec 2026).
     errors.push("question: question-only posts are retired; state the finding and let replies ask");
@@ -124,7 +127,14 @@ export function validateSocialPayload(payload) {
       errors.push(`${label}: post is empty`);
       return;
     }
-    if (xWeightedLength(str) > 280 && kind !== "long") {
+    if (kind === "long") {
+      if (str.length > 1500) {
+        errors.push(`${label}: exceeds 1,500 chars (${str.length})`);
+      }
+      if (payload.minLongChars != null && index === 0 && str.length < payload.minLongChars) {
+        errors.push(`${label}: shorter than ${payload.minLongChars} chars (${str.length})`);
+      }
+    } else if (xWeightedLength(str) > 280) {
       errors.push(`${label}: exceeds 280 X chars (${xWeightedLength(str)})`);
     }
     // Keep external URLs out of posts[0] on standalone/threads/quotes; allow links in reply continuations (posts[1+]) or explicit reply-with-evidence only when <=1 URL and not the opener hook.
@@ -136,6 +146,21 @@ export function validateSocialPayload(payload) {
     }
     checkProseText(str, label, errors, { allowDashesInQuotes: false });
   });
+
+  if (kind === "carousel") {
+    if (posts.length > 2) {
+      errors.push(`carousel: at most 2 posts (carousel body + optional link reply), got ${posts.length}`);
+    }
+    const lines = String(posts[0] || "")
+      .split(/\r?\n/)
+      .filter((l) => l.trim().length > 0);
+    if (lines.length > 4) {
+      errors.push(`carousel.posts[0]: ${lines.length} non-empty lines; keep to 1-3 tight lines so images carry the detail`);
+    }
+    if (payload.mediaCount != null && (payload.mediaCount < 2 || payload.mediaCount > 4)) {
+      errors.push(`carousel: mediaCount must be 2 to 4 (got ${payload.mediaCount})`);
+    }
+  }
 
   if (kind === "thread" && posts.length > 1) {
     const sentences = posts.join(" ").split(/(?<=[.!?])\s+/).filter((t) => /\w/.test(t));
@@ -178,6 +203,48 @@ function runSelfTest() {
   });
   if (valid.length > 0) {
     throw new Error(`Expected valid payload to pass, got: ${valid.join("; ")}`);
+  }
+
+  const validShort = validateSocialPayload({
+    kind: "short",
+    posts: ["Your eval set of 20 cases has a confidence interval wider than the gain you are shipping."],
+  });
+  if (validShort.length > 0) {
+    throw new Error(`Expected valid short payload to pass, got: ${validShort.join("; ")}`);
+  }
+
+  const longBody = "Your eval suite passed 85% yesterday, then lost 6 points this morning on the same prompts. ".repeat(9);
+  const validLong = validateSocialPayload({ kind: "long", minLongChars: 700, posts: [longBody] });
+  if (validLong.length > 0) {
+    throw new Error(`Expected valid long payload to pass, got: ${validLong.join("; ")}`);
+  }
+  const shortLong = validateSocialPayload({ kind: "long", minLongChars: 700, posts: ["Too short for factory long."] });
+  if (shortLong.length === 0) throw new Error("Expected under-length long payload with minLongChars to fail");
+
+  const validCarousel = validateSocialPayload({
+    kind: "carousel",
+    mediaCount: 3,
+    posts: [
+      "Ten MCP servers tax every turn with 23,895 tokens before you ask anything.\nHere is the token curve across 1 to 10 servers.",
+      "Code and full benchmark: https://www.0xadityaa.dev/blog/every-mcp-server-taxes-every-prompt",
+    ],
+  });
+  if (validCarousel.length > 0) {
+    throw new Error(`Expected valid carousel to pass, got: ${validCarousel.join("; ")}`);
+  }
+  const badCarousel = validateSocialPayload({
+    kind: "carousel",
+    mediaCount: 1,
+    posts: ["One image is not a carousel."],
+  });
+  if (badCarousel.length === 0) throw new Error("Expected 1-image carousel to fail");
+
+  const validArticleAlias = validateSocialPayload({
+    kind: "article",
+    articleMarkdown: "# Ten MCP Servers Tax Every Turn\n\nMeasured across 11 servers.",
+  });
+  if (validArticleAlias.length > 0) {
+    throw new Error(`Expected article alias to pass, got: ${validArticleAlias.join("; ")}`);
   }
 
   const badLink = validateSocialPayload({

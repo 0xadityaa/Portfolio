@@ -5,8 +5,9 @@ on:
   repository_dispatch:
     types: [content-factory-pulse]
   schedule:
-    # 08:17, 13:17, 18:17 EST (off :00 to avoid GitHub Actions top-of-hour queue delays)
-    - cron: "17 13,18,23 * * *"
+    # 5 daily runs at 07:33, 10:33, 13:33, 16:33, 20:33 EST (shifts 1h later in EDT)
+    - cron: "33 12,15,18,21 * * *"
+    - cron: "33 1 * * *"
     # Tuesday Pillar run (07:23 EST ahead of 08:00 Toronto blog slot)
     - cron: "23 12 * * 2"
   workflow_dispatch:
@@ -104,6 +105,9 @@ jobs:
 
       - name: Execute content factory cycle
         run: node scripts/factory/orchestrate-cycle.mjs --mode "${{ steps.cfg.outputs.mode }}" ${{ steps.cfg.outputs.dry_flag }}
+
+      - name: Reply back to mentions and threads
+        run: node scripts/factory/engage.mjs ${{ steps.cfg.outputs.dry_flag }}
 
       - name: Persist updated analytics & Substack drafts
         # always(): a failed cycle must still record launches already scheduled, or the next run schedules them twice.

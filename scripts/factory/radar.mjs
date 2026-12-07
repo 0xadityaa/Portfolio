@@ -127,11 +127,18 @@ function scoreXCandidate(tweet, topicWeights) {
   return Number(((vf * 10 + Math.log10(views) * 20) * (1 + bmLike) * topicBoost * freshness).toFixed(2));
 }
 
-export async function runRadar({ maxVipAccounts = 6, dryRun = false } = {}) {
+export async function runRadar({
+  maxVipAccounts = 6,
+  vipPriorities = [],
+  focusTopic = null,
+  dryRun = false,
+} = {}) {
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const watchlist = readJson(WATCHLIST_PATH, { accounts: [] });
   const weights = readJson(WEIGHTS_PATH, { topic_weights: {} });
   const seen = new Set(readJson(SEEN_PATH, { ids: [] }).ids || []);
   const evidenceIndex = buildEvidenceIndex();
+  const prioritySet = new Set((vipPriorities || []).map((h) => String(h).replace(/^@/, "").toLowerCase()));
 
   const [hnSignals, arxivSignals] = await Promise.all([
     fetchHackerNewsSignals(20),
@@ -143,11 +150,24 @@ export async function runRadar({ maxVipAccounts = 6, dryRun = false } = {}) {
   try {
     const x = createXClient();
     const vipSorted = [...watchlist.accounts]
-      .sort((a, b) => (b.weight || 1) - (a.weight || 1))
+      .sort((a, b) => {
+        const ap = prioritySet.has(a.handle.toLowerCase()) ? 1 : 0;
+        const bp = prioritySet.has(b.handle.toLowerCase()) ? 1 : 0;
+        if (bp !== ap) return bp - ap;
+        if (focusTopic) {
+          const am = (a.topics || []).includes(focusTopic) ? 1 : 0;
+          const bm = (b.topics || []).includes(focusTopic) ? 1 : 0;
+          if (bm !== am) return bm - am;
+        }
+        return (b.weight || 1) - (a.weight || 1);
+      })
       .slice(0, dryRun ? 2 : maxVipAccounts);
 
+    let xCallIndex = 0;
     for (const vip of vipSorted) {
       try {
+        if (xCallIndex > 0) await sleep(1500);
+        xCallIndex++;
         const tweets = await getUserRecentTweets(x, vip.handle, 4);
         for (const t of tweets.slice(0, 2)) {
           if (seen.has(`x:${t.id}`)) continue;
@@ -157,6 +177,7 @@ export async function runRadar({ maxVipAccounts = 6, dryRun = false } = {}) {
           if (score > 0) {
             xCandidates.push({
               ...enriched,
+              format: enriched.detected_format,
               source: "vip",
               vip_tier: vip.tier,
               score,
@@ -178,6 +199,8 @@ export async function runRadar({ maxVipAccounts = 6, dryRun = false } = {}) {
     const querySubset = dryRun ? queries.slice(0, 1) : queries.slice(0, 2);
     for (const q of querySubset) {
       try {
+        if (xCallIndex > 0) await sleep(1500);
+        xCallIndex++;
         const res = await x.search(q, 8, "Top");
         for (const t of res.slice(0, 4)) {
           if (seen.has(`x:${t.id}`)) continue;
@@ -187,6 +210,7 @@ export async function runRadar({ maxVipAccounts = 6, dryRun = false } = {}) {
           if (score > 0) {
             xCandidates.push({
               ...enriched,
+              format: enriched.detected_format,
               source: "search",
               score,
               evidence: findRelevantEvidence(enriched.text, evidenceIndex, 2),
@@ -201,10 +225,15 @@ export async function runRadar({ maxVipAccounts = 6, dryRun = false } = {}) {
 
   // Deduplicate X candidates by tweet ID
   const uniqueX = [...new Map(xCandidates.map((c) => [c.id, c])).values()].sort((a, b) => b.score - a.score);
+  const formatDistribution = {};
+  for (const c of uniqueX) {
+    const f = c.format || "short";
+    formatDistribution[f] = (formatDistribution[f] || 0) + 1;
+  }
 
   const replyOpportunities = uniqueX
     .filter((c) => c.evidence.length > 0 || c.source === "vip")
-    .slice(0, 6);
+    .slice(0, 8);
 
   const quoteOpportunities = uniqueX
     .filter((c) => c.views >= 2500 && c.evidence.length > 0)
@@ -227,6 +256,7 @@ export async function runRadar({ maxVipAccounts = 6, dryRun = false } = {}) {
     generatedAt: new Date().toISOString(),
     xWarning,
     grokNote,
+    format_distribution: formatDistribution,
     quote_opportunities: quoteOpportunities,
     reply_opportunities: replyOpportunities,
     pillar_candidates: pillarCandidates,

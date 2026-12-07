@@ -49,6 +49,18 @@ export async function getUserRecentTweets(x, handle, count = 15) {
   return x.search(`from:${clean}`, count, "Latest");
 }
 
+export function detectTweetFormat(t) {
+  if (!t || typeof t !== "object") return "short";
+  if (t.article) return "article";
+  const mediaCount = Number(t.media?.all?.length || t.media?.photos?.length || t.media?.videos?.length || 0);
+  if (mediaCount >= 2) return "carousel";
+  if (t.quote) return "quote";
+  const text = String(t.text || "");
+  if (t.is_note_tweet || text.length > 300) return "long";
+  if (/\b(1\/\d+|thread)\b/i.test(text)) return "thread";
+  return "short";
+}
+
 export async function enrichWithFxTwitter(handle, tweetId) {
   const clean = String(handle || "").replace(/^@/, "");
   const url = clean
@@ -60,30 +72,46 @@ export async function enrichWithFxTwitter(handle, tweetId) {
     const data = await res.json();
     if (!data?.tweet) return null;
     const t = data.tweet;
+    const text = t.text || "";
+    const mediaCount = Number(t.media?.all?.length || t.media?.photos?.length || t.media?.videos?.length || 0);
     return {
       id: String(t.id),
       url: t.url || `https://x.com/${clean}/status/${tweetId}`,
       author: t.author?.screen_name || clean,
       followers: Number(t.author?.followers ?? 0),
-      text: t.text || "",
+      text,
       created_at: t.created_at || "",
       views: Number(t.views ?? 0),
       likes: Number(t.likes ?? 0),
       replies: Number(t.replies ?? 0),
       retweets: Number(t.retweets ?? 0),
       bookmarks: Number(t.bookmarks ?? 0),
+      media_count: mediaCount,
+      has_article: Boolean(t.article),
+      is_note_tweet: Boolean(t.is_note_tweet),
+      text_length: text.length,
+      detected_format: detectTweetFormat(t),
     };
   } catch {
     return null;
   }
 }
 
-function sameUtcDay(isoA, isoB) {
-  return String(isoA || "").slice(0, 10) === String(isoB || "").slice(0, 10);
+function toTorontoDateStr(input) {
+  if (!input) return "";
+  try {
+    return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", dateStyle: "short" }).format(new Date(input));
+  } catch {
+    return String(input).slice(0, 10);
+  }
+}
+
+function sameTorontoDay(isoA, isoB) {
+  return toTorontoDateStr(isoA) === toTorontoDateStr(isoB);
 }
 
 /**
- * Check daily reply/quote quotas and author cooldowns against ledger items.
+ * Check daily reply/reply_back/quote/post quotas and author cooldowns against ledger items.
  */
 export function checkSafetyBudget({ actionKind, targetAuthor, targetTweetId, ledger, caps }) {
   const nowIso = new Date().toISOString();
@@ -93,13 +121,15 @@ export function checkSafetyBudget({ actionKind, targetAuthor, targetTweetId, led
     return { allowed: false, reason: `Already acted on tweet ${targetTweetId}` };
   }
 
-  const todayCount = items.filter((i) => i.kind === actionKind && sameUtcDay(i.created_at, nowIso)).length;
+  const todayCount = items.filter((i) => i.kind === actionKind && sameTorontoDay(i.created_at, nowIso)).length;
   const maxAllowed =
     actionKind === "reply"
-      ? caps.max_replies_per_day ?? 18
-      : actionKind === "quote"
-        ? caps.max_quotes_per_day ?? 2
-        : caps.max_posts_per_day ?? 4;
+      ? caps.max_replies_per_day ?? 24
+      : actionKind === "reply_back"
+        ? caps.max_reply_backs_per_day ?? 15
+        : actionKind === "quote"
+          ? caps.max_quotes_per_day ?? 2
+          : caps.max_posts_per_day ?? 4;
 
   if (todayCount >= maxAllowed) {
     return { allowed: false, reason: `Daily cap reached for ${actionKind} (${todayCount}/${maxAllowed})` };

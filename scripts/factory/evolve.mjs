@@ -17,6 +17,17 @@ const LEDGER_PATH = path.join(process.cwd(), "content", "analytics", "ledger.jso
 const WEIGHTS_PATH = path.join(process.cwd(), "content", "analytics", "strategy-weights.json");
 const OUTLIERS_PATH = path.join(process.cwd(), "content", "analytics", "outlier-queue.json");
 
+const WEIGHT_MIN = 0.5;
+const WEIGHT_MAX = 2.5;
+const WEIGHT_MAX_STEP = 0.15;
+const ALL_FORMATS = ["short", "long", "thread", "carousel", "quote", "article", "note", "note_image"];
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function torontoDate(d = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Toronto", dateStyle: "short" }).format(d);
+}
+
 function readJson(p, fallback) {
   if (!fs.existsSync(p)) return fallback;
   return JSON.parse(fs.readFileSync(p, "utf8"));
@@ -38,11 +49,31 @@ function median(nums) {
   return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
 }
 
+function ensureFormatWeights(weights) {
+  weights.format_weights = weights.format_weights || {};
+  for (const f of ALL_FORMATS) {
+    if (typeof weights.format_weights[f] !== "number") {
+      weights.format_weights[f] = 1.0;
+    }
+  }
+}
+
 async function main() {
   const dryRun = process.argv.includes("--dry-run");
   const ledger = readJson(LEDGER_PATH, { account: { followers: 33 }, items: [] });
-  const weights = readJson(WEIGHTS_PATH, { topic_weights: {}, hook_weights: {} });
+  const weights = readJson(WEIGHTS_PATH, { topic_weights: {}, hook_weights: {}, format_weights: {} });
   const outlierQueue = readJson(OUTLIERS_PATH, { outliers: [], reruns: [] });
+  ensureFormatWeights(weights);
+
+  const today = torontoDate(new Date());
+  if (!weights.day_start || weights.day_start.date !== today) {
+    weights.day_start = {
+      date: today,
+      topic_weights: { ...(weights.topic_weights || {}) },
+      hook_weights: { ...(weights.hook_weights || {}) },
+      format_weights: { ...(weights.format_weights || {}) },
+    };
+  }
 
   let liveFollowers = ledger.account?.followers ?? 33;
 
@@ -82,6 +113,7 @@ async function main() {
       if (!item.tweet_id) continue;
       if (new Date(item.created_at).getTime() < cutoffMs) continue;
       const m = await enrichWithFxTwitter("0xadityaa", item.tweet_id);
+      await sleep(300);
       if (!m) continue;
       item.metrics = {
         views: m.views,
@@ -96,14 +128,14 @@ async function main() {
     }
   }
 
-  // 4. Score & evolve topic/hook weights using observed metrics
-  const measuredPosts = ledger.items.filter((i) => i.kind !== "reply" && i.metrics?.views > 0);
+  // 4. Score & evolve topic/hook/format weights using observed metrics (capped +-15% from day_start)
+  const measuredPosts = ledger.items.filter((i) => i.kind !== "reply" && i.kind !== "reply_back" && i.kind !== "like_ack" && i.metrics?.views > 0);
   const medViews = median(measuredPosts.map((i) => i.metrics.views)) || 30;
 
-  const groupLift = (key) => {
+  const groupLift = (keyFn) => {
     const groups = {};
     for (const item of measuredPosts) {
-      const label = item[key];
+      const label = keyFn(item);
       if (!label) continue;
       groups[label] = groups[label] || [];
       const lift = (item.metrics.views / Math.max(medViews, 1)) * (1 + (item.metrics.bm_per_view || 0) * 50);
@@ -112,20 +144,26 @@ async function main() {
     return groups;
   };
 
-  if (measuredPosts.length >= 3 && !dryRun) {
-    const topicLifts = groupLift("topic");
-    for (const [topic, vals] of Object.entries(topicLifts)) {
+  const applyBoundedLift = (groupName, lifts) => {
+    weights[groupName] = weights[groupName] || {};
+    const anchorGroup = weights.day_start?.[groupName] || {};
+    for (const [k, vals] of Object.entries(lifts)) {
+      if (!(k in weights[groupName])) continue;
       const avgLift = vals.reduce((a, b) => a + b, 0) / vals.length;
-      const prev = weights.topic_weights[topic] ?? 1.0;
-      weights.topic_weights[topic] = Number(clamp(0.6, 2.5, prev * 0.7 + avgLift * 0.3).toFixed(3));
+      const prev = weights[groupName][k] ?? 1.0;
+      const anchor = anchorGroup[k] ?? prev;
+      const target = prev * 0.7 + avgLift * 0.3;
+      const bounded = clamp(anchor * (1 - WEIGHT_MAX_STEP), anchor * (1 + WEIGHT_MAX_STEP), target);
+      weights[groupName][k] = Number(clamp(WEIGHT_MIN, WEIGHT_MAX, bounded).toFixed(3));
     }
+  };
 
-    const hookLifts = groupLift("hook_style");
-    for (const [hook, vals] of Object.entries(hookLifts)) {
-      const avgLift = vals.reduce((a, b) => a + b, 0) / vals.length;
-      const prev = weights.hook_weights[hook] ?? 1.0;
-      weights.hook_weights[hook] = Number(clamp(0.6, 2.5, prev * 0.7 + avgLift * 0.3).toFixed(3));
-    }
+  if (measuredPosts.length >= 3 && !dryRun) {
+    applyBoundedLift("topic_weights", groupLift((i) => i.topic));
+    applyBoundedLift("hook_weights", groupLift((i) => i.hook_style));
+    applyBoundedLift("format_weights", groupLift((i) => i.format === "single" ? "short" : i.format));
+    const noteLifts = groupLift((i) => i.substack_note_kind || null);
+    applyBoundedLift("format_weights", noteLifts);
 
     // Detect >=3x outliers for 5x variations + 60-day reruns
     const seenOutliers = new Set(outlierQueue.outliers.map((o) => o.id));
