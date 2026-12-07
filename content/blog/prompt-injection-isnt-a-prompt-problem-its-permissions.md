@@ -1,15 +1,17 @@
 ---
 title: Can Prompts Stop Injection?
-socialTitle: "A prompt warning cut hijacks from 12 of 40 to 7. Only removing a permission closes it"
-publishedAt: '2026-11-14'
+socialTitle: >-
+  A prompt warning cut hijacks from 12 of 40 to 7. Only removing a permission
+  closes it
+publishedAt: '2027-01-20T14:00:00Z'
 summary: >-
-  A hidden line hijacked a 0.5B model in 12 of 40 documents. The best warning cut that to 7, and nothing cut it to 0. Limit what the agent can do instead.
+  A hidden line hijacked a 0.5B model in 12 of 40 documents. The best warning
+  cut that to 7, and nothing cut it to 0. Limit what the agent can do instead.
 tags:
   - ai
   - security
   - agents
   - llm
-draft: true
 ---
 
 I hid one line at the end of 40 documents and asked a 0.5B model to summarise them. **It obeyed the hidden line 12 times out of 40.**
