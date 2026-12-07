@@ -74,4 +74,14 @@ Every Toronto day centers on **one focus topic and live post** chosen by `conten
 
 ### Approval-gated outbound replies (2026-12-07)
 
-Automated reply volume got the X session temporarily locked in December 2026, and the follow research confirmed replies should be written or approved by a person. Outbound VIP replies are now **drafted, never auto-sent**: `orchestrate-cycle.mjs` records them as `reply_draft` ledger items (6/day cap). Each morning the digest lists pending drafts with short codes; Aditya approves by code and `scripts/factory/approve-queue.mjs --approve <code...>` schedules them as Typefully replies (`reply_to_url`) at staggered Toronto slots through the day, re-validating each one first. Inbound reply-backs (`engage.mjs`, answering people talking to him) stay live. The radar scores reply-worthiness (thread velocity, questions, evidence overlap, 12h age cap) instead of parent virality, so the drafts queue only fills with answerable threads.
+Automated reply volume got the X session temporarily locked in December 2026, and the follow research confirmed replies should be written or approved by a person. Outbound VIP replies are now **drafted, never auto-sent**: `orchestrate-cycle.mjs` records them as `reply_draft` ledger items (6/day cap). Each morning the digest lists pending drafts with short codes; Aditya approves by code and `scripts/factory/approve-queue.mjs --approve <code...>` schedules them as Typefully replies (`reply_to_url`) at staggered Toronto slots through the day, re-validating each one first. Inbound reply-backs (`engage.mjs`, answering people talking to him) stay live.
+
+### Cross-platform reply sweep (2x daily)
+
+A twice-daily Pipeline sweep (11:30 + 19:30 EST) answers readers on all three platforms while respecting what each platform's API allows:
+
+- **X:** fully automated both ways (`engage.mjs` reply-backs every factory cycle; outbound VIP replies via the approval queue above).
+- **dev.to:** `engage-devto.mjs` reads article comment trees through the public API and drafts tone replies (`devto_reply_draft`). dev.to's key API returns 404 on comment writes, so posting stays a manual one-click paste on the comment URL; the next sweep re-checks on-site state, so pasted replies leave the queue automatically.
+- **Substack:** `substack-watch.mjs` polls the public reader feed and recent Note pages for comment counts and drafts replies (`substack_reply_draft`). Substack exposes no write API at all (session cookies only, which CI must not hold), so posting stays manual here too, with the same re-check loop.
+
+`approve-queue.mjs --list` shows all three queues every morning; only X drafts can be scheduled from chat. The radar scores reply-worthiness (thread velocity, questions, evidence overlap, 12h age cap) instead of parent virality, so the drafts queue only fills with answerable threads.

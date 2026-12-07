@@ -54,7 +54,7 @@ export function xWeightedLength(text) {
   return withoutUrls.length;
 }
 
-function checkProseText(text, label, errors, { allowDashesInQuotes = true } = {}) {
+export function checkProseText(text, label, errors, { allowDashesInQuotes = true } = {}) {
   const raw = String(text || "");
   const unquoted = allowDashesInQuotes ? raw.replace(/^>.*$/gm, "") : raw;
   if (/[—–]/.test(unquoted)) {

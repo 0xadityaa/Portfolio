@@ -55,7 +55,7 @@ jobs:
           TASK: ${{ inputs.task }}
           DRY: ${{ inputs.dry_run }}
         run: |
-          publish=false syndicate=false factory=false review=false topic=false pillar=false flag=
+          publish=false syndicate=false factory=false review=false topic=false pillar=false sweep=false flag=
           if [ "$EVENT" = "schedule" ]; then
             publish=true factory=true
             case "$CRON" in
@@ -63,20 +63,21 @@ jobs:
                 syndicate=true
                 [ "$(date -u +%u)" = 1 ] && topic=true
                 [ "$(date -u +%u)" = 2 ] && pillar=true ;;
-              "30 16 * * *") syndicate=true ;;
-              "30 0 * * *") review=true ;;
+              "30 16 * * *") syndicate=true; sweep=true ;;
+              "30 20 * * *") ;;
+              "30 0 * * *") review=true; sweep=true ;;
             esac
           else
             case "$TASK" in
-              all) publish=true syndicate=true factory=true review=true ;;
+              all) publish=true syndicate=true factory=true review=true sweep=true ;;
               publish) publish=true ;;
               syndicate) syndicate=true ;;
-              factory) factory=true ;;
+              factory) factory=true; sweep=true ;;
               review) review=true ;;
             esac
             [ "$DRY" = "true" ] && flag=--dry-run
           fi
-          for k in publish syndicate factory review topic pillar flag; do
+          for k in publish syndicate factory review sweep topic pillar flag; do
             echo "$k=${!k}" >> "$GITHUB_OUTPUT"
           done
           echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
@@ -198,6 +199,18 @@ jobs:
       - name: Reply back to mentions and threads
         if: ${{ !cancelled() && steps.ready.outcome == 'success' && steps.plan.outputs.factory == 'true' }}
         run: node scripts/factory/engage.mjs ${{ steps.plan.outputs.flag }}
+
+      # Twice a day (11:30 + 19:30 EST): reply sweep across dev.to and Substack.
+      # X reply-backs run every factory cycle; dev.to and Substack expose no
+      # comment-write API, so these scripts draft into the approval queue and
+      # posting stays a manual one-click paste. Ledger writes are saved below.
+      - name: Cross-platform reply sweep (dev.to, Substack)
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && steps.plan.outputs.sweep == 'true' }}
+        env:
+          FLAG: ${{ steps.plan.outputs.flag }}
+        run: |
+          node scripts/factory/engage-devto.mjs $FLAG
+          node scripts/factory/substack-watch.mjs $FLAG
 
       - name: Nightly review and evolution
         if: ${{ !cancelled() && steps.ready.outcome == 'success' && steps.plan.outputs.review == 'true' }}
