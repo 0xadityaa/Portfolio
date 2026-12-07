@@ -1,14 +1,17 @@
 ---
-title: 'Is Valid JSON Enough?'
-socialTitle: "Your extraction pipeline can show 0 parse errors while only 29% of answers are right"
-publishedAt: '2026-12-31'
+title: Is Valid JSON Enough?
+socialTitle: >-
+  Your extraction pipeline can show 0 parse errors while only 29% of answers are
+  right
+publishedAt: '2026-12-23T14:00:00Z'
 summary: >-
-  Constrained decoding and 3-shot prompts both took a 0.5B model to 100% schema-valid JSON on 120 messages. Neither lifted all-five-fields-right above 33%.
+  Constrained decoding and 3-shot prompts both took a 0.5B model to 100%
+  schema-valid JSON on 120 messages. Neither lifted all-five-fields-right above
+  33%.
 tags:
   - ai
   - llm
   - structured-outputs
-draft: true
 ---
 
 I fed 120 customer messages to a small model and got back 120 valid JSON objects. Only 35 of them (29.2%) had all five fields right, meaning every field matched the truth.
