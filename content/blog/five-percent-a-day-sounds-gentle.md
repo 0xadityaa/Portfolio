@@ -1,6 +1,6 @@
 ---
 title: 'Is 5% a Day Gentle?'
-socialTitle: 'A 5% daily age penalty erased every note older than a month in my ranker'
+socialTitle: 'A 5% daily age penalty left a month-old note with a fifth of its score'
 publishedAt: '2026-10-10T05:18:22Z'
 updated: '2026-11-27'
 summary: >-
@@ -15,7 +15,7 @@ crosspost_issue: 'https://github.com/0xadityaa/Portfolio/issues/122'
 devto_url: 'https://dev.to/0xadityaa/5-a-day-sounds-gentle-it-isnt-1f9h'
 ---
 
-A 5% daily age penalty has a half-life of 13.5 days. In my ranking code it was erasing every note older than a month, and after six months a note kept one ten-thousandth of its score.
+A 5% daily age penalty has a half-life of 13.5 days. In my ranking code, a perfect match from two months ago could almost never beat a mediocre note from this morning, and after six months a note kept one ten-thousandth of its score.
 
 While building [Hivemind](https://gethivemind.xyz), my side-project memory layer for AI tools, I had a ranking function that scores every saved note and picks the best ones to send to the model. Tucked inside that scoring math was one tiny line: older notes lose 5% of their score per day. Recent context usually matters more, right? Five percent sounds gentle, almost polite, and it looked harmless when I wrote it. My benchmark stayed green anyway, because every test note had the same age: zero.
 

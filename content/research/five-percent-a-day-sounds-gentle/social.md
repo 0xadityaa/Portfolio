@@ -2,7 +2,7 @@
 Hero "0.0001" in #D97757 next to "0.95 per day, 180 days" in #FAF9F5 on #30302E, with the small caption "a perfect match, six months old". Reuse public/images/blog/decay-curves.svg if it fits.
 
 ## Launch thread
-If your ranker applies a small daily age penalty, check its half-life. A 5% daily penalty halves a score every 13.5 days, and after six months a note keeps 0.0001 of it. Mine was erasing everything older than a month.
+If your ranker applies a small daily age penalty, check its half-life. A 5% daily penalty halves a score every 13.5 days, and after six months a note keeps 0.0001 of it. In mine, a perfect two-month-old match almost never beat a mediocre note from this morning.
 
 [image: card]
 ---
@@ -21,7 +21,7 @@ Research note: https://github.com/0xadityaa/Portfolio/blob/main/content/research
 ## Long post (for when X Premium is active)
 A 5% daily age penalty in a ranking function has a half-life of 13.5 days.
 
-I found one in the scoring code of my side-project memory layer. Older notes lost 5% of their score per day, which sounds polite and was erasing every note older than a month.
+I found one in the scoring code of my side-project memory layer. Older notes lost 5% of their score per day, which sounds polite and left a month-old note with a fifth of its score.
 
 The numbers, as 0.95 to the power of days:
 → 7 days: 0.70
