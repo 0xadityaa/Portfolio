@@ -1,6 +1,6 @@
 ---
 title: 'Should You Go Event-Driven?'
-socialTitle: 'One event fanned out to 12 Lambdas costs about $5,900 per billion'
+socialTitle: 'Fanning one event out to 12 Lambdas costs about $5,900 per billion events'
 publishedAt: '2026-06-19'
 summary: >-
   Events are billed per event, per consumer, and per kilobyte. I did the math at
@@ -15,11 +15,11 @@ crosspost_issue: 'https://github.com/0xadityaa/Portfolio/issues/90'
 devto_url: 'https://dev.to/0xadityaa/going-event-driven-read-the-bill-first-10f8'
 ---
 
-Picture this. You ship a gorgeous event-driven architecture. Everything is async, decoupled, cloud-native, the works. You're proud of it. Three weeks later someone drops a screenshot of the AWS bill in Slack, and suddenly nobody's talking about how elegant it is.
+On public AWS list prices, one event sent to 12 small Lambda consumers costs about $5.90 per million events. At a billion events a month that is about $5,900, before payload size or retry loops get involved.
 
-Pretty architecture and cheap architecture are two different things.
+Pretty architecture and cheap architecture are two different things. I spent the past year working closely with solution architects, and I kept seeing the same movie: a team ships an async, decoupled architecture for all the right reasons, then three weeks later someone drops a screenshot of the AWS bill in Slack, and nobody's talking about how elegant it is.
 
-I spent the past year working closely with solution architects, and I kept seeing the same movie: a team goes event-driven for all the right reasons, then gets blindsided by costs nobody modelled. So here's my claim. **An event-driven system is billed per event, per consumer, and per kilobyte, which means three whiteboard decisions set your bill: fan-out, payload size, and retry behaviour.** You can do that math before writing a line of code. I did it below so you can steal it.
+So here's my claim. **An event-driven system is billed per event, per consumer, and per kilobyte, which means three whiteboard decisions set your bill: fan-out, payload size, and retry behaviour.** You can do that math before writing a line of code. I did it below so you can steal it.
 
 ## The short version
 
@@ -70,7 +70,7 @@ And here it is at three volumes:
 
 ![Stacked bars of cost per million events for one consumer, 12 consumers and 12 consumers with a 256 KB payload, split into EventBridge publish and Lambda consumers](/images/blog/event-bill-per-million.svg "A model from public AWS list prices in US East, checked 9 October 2026, free tier ignored. The 128 MB and 100 ms per consumer are my assumptions, as in the tables above.")
 
-Three things jump out.
+Three things stand out.
 
 **Fan-out is the multiplier.** The broker is the cheap part. More than eighty percent of the 12-consumer cost is the consumers. Every new subscriber on a busy event adds its own request line and compute line, forever. So be picky about who gets to listen to what.
 
