@@ -92,7 +92,7 @@ The case that a reranker is worth its cost is BEIR's finding plus Anthropic's 2.
 
 ## Outline
 
-- Opening: 92.4% against 92.4%, 864 ms against 59 ms. Thesis. Sequel link.
+- Opening: 92.4% against 92.4%, 862 ms against 59 ms. Thesis. Sequel link.
 - The short version.
 - What got compared.
 - Does the reranker beat fusion? Table and chart.
