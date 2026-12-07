@@ -1,14 +1,14 @@
 ---
 title: Is Exact Match Lying?
 socialTitle: 'If your eval uses exact match, it fails 18% of correct answers'
-publishedAt: '2026-11-14'
+publishedAt: '2026-12-11T14:00:00Z'
 summary: >-
-  Exact match fails 18% of correct human answers. Token F1 at 0.5 fixes most of that, then passes 74 of 100 hand-written near-miss wrong answers.
+  Exact match fails 18% of correct human answers. Token F1 at 0.5 fixes most of
+  that, then passes 74 of 100 hand-written near-miss wrong answers.
 tags:
   - ai
   - evals
   - nlp
-draft: true
 ---
 
 Take a person who answered a question correctly and grade them with exact match. **18% of the time, the metric marks them wrong.** I scored people against other people to find that out.
