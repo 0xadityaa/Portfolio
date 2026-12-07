@@ -1,15 +1,17 @@
 ---
 title: Is Your Semantic Cache Lying?
-socialTitle: "A semantic cache at a 0.85 threshold served the wrong answer on 28% of its hits"
-publishedAt: '2027-01-11'
+socialTitle: >-
+  A semantic cache at a 0.85 threshold served the wrong answer on 28% of its
+  hits
+publishedAt: '2026-12-30T14:00:00Z'
 summary: >-
-  On a hard Quora test set, a MiniLM semantic cache at 0.85 gave the wrong answer on 28% of hits. Unrelated queries aren't the problem. Near misses are.
+  On a hard Quora test set, a MiniLM semantic cache at 0.85 gave the wrong
+  answer on 28% of hits. Unrelated queries aren't the problem. Near misses are.
 tags:
   - ai
   - embeddings
   - caching
   - rag
-draft: true
 ---
 
 "Is it safe to use castor oil at 36 weeks to induce labor?" and "Is it safe to use castor oil at 39 weeks to induce labor?" have a cosine similarity of **0.989** under MiniLM. A semantic cache with a threshold below that returns the first answer to the second asker. Those are different questions with different answers.
