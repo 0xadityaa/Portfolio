@@ -1,65 +1,46 @@
-## Thread
+## Card
+"+418 tokens, +3 points" in #D97757 on #30302E, with the contrast line "template slip: 66% to 25%" in #FAF9F5 beneath it, no title text. Reuse public/images/blog/few-shot-vs-template.svg as the second image.
 
-Eight examples made a prompt 5.5x longer and moved Qwen2.5-0.5B from 66% to 69% on AG News. On 100 articles, that is inside the noise.
+## Launch thread
+Few-shot examples are billed on every request. On Qwen2.5-0.5B, eight examples added 418 prompt tokens and moved AG News accuracy from 66% to 69%, which is 3 points on 100 articles: 139 tokens per point, if the points are real.
 
-A wrong chat template scored 25%. That is a broken answer position, not a weak model.
-
-[image: /images/blog/few-shot-vs-template.svg]
+[image: card]
 ---
-One example made it worse. Accuracy fell from 66% to 58.3%, and every one of the three example sets lost to zero shots.
-
-Three shots got back to 65%. Eight reached 69%, but the sets scored 66, 68 and 73.
+That 3 points sits inside the noise. A 100-article score carries a 95% interval about 18 points wide, and the three example sets scored 66, 68 and 73 at eight shots. One shot made it worse: 58.3% across three sets.
 ---
-Wrong template, no examples: Qwen's chat format minus the assistant header scores 25%. Llama-2's [INST] format scores 31%.
-
-Both put 0.000 of the probability on the label words. The model wanted to open a new turn, so I was reading the answer in the wrong place.
+What did cost accuracy was the template. Drop the assistant header and it scored 25%. Qwen's format swapped for Llama-2's scored 31% with no examples. In both rows label mass was 0.000: I was reading the logits where the model wanted to open a new turn.
 ---
-Eight examples repair most of the Llama-2 damage, to 58%. The three example sets scored 66, 50 and 58. With a slightly wrong template, which examples you pick suddenly matters.
+Eight examples did repair the Llama-2 template, to 58%. They show the model how an answer starts. The prompt with no template at all, ending on "Category:", scored 70% and 77%, a hint rather than a finding.
 ---
-Eight shots cost 418 extra tokens a query for no measurable gain: $83.53 per 100,000 queries on Sonnet 5.5, or $4.18 cached. Check the template before the examples.
+Before you add an example, print the exact string your model sees and check that it ends where the answer should start. Then run 0, 3 and 8 shots across three example sets.
 
-Full post: <BLOG_URL>
+## Link reply
+Every template variant, the paired tests and the cost table at three volumes: <BLOG_URL>
 Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-few-shot-worth-the-tokens
 
-## Singles
+## Long post (for when X Premium is active)
+Eight few-shot examples made a Qwen2.5-0.5B prompt 5.5 times longer and bought 3 points of accuracy.
 
-25%.
+On 100 AG News articles it scored 66% with no examples and 69% with eight: +418 prompt tokens, or 139 tokens per point if the points are real. A 100-article score carries a 95% interval about 18 points wide.
 
-A chat template missing its assistant header scored exactly chance on a balanced 4-way task. The model predicted Business for all 100 articles. The scoring position broke: it wanted to open a new turn, not name a label.
----
-Going from 0 to 1 example cut accuracy from 66% to 58.3% for a 0.5B model. All three example sets lost.
+What I found:
+→ One example made it worse: 58.3% across three example sets
+→ Eight shots at 100,000 queries cost $83.53 extra uncached and $4.18 with a cache read
+→ A chat template missing its assistant header scored 25%, and Llama-2's format scored 31% with no examples, because the answer position broke
+→ A prompt with no chat template scored 70% and 77%, ahead of the model's own template in all three sets at eight shots
 
-At one shot it called 61% of articles Business, its worst skew of any shot count.
----
-A prompt with no chat template, 82 tokens: 70% on AG News. The same model with its own template and eight examples, 510 tokens: 69%.
+Only one of those three sets clears p < 0.05, so the no-template result is a hint. I tested one 0.5B model on one task, and a bigger model may gain more from examples. To test yours, print the exact prompt string, check that it ends where the answer starts, and compare 0, 3 and 8 shots across three example sets.
 
-On 100 articles that is a tie. The no-template edge is only a hint.
----
-Same 8 examples, three shuffles, Llama-2's template on a Qwen model: 66%, 50% and 58%. With the right template, the same three shuffles scored 66%, 68% and 73%.
----
-139 tokens per accuracy point. That is what going from 0 to 8 shots cost on a 0.5B model that went from 66% to 69%.
+## X Article
+Title: What Few-Shot Examples Cost Per Request
+Host post: Every example in your prompt is billed on every request.
+Eight of them bought 3 points of noise on a 0.5B model, and a template slip cost far more. Here is the token arithmetic and the check to run first.
 
-A 100-article score carries an interval about 18 points wide, so the point may not exist.
-
-## Link post
-
-Eight shots made the prompt 5.5x longer and added 3 points, inside the noise, to a 0.5B model. The wrong chat template broke where the answer is read. Count the template before the examples.
-
-<BLOG_URL>
-[image: /images/blog/few-shot-vs-template.svg]
-
-## Question
-
-When you add few-shot examples to a prompt, do you measure label mass or parse rate first, and how many example sets do you try before you trust the number?
+## Follow-ups
+1. (+7 days) "A bigger model would gain more." Possibly, and I did not test one. On Qwen2.5-0.5B, eight shots gave 66% to 69% with three example sets at 66, 68 and 73, and none cleared p = 0.05 against zero shots. Run your own sets.
+2. (+14 days) The rule: check the template before you add an example. Label mass was 0.000 in the rows that scored 25% and 31%, so the answer position was broken, not the model.
 
 ## Substack Note
+Eight examples made my prompt 5.5 times longer. On Qwen2.5-0.5B and 100 AG News articles, accuracy went from 66% with no examples to 69% with eight: +418 prompt tokens for 3 points, or 139 tokens per point if the points are real. At 100 articles, a score carries a 95% interval about 18 points wide, so that gain sits inside the noise.
 
-Eight examples made my prompt 5.5 times longer and lifted a 0.5B model from 66% to 69% on AG News. On 100 articles, that is inside the noise. What broke outright was the template.
-
-I scored Qwen2.5-0.5B-Instruct on four prompt formats and four shot counts by reading the logits of the four label words, with three seeded example sets per count. One example made accuracy worse, 58.3%. Qwen's chat template minus its assistant header scored 25%, exactly chance, because the model wanted to open a new turn instead of naming a label. I was reading the answer in the wrong place, so that says nothing about ability. Llama-2's format scored 31% and then 58% with eight examples, with sets as far apart as 50% and 66%.
-
-The prompt with no chat template at all scored highest, 70% with no examples and 77% with eight, but only one of three example sets is nominally significant, so I'm calling it a hint.
-
-The extra 418 tokens cost $83.53 per 100,000 queries uncached on Sonnet 5.5. Print the exact string your model sees before you add an example.
-
-<BLOG_URL>
+What cost accuracy was the template. A chat template missing its assistant header scored 25%, and Llama-2's format on a Qwen model scored 31% with no examples, because I was reading the logits at the wrong position. Before you add an example, print the exact string your model sees and check where it ends. The post has the cost table at three volumes and every template variant: <BLOG_URL>

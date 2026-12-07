@@ -1,5 +1,6 @@
 ---
 title: Is Few-Shot Worth the Tokens?
+socialTitle: "Eight few-shot examples cost 418 extra tokens per request and bought 3 points of noise"
 publishedAt: '2027-01-21'
 summary: >-
   Eight examples added 3 points, inside the noise, for 418 extra tokens a query on a 0.5B model. A mismatched chat template broke where the answer is read.
@@ -10,13 +11,13 @@ tags:
 draft: true
 ---
 
-Eight examples made my prompt 5.5 times longer and raised Qwen2.5-0.5B's accuracy on AG News from 66% to 69%, a gain I can't tell from noise on 100 articles. A mismatched chat template did something louder: it broke the spot where I read the answer, and accuracy fell to 25%.
+Eight examples made my prompt 5.5 times longer and raised Qwen2.5-0.5B's accuracy on AG News from 66% to 69%, a gain inside the noise of 100 articles. A mismatched chat template did something louder: it broke the spot where I read the answer, and accuracy fell to 25%.
 
 Examples in a prompt are billed on every request. And if you hand-build prompts for an open-weight model, a template slip can wreck the measurement before the examples get a say.
 
-**On this 0.5B model and task, eight shots added no measurable gain. A mismatched template scored 25% and 31% because the answer position broke, which says nothing about whether the model can classify. The prompt with no chat template scored highest, and I'd call that a hint, not a finding.**
+**On this 0.5B model and task, eight shots added no measurable gain and 418 tokens to every request. A mismatched template scored 25% and 31% because the answer position broke, which says nothing about whether the model can classify.**
 
-I ran Qwen2.5-0.5B-Instruct on CPU with four template variants and four shot counts. The scripts, predictions and logs are in [the artifact folder](https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-few-shot-worth-the-tokens).
+I ran Qwen2.5-0.5B-Instruct on CPU with four template variants and four shot counts. The prompt with no chat template scored highest, 70% with no examples and 77% with eight, but only one of its three example sets clears p < 0.05, so I'd call that a hint, not a finding. The scripts, predictions and logs are in [the artifact folder](https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-few-shot-worth-the-tokens).
 
 ## The short version
 
