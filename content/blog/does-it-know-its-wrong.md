@@ -1,5 +1,6 @@
 ---
 title: Does It Know It's Wrong?
+socialTitle: "Drop answers below 0.225 confidence: half the wrong ones go, 90% of right stay"
 publishedAt: '2027-01-07'
 summary: >-
   A 1.5B model's own answer probability ranks right above wrong 84% of the time. Abstaining below 0.225 drops half its wrong answers and 10% of its right.
@@ -10,7 +11,7 @@ tags:
 draft: true
 ---
 
-I asked Qwen2.5-1.5B 112 trivia questions with no notes, then recorded how likely it thought each of its own answers was. When it gave an answer a probability of 0.9 or more, it was right 9 times out of 11. When it gave one a probability under 0.1, it was right 2 times out of 26.
+A 1.5B model was right 9 times out of 11 when the probability of its own answer was 0.9 or more, and 2 times out of 26 when it was under 0.1. I asked Qwen2.5-1.5B 112 trivia questions with no notes and recorded that probability for every answer it gave.
 
 The model never says "I'm not sure". Its probabilities say it for free, if you read them. That matters for anything that can choose between answering and saying "I don't know": a support bot, a RAG answerer, a router that hands hard questions to a bigger model. How far can the signal be trusted?
 

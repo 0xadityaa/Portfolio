@@ -1,49 +1,46 @@
-## Thread
-A 1.5B model's own probability for its answer works as an "I don't know" switch. Below 0.225 it drops half its wrong answers and keeps 90% of its right ones. 112 closed-book TriviaQA questions, Qwen2.5-1.5B, which I graded by hand.
+## Card
+Hero number "0.225 cutoff", with the comparison "keeps 90% of right answers, drops 50% of wrong ones" as two bars in #D97757 against #FAF9F5 on #30302E, no title text. Reuse the curve in public/images/blog/abstain-keeps-right.svg as the background idea.
 
-[image: /images/blog/abstain-keeps-right.svg]
----
-Ranking: its probability puts a right answer above a wrong one 84% of the time (AUROC 0.84, interval 0.74 to 0.93). Ranking by answer length alone gets 0.64.
----
-It isn't a real probability. Average stated confidence was 0.39, the real hit rate 0.27. Answers rated 0.9 or more were right 82% of the time (9 of 11). Use it to rank and cut, not to quote.
----
-Qwen2.5-0.5B: AUROC 0.78. But ranking its answers by shortness alone gets 0.79, and its confidence adds -0.01 (interval -0.14 to 0.13). 112 questions can't tell its confidence from "short answers are right".
----
-Log the probability of every answer, rank by it, and pick the cutoff on graded examples you didn't tune on.
+## Launch thread
+If your bot can say "I don't know", the switch is already in your logs: the probability of its own answer. Below 0.225, a 1.5B model dropped half its wrong answers and kept 90% of its right ones. 112 TriviaQA questions, graded by hand.
 
-Full post: <BLOG_URL>
+[image: card]
+---
+Why it works: a right answer got a higher probability than a wrong one 84% of the time (AUROC 0.84, interval 0.74 to 0.93). Ranking by answer length alone gets 0.64, so it is not just short answers.
+---
+It is not a real percentage. Average stated probability was 0.39 and the real hit rate was 0.27. Answers rated 0.9 or more were right 9 times in 11. Under 0.1, right 2 times in 26. Rank and cut with it, do not quote it.
+---
+At 0.225 the model answers 61% of questions and is right 39.7% of the time when it answers, against 26.8% with no abstaining. I picked the cutoff after seeing the answers, so I repeated the pick 500 times on random halves: 89.5% of right answers kept.
+---
+Log the probability of every answer, then pick the cutoff on graded examples you did not tune on.
+
+## Link reply
+The measurements, the grading corrections and the cutoff table: <BLOG_URL>
 Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/does-it-know-its-wrong
 
-## Singles
-At a confidence of 0.9 or more, a 1.5B model was right 9 times in 11. Under 0.1, it was right 2 times in 26. It never says "I'm not sure", but its token probabilities do.
----
-I expected the 0.5B model's confidence to be worse. AUROC 0.78 against 0.84 for the 1.5B, inside my guess. But answer length alone scores 0.79 on the 0.5B, and its confidence adds -0.01 (-0.14 to 0.13). I can't tell them apart.
----
-An automatic grader (strict match, or token F1 of 0.5 or more) passed 8 answers that strict matching rejected. 5 were wrong, like "Grand Canyon National Park" for Joshua Tree. Fixing the grades moved AUROC from 0.79 to 0.84.
----
-A model's stated confidence averaged 0.39 and its real hit rate was 0.27. It still halved the wrong answers for a 10% loss of right ones. Miscalibrated and useful turn out to be compatible.
----
-Pick the abstention cutoff on half your questions, apply it to the other half. Mine kept 89.5% of right answers and let 48.8% of wrong ones through. Picked and scored on the same questions: 90% and 50%.
+## Long post (for when X Premium is active)
+A small model's probability for its own answer works as an "I don't know" switch.
 
-## Link post
-A 1.5B model that abstains below 0.225 confidence keeps 90% of its right answers and gives half its wrong ones.
+On 112 closed-book TriviaQA questions, Qwen2.5-1.5B gave an answer a probability of 0.9 or more and was right 9 times in 11. Under 0.1, it was right 2 times in 26.
 
-It's the cheapest "I don't know" there is: one log probability and a threshold.
+What the logs showed:
+→ A right answer outranked a wrong one 84% of the time (AUROC 0.84, interval 0.74 to 0.93)
+→ Ranking by answer length alone scored 0.64
+→ Refusing to answer below 0.225 kept 90% of the right answers and removed half of the wrong ones
+→ Average stated probability was 0.39 against a real hit rate of 0.27, so it ranks well and quotes badly
 
-<BLOG_URL>
+I chose the 0.225 cutoff after seeing the answers, so I repeated the choice 500 times on random halves. On the held-out half it kept 89.5% of right answers and still let 48.8% of wrong ones through. The 0.5B model scored 0.78, but answer length alone scores 0.79 on it, and 112 questions cannot separate them. To test it yourself, take 100 questions you have answers for, sort by confidence, and count the wrong answers in the top third.
 
-[image: /images/blog/abstain-keeps-right.svg]
+## X Article
+Title: A Model's Confidence Is an Abstain Switch
+Host post: If your bot answers every question, you pay for its wrong answers.
+Its own token probabilities can cut half of them for a 10% loss of right ones. Here is the cutoff and how I graded it.
 
-## Question
-If your model can return token probabilities, do you log them next to every answer, and has anyone checked whether they predict the wrong ones?
+## Follow-ups
+1. (+7 days) "But 112 questions is thin." It is: the interval on the 90% kept is 77 to 100%. So I picked the cutoff on one random half and scored the other, 500 times: 89.5% of right answers kept, 48.8% of wrong ones let through.
+2. (+14 days) The rule: log the probability of every answer, rank by it, and never show it to a user as a percentage. Mine averaged 0.39 and the model was right 0.27 of the time.
 
 ## Substack Note
-A 1.5B model answered 112 trivia questions with no notes. When it gave an answer a probability of 0.9 or more, it was right 9 times out of 11. Under 0.1, it was right 2 times out of 26.
+If your model can answer or say "I don't know", you already have the signal. I recorded the probability of every answer Qwen2.5-1.5B gave to 112 closed-book trivia questions. Answers rated 0.9 or more were right 9 times in 11. Answers under 0.1 were right 2 times in 26. That ranking held up: a right answer got a higher probability than a wrong one 84% of the time, against 0.64 for answer length alone.
 
-That's the whole idea behind letting a small model say "I don't know". Rank its answers by the probability it gave them and the ranking works: AUROC 0.84, against 0.64 for answer length alone. Refuse to answer below a cutoff of 0.225 and you drop half the wrong answers while keeping 90% of the right ones.
-
-The number isn't a real probability. It averaged 0.39 and the hit rate was 0.27, so use it to rank and cut, not to quote. The 0.5B model scored a similar AUROC, but so does its answer length, so I can't say its confidence adds anything. I hand-graded everything; the automatic grader let 5 wrong answers through.
-
-Full write-up, with code and data:
-
-<BLOG_URL>
+The cutoff is the useful part. Refusing to answer below 0.225 kept 90% of the right answers and removed half of the wrong ones. The probability is not a real percentage, though: it averaged 0.39 while the model was right 27% of the time. Rank and cut with it, do not quote it. The post has the grading corrections, the cutoff table and a quick test for your own model: <BLOG_URL>
