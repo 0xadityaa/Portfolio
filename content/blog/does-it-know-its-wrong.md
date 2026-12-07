@@ -1,14 +1,14 @@
 ---
 title: Does It Know It's Wrong?
-socialTitle: "Drop answers below 0.225 confidence: half the wrong ones go, 90% of right stay"
-publishedAt: '2027-01-07'
+socialTitle: 'Drop answers below 0.225 confidence: half the wrong ones go, 90% of right stay'
+publishedAt: '2026-12-28T14:00:00Z'
 summary: >-
-  A 1.5B model's own answer probability ranks right above wrong 84% of the time. Abstaining below 0.225 drops half its wrong answers and 10% of its right.
+  A 1.5B model's own answer probability ranks right above wrong 84% of the time.
+  Abstaining below 0.225 drops half its wrong answers and 10% of its right.
 tags:
   - ai
   - evals
   - llm
-draft: true
 ---
 
 A 1.5B model was right 9 times out of 11 when the probability of its own answer was 0.9 or more, and 2 times out of 26 when it was under 0.1. I asked Qwen2.5-1.5B 112 trivia questions with no notes and recorded that probability for every answer it gave.
