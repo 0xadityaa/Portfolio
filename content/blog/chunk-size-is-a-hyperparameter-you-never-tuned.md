@@ -1,5 +1,6 @@
 ---
 title: 'Did You Tune Chunk Size?'
+socialTitle: 'Your RAG chunk size moves recall 5 to 6 points. The retriever moves it 2'
 publishedAt: '2026-11-14'
 summary: >-
   Across 10,570 SQuAD questions, chunk size moved recall 5 to 6 points. Swapping the retriever, each at its best size, moved it 2.
@@ -11,7 +12,7 @@ tags:
 draft: true
 ---
 
-When I swapped the retriever, recall moved by 2 points. When I changed the chunk size, it moved by 5 to 6.
+When I swapped the retriever, recall moved by 2 points. When I changed the chunk size, it moved by 5 to 6. Both are measured on the same 10,570 questions.
 
 So who picked your chunk size, and did they test it? If you've built a RAG pipeline, the answer is probably a tutorial, and that setting is the one doing more work.
 
@@ -36,7 +37,7 @@ I [wrote my expectations down first](https://github.com/0xadityaa/Portfolio/blob
 
 ## Don't bigger chunks just win?
 
-No, that's a cost trick. Retrieve five chunks and BM25's recall@5 goes from 76.6% at 64 tokens to 95.3% at 1,024. It looks like a free win until you see that the 1,024 row hands the model 4,988 tokens and the 64 row hands it 319. More text, more hits. That's the cheap part. (The full $$k = 5$$ table is in the [README](https://github.com/0xadityaa/Portfolio/blob/main/content/research/chunk-size-is-a-hyperparameter-you-never-tuned/README.md).)
+No, that's a cost trick: retrieve five chunks and BM25's recall@5 goes from 76.6% at 64 tokens to 95.3% at 1,024. It looks like a free win until you see that the 1,024 row hands the model 4,988 tokens and the 64 row hands it 319. More text, more hits, which is the cheap part. (The full $$k = 5$$ table is in the [README](https://github.com/0xadityaa/Portfolio/blob/main/content/research/chunk-size-is-a-hyperparameter-you-never-tuned/README.md).)
 
 ![Bars of tokens handed to the model when BM25 retrieves its top 5 chunks, from 319 at 64-token chunks to 4,988 at 1,024-token chunks, with recall at 5 rising from 76.6 to 95.3 percent.](/images/blog/fixed-k-more-text.svg "BM25 at k = 5, no overlap, mean tokens handed over. From the fixed-k table in [`results/analysis.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/chunk-size-is-a-hyperparameter-you-never-tuned/results/analysis.txt).")
 

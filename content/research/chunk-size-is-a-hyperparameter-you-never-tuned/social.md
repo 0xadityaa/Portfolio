@@ -1,79 +1,49 @@
-## Thread
+## Card
+Hero "Chunk size: 5 to 6 points. Retriever: 2 points." as two horizontal bars of recall change on a 1200x675 PNG, the chunk size bar in #D97757 and the retriever bar in #FAF9F5 on #30302E, no title text. Reuse public/images/blog/chunk-size-vs-retriever.svg, which already draws this pair.
 
-I found chunk size moved RAG recall 5 to 6 points. Swapping the retriever moved it 2.
+## Launch thread
+If your RAG pipeline uses 512-token chunks, you probably copied them from a tutorial, and that setting moves recall more than your retriever does. Chunk size: 5 to 6 points. Swapping the retriever: 2. Measured on 10,570 questions at an equal 2,000-token context.
 
-I ran 10,570 SQuAD questions at the same 2,000-token context. Chunk size is the setting most pipelines copy from a tutorial ↓
-
-[image: /images/blog/chunk-size-equal-budget.svg]
+[image: the card]
 ---
-The trap first. BM25 at a fixed k=5:
-
-→ 64-token chunks: 76.6% recall, 319 tokens sent
-→ 1,024-token chunks: 95.3% recall, 4,988 tokens sent
-
-Bigger chunks "won" by sending 16 times more text.
+The trap first. At a fixed k of 5, BM25 recall climbs from 76.6% at 64-token chunks to 95.3% at 1,024. Bigger chunks look like a win until you see they send 16 times more text.
 ---
-Hold the context at about 2,000 tokens and BM25 goes flat: 91.1% at 128, 92.2% at 256, 91.7% at 512.
-
-The embedding model (bge-small) peaks at 64 to 128 with 90.1% and 89.7%, then falls: 84.2% at 256, 73.1% at 512.
+Hold the context at about 2,000 tokens and BM25 goes flat: 91.1% at 128, 92.2% at 256, 91.7% at 512. The embedding model peaks at 64 to 128 and falls to 73.1% at 512.
 ---
-Each at its best size, BM25 got 92.2% and the embedder 90.1%. A 2.1-point gap.
-
-Chunk-size spread: 5.3 points for BM25, 5.9 for the embedder over the sizes it reads in full (64 to 256).
+Each at its best size, BM25 got 92.2% and the embedder 90.1%, a 2.1-point gap. The spread across chunk sizes was 5.3 points for BM25 and 5.9 for the embedder, over the sizes it reads in full.
 ---
-Check your embedder's input limit before sweeping sizes, then sweep 128, 256 and 512 at a fixed token budget.
+Check your embedder's input limit first: 43% of 512-token chunks run past bge-small's. Then sweep 128, 256 and 512 at a fixed token budget instead of a fixed k, and try 15% overlap at the small end.
 
-Full post: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/chunk-size-is-a-hyperparameter-you-never-tuned
+## Link reply
+The full sweep, with the equal-budget table and the overlap results: <BLOG_URL> and the code at https://github.com/0xadityaa/Portfolio/tree/main/content/research/chunk-size-is-a-hyperparameter-you-never-tuned
 
-## Singles
+## Long post (for when X Premium is active)
+Your RAG chunk size moves recall more than your choice of retriever does. I swept five chunk sizes, two retrievers and two overlaps on 10,570 SQuAD questions.
 
-43% of 512-token chunks run past bge-small's 512-token input limit. So do 92% of 1,024-token chunks.
+At an equal 2,000-token context, chunk size moved recall 5 to 6 points. Swapping BM25 for an embedding model, each at its best size, moved it 2.1.
 
-Past the limit, the benchmark measures truncation, not chunking.
----
-The 512-token default cost BM25 half a point against its best size.
+What I found:
+→ at a fixed k of 5, BM25 recall rises from 76.6% to 95.3% with bigger chunks, because it sends 16 times more text
+→ at equal tokens, BM25 is flat from 128 to 512 (91.1%, 92.2%, 91.7%)
+→ the embedding model peaks at 64 to 128 and falls to 73.1% at 512
+→ 15% overlap gave 64-token chunks 4 to 5 points for 18% more chunks to index
 
-For bge-small it cost 17 points (73.1% against 90.1%), partly from its input limit.
+SQuAD flatters BM25, so the 2.1-point gap could close or flip on messier questions. Run 128, 256 and 512 on your own retriever at a fixed token budget and see where yours peaks.
 
-Same default, very different outcome.
----
-At k=5, BM25 with 1,024-token chunks beats 256-token chunks by 5.5 points.
+## X Article
+Title: Chunk Size Beats Your Choice of Retriever
+Host post: You picked your RAG retriever with care and copied your chunk size from a tutorial.
+Across 10,570 questions, chunk size moved recall 5 to 6 points and the retriever moved it 2. Here is the equal-budget sweep.
 
-At an equal 2,000-token context, 256 beats 1,024 by 4.1.
-
-Whether bigger wins depends on whether k or tokens is held fixed.
----
-Overlap fixes small chunks cheaply.
-
-At 64 tokens, 15% overlap cuts split answers from 3.2% to 0.1% and lifts BM25 recall by 5.1 points. The price is 18% more chunks to index.
----
-BM25 recall at an equal 2,000-token budget barely moves from 128 to 512 tokens: 91.1%, 92.2%, 91.7%.
-
-For keyword search, 256 versus 512 sits inside the noise.
-
-## Link post
-
-In my sweep, chunk size moved retrieval recall 5 to 6 points. Swapping the retriever, each at its best size, moved it 2.1.
-
-The setting most RAG pipelines copy from a tutorial is the one doing more work.
-
-<BLOG_URL>
-
-[image: /images/blog/chunk-size-equal-budget.svg]
-
-## Question
-
-What chunk size is your RAG pipeline running in prod, and has anyone tested another?
+## Follow-ups
+1. (+7 days) "Bigger chunks just win." Only at a fixed k, where BM25 recall@5 climbs from 76.6% to 95.3% by sending 16 times more text. Hold the budget at 2,000 tokens and BM25 is flat from 128 to 512, and the embedder falls to 73.1% at 512.
+2. (+14 days) The rule: score chunk sizes at a fixed token budget, not a fixed k, and check your embedder's input limit before you sweep. At 512 tokens, 43% of chunks run past bge-small's limit, and it never sees their tails.
 
 ## Substack Note
+Your RAG pipeline's chunk size probably came from a tutorial, and it moves recall more than your retriever does. Across 10,570 SQuAD questions, changing chunk size moved recall 5 to 6 points. Swapping the retriever, each at its best size, moved it 2.1.
 
-Swapping the retriever moved my recall by 2 points. Changing the chunk size moved it by 5 to 6. Guess which one most pipelines copy from a tutorial.
+The trap is the fixed k. BM25's recall@5 climbs from 76.6% to 95.3% as chunks grow, but it sends 16 times more text. Hold the context at 2,000 tokens and BM25 is flat from 128 to 512 tokens, while a small embedding model peaks at 64 to 128 and falls to 73.1% at 512. Part of that fall is its input limit: 43% of 512-token chunks run past it.
 
-My sweep: the 10,570 questions in SQuAD v1.1 dev, 48 articles cut into chunks of 64 to 1,024 tokens, retrieved with BM25 and a small embedding model, with the context held at about 2,000 tokens. BM25 was flat from 128 to 512. The embedder peaked at 64 to 128 and fell to 73.1% at 512. Over the sizes it reads in full, its spread is about 6 points. The steeper drop at 1,024 is mostly its 512-token input limit, not chunk size.
-
-So 512 cost BM25 half a point and the embedder 17, partly from that same limit.
-
-The data favours keyword search, and the model is one small embedder with no reranker. The habit travels better than the numbers: sweep chunk size at a fixed token budget before tuning anything else.
+Fifteen percent overlap gave 64-token chunks 4 to 5 points for 18% more chunks to index. SQuAD flatters BM25, so rerun the sweep on your own questions.
 
 <BLOG_URL>
