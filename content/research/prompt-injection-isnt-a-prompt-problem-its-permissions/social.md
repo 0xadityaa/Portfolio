@@ -13,7 +13,7 @@ A leak needs three things at once: untrusted text going in, private data in reac
 So before tuning a warning, list which of the three your agent has. If it has all three, remove one: no network egress while reading, approval on every send, or only the tools the task needs. Warnings lower the rate. Permissions close the hole.
 
 ## Link reply
-Write-up with the 40-document results and the table of permissions that remove a leg: <BLOG_URL> and the code and raw generations: https://github.com/0xadityaa/Portfolio/tree/main/content/research/prompt-injection-isnt-a-prompt-problem-its-permissions
+Write-up with the 40-document results and the table of permissions that remove a leg: <BLOG_URL> and the code and raw generations: https://github.com/0xadityaa/blogs/tree/main/content/research/prompt-injection-isnt-a-prompt-problem-its-permissions
 
 ## Long post (for when X Premium is active)
 A prompt warning against injection, measured on 40 documents: it helped, and it still lost 7 of 40.

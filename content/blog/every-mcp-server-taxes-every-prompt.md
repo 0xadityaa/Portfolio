@@ -32,7 +32,7 @@ Back when I wrote [What Exactly Is MCP?](/blog/what-exactly-is-mcp), I tossed in
 
 Every [MCP server](https://modelcontextprotocol.io/specification/latest/server/tools) advertises what it can do via a `tools/list` request. Back comes a big JSON payload containing every tool's name, description, and argument schema. Your client silently glues that entire menu onto every request it sends to the model.
 
-On 14 November 2026, I wrote a tiny dependency-free Node script ([`list-tools.mjs`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/every-mcp-server-taxes-every-prompt/list-tools.mjs)) that spins up a server over stdio and dumps its raw `tools/list` reply. I ran it against the [reference servers](https://github.com/modelcontextprotocol/servers) (`filesystem`, `memory`, `everything`, `sequential-thinking`, `fetch`, `git`, `time`) plus `github`, [Playwright](https://github.com/microsoft/playwright-mcp), [Context7](https://github.com/upstash/context7), and [Chrome DevTools](https://github.com/ChromeDevTools/chrome-devtools-mcp). Then I counted the tokens with [tiktoken](https://github.com/openai/tiktoken)'s `o200k_base` ([`count-tokens.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/every-mcp-server-taxes-every-prompt/count-tokens.py)). The script, the [raw JSON](https://github.com/0xadityaa/Portfolio/tree/main/content/research/every-mcp-server-taxes-every-prompt/raw), and exact commands are all sitting in [the artifact folder](https://github.com/0xadityaa/Portfolio/tree/main/content/research/every-mcp-server-taxes-every-prompt).
+On 14 November 2026, I wrote a tiny dependency-free Node script ([`list-tools.mjs`](https://github.com/0xadityaa/blogs/blob/main/content/research/every-mcp-server-taxes-every-prompt/list-tools.mjs)) that spins up a server over stdio and dumps its raw `tools/list` reply. I ran it against the [reference servers](https://github.com/modelcontextprotocol/servers) (`filesystem`, `memory`, `everything`, `sequential-thinking`, `fetch`, `git`, `time`) plus `github`, [Playwright](https://github.com/microsoft/playwright-mcp), [Context7](https://github.com/upstash/context7), and [Chrome DevTools](https://github.com/ChromeDevTools/chrome-devtools-mcp). Then I counted the tokens with [tiktoken](https://github.com/openai/tiktoken)'s `o200k_base` ([`count-tokens.py`](https://github.com/0xadityaa/blogs/blob/main/content/research/every-mcp-server-taxes-every-prompt/count-tokens.py)). The script, the [raw JSON](https://github.com/0xadityaa/blogs/tree/main/content/research/every-mcp-server-taxes-every-prompt/raw), and exact commands are all sitting in [the artifact folder](https://github.com/0xadityaa/blogs/tree/main/content/research/every-mcp-server-taxes-every-prompt).
 
 Before running it, I guessed ten servers would land somewhere between 25,000 and 40,000 tokens. It came in just under that, mostly because a couple of servers I expected to be big were lean.
 
@@ -58,7 +58,7 @@ Most tools average 100 to 200 tokens, though a few individual schemas are much b
 
 Stacked, they add up fast: 2,925 tokens for one server, 5,150 for three, 10,417 for five, and 23,895 for ten. Since pick order matters, I also averaged across every possible combination of five servers. The mean five-server setup lands at 11,089 tokens (ranging from 3,782 to 18,892). The two browser servers alone come to 10,685 tokens.
 
-![Bars growing as servers are added: 2,925 tokens for one, 5,150 for three, 10,417 for five, 23,895 for ten](/images/blog/mcp-server-climb.svg "Running total of tool-definition tokens as servers are added, in the order listed in [`results.md`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/every-mcp-server-taxes-every-prompt/results.md). The shares assume the same 2,000-token prompt.")
+![Bars growing as servers are added: 2,925 tokens for one, 5,150 for three, 10,417 for five, 23,895 for ten](/images/blog/mcp-server-climb.svg "Running total of tool-definition tokens as servers are added, in the order listed in [`results.md`](https://github.com/0xadityaa/blogs/blob/main/content/research/every-mcp-server-taxes-every-prompt/results.md). The shares assume the same 2,000-token prompt.")
 
 ## What the ratio looks like
 
@@ -87,7 +87,7 @@ Here is the monthly bill for ten servers (23,895 tokens), overhead only:
 | Sonnet 5.5 | 500,000 | $716,850.00 | $35,842.50 |
 | gpt-5.5 | 20,000 | $71,685.00 | $7,168.50 |
 
-Even a modest three-server setup (5,150 tokens) on Sonnet 5.5 comes out to $309, $6,180, and $154,500 a month uncached. (I put the full grid, including Opus 5.5 and gpt-6.1-sol, in [`results.md`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/every-mcp-server-taxes-every-prompt/results.md) in the repo.)
+Even a modest three-server setup (5,150 tokens) on Sonnet 5.5 comes out to $309, $6,180, and $154,500 a month uncached. (I put the full grid, including Opus 5.5 and gpt-6.1-sol, in [`results.md`](https://github.com/0xadityaa/blogs/blob/main/content/research/every-mcp-server-taxes-every-prompt/results.md) in the repo.)
 
 "Fully cached" is the optimistic floor: every single call hits cache, zero write fees. Which brings me to the best pushback against this whole post.
 
@@ -120,6 +120,6 @@ Both are real wins. Neither removes the tax:
 
 ## The takeaway
 
-Before you plug a new MCP server into your agent, run its `tools/list` and count the tokens first. It takes ten lines of code (feel free to grab [my script](https://github.com/0xadityaa/Portfolio/blob/main/content/research/every-mcp-server-taxes-every-prompt/list-tools.mjs) from the repo). My personal rule of thumb: if a server eats more than a quarter of my typical prompt and only gets used on a fraction of turns, I defer it or keep it turned off until I actually need it.
+Before you plug a new MCP server into your agent, run its `tools/list` and count the tokens first. It takes ten lines of code (feel free to grab [my script](https://github.com/0xadityaa/blogs/blob/main/content/research/every-mcp-server-taxes-every-prompt/list-tools.mjs) from the repo). My personal rule of thumb: if a server eats more than a quarter of my typical prompt and only gets used on a fraction of turns, I defer it or keep it turned off until I actually need it.
 
 If someone shows me a real production workload holding 90%+ cache hits with zero accuracy dip past 100 tools, I'll happily eat my words. Until then, check the menu size before you hand it to your model.

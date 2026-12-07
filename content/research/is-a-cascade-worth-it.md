@@ -7,13 +7,13 @@
 
 ## What this adds
 
-Prior art: [Chen, Zaharia and Zou, FrugalGPT](https://arxiv.org/abs/2305.05176) (LLM cascades with a learned scorer; abstract read only); [Is the Cheap Model Cheaper?](https://github.com/0xadityaa/Portfolio/blob/post/the-cheap-model-is-not-always-cheaper/content/blog/the-cheap-model-is-not-always-cheaper.md) (a cascade priced with an assumed check); [Does It Know It's Wrong?](https://github.com/0xadityaa/Portfolio/blob/post/does-it-know-its-wrong/content/blog/does-it-know-its-wrong.md) (the confidence signal). This post replaces the assumed check with a measured one, counts the first tier's own cost in parameter-flops, and compares the router with escalating at random and with an answer-length router.
+Prior art: [Chen, Zaharia and Zou, FrugalGPT](https://arxiv.org/abs/2305.05176) (LLM cascades with a learned scorer; abstract read only); [Is the Cheap Model Cheaper?](https://github.com/0xadityaa/blogs/blob/main/content/blog/the-cheap-model-is-not-always-cheaper.md) (a cascade priced with an assumed check); [Does It Know It's Wrong?](https://github.com/0xadityaa/blogs/blob/main/content/blog/does-it-know-its-wrong.md) (the confidence signal). This post replaces the assumed check with a measured one, counts the first tier's own cost in parameter-flops, and compares the router with escalating at random and with an answer-length router.
 
 ## Artifact
 
-A replay, not a run: [`content/research/is-a-cascade-worth-it/`](https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-a-cascade-worth-it) reads the calibration post's answers, token probabilities and hand-corrected grades for the same 112 TriviaQA questions and simulates the cascade at every threshold. Costs come from the models' configs and real token counts. Intervals are 2,000 paired bootstrap resamples over questions.
+A replay, not a run: [`content/research/is-a-cascade-worth-it/`](https://github.com/0xadityaa/blogs/tree/main/content/research/is-a-cascade-worth-it) reads the calibration post's answers, token probabilities and hand-corrected grades for the same 112 TriviaQA questions and simulates the cascade at every threshold. Costs come from the models' configs and real token counts. Intervals are 2,000 paired bootstrap resamples over questions.
 
-### Expectation (written before the run, [`EXPECTATION.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-a-cascade-worth-it/EXPECTATION.txt))
+### Expectation (written before the run, [`EXPECTATION.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-a-cascade-worth-it/EXPECTATION.txt))
 
 1. The 0.5B costs 28 to 32% of the 1.5B, so break-even escalation is about 70%.
 2. Staying within 3 points of always-1.5B needs at least 60% escalation; compute saved is at most a third.
@@ -33,7 +33,7 @@ A replay, not a run: [`content/research/is-a-cascade-worth-it/`](https://github.
 
 ### Environment and raw output
 
-Python 3.12.8, numpy 2.3.1 (the README pins 2.2.6 for a fresh venv), transformers 4.52.4 (tokenizer only), 4 threads, about 10 seconds. Load average before the run 17.04, after 11.00 ([`uptime_before_run.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-a-cascade-worth-it/results/uptime_before_run.txt), [`uptime_after_run.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-a-cascade-worth-it/results/uptime_after_run.txt)). Raw output: [`cascade.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-a-cascade-worth-it/results/cascade.txt).
+Python 3.12.8, numpy 2.3.1 (the README pins 2.2.6 for a fresh venv), transformers 4.52.4 (tokenizer only), 4 threads, about 10 seconds. Load average before the run 17.04, after 11.00 ([`uptime_before_run.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-a-cascade-worth-it/results/uptime_before_run.txt), [`uptime_after_run.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-a-cascade-worth-it/results/uptime_after_run.txt)). Raw output: [`cascade.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-a-cascade-worth-it/results/cascade.txt).
 
 ## Claims and sources
 
@@ -45,8 +45,8 @@ Python 3.12.8, numpy 2.3.1 (the README pins 2.2.6 for a fresh venv), transformer
 | TriviaQA | https://arxiv.org/abs/1705.03551 | 1 | 2026-11-28 |
 | Cascades can match GPT-4 at much lower cost (abstract summary, not tested here) | https://arxiv.org/abs/2305.05176 | 1 | 2026-11-28 |
 | Counter: larger models are well calibrated on multiple choice and true/false questions (abstract) | https://arxiv.org/abs/2207.05221 | 1 | 2026-11-28 |
-| Calibration results, grades and the 0.5B's length baseline | [`does-it-know-its-wrong`](https://github.com/0xadityaa/Portfolio/tree/main/content/research/does-it-know-its-wrong) artifact | own | 2026-11-28 |
-| Every measured number | [`cascade.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-a-cascade-worth-it/results/cascade.txt) | artifact | 2026-11-28 |
+| Calibration results, grades and the 0.5B's length baseline | [`does-it-know-its-wrong`](https://github.com/0xadityaa/blogs/tree/main/content/research/does-it-know-its-wrong) artifact | own | 2026-11-28 |
+| Every measured number | [`cascade.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-a-cascade-worth-it/results/cascade.txt) | artifact | 2026-11-28 |
 | About two flops per parameter per token | Standard approximation, stated in the post as my cost model; no source read | assumption | |
 
 ## From Aditya

@@ -16,7 +16,7 @@ Pick the largest model that fits your card at int4 with real KV room, take int8 
 
 ## Link reply
 The memory table for four models, the group-size experiment and what I did not test: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/what-4-bit-quantization-actually-costs
+Code and data: https://github.com/0xadityaa/blogs/tree/main/content/research/what-4-bit-quantization-actually-costs
 
 ## Long post (for when X Premium is active)
 A 70B model at int4 fits a 48 GB card, but whether 4 bits is nearly free or ruinous depends on group size.

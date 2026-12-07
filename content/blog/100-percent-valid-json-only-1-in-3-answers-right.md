@@ -18,7 +18,7 @@ I fed 120 customer messages to a small model and got back 120 valid JSON objects
 
 That was constrained decoding on [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct), with zero parse failures and zero schema violations. The weak field was `priority`, wrong 69% of the time, and a schema check can't see that, because every wrong answer is a well-formed one. An extraction pipeline judged by its parse-error rate goes green long before the answers are right.
 
-I ran four setups over the same 120 invented support messages and five fields with [`run.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/run.py) and scored them with [`analyze.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/analyze.py). Everything is in the [artifact folder](https://github.com/0xadityaa/Portfolio/tree/main/content/research/100-percent-valid-json-only-1-in-3-answers-right), including every raw reply in [`results/`](https://github.com/0xadityaa/Portfolio/tree/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/results).
+I ran four setups over the same 120 invented support messages and five fields with [`run.py`](https://github.com/0xadityaa/blogs/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/run.py) and scored them with [`analyze.py`](https://github.com/0xadityaa/blogs/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/analyze.py). Everything is in the [artifact folder](https://github.com/0xadityaa/blogs/tree/main/content/research/100-percent-valid-json-only-1-in-3-answers-right), including every raw reply in [`results/`](https://github.com/0xadityaa/blogs/tree/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/results).
 
 **Structure is cheap and says nothing about accuracy: a logit mask and three examples each took schema-valid output from 57.5% to 100%, and neither moved all-five-fields-right (26.7% to 32.5% across the four setups) off about 1 in 3.**
 
@@ -31,7 +31,7 @@ I ran four setups over the same 120 invented support messages and five fields wi
 
 ## What did I measure?
 
-Each message is two to five sentences from a seeded template generator ([`make_cases.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/make_cases.py), output in [`cases.jsonl`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/cases.jsonl)): a name in the signature, a product, a quantity (digits or words), a priority cue ("urgent", "no rush"), and a refund or replacement request. Distractors sit in the text: order numbers, prices, "4 weeks to arrive". The schema is [JSON Schema](https://json-schema.org/) with `customer` and `product` as strings, `quantity` as an integer, `priority` as one of low, medium, high, and `refund` as a boolean.
+Each message is two to five sentences from a seeded template generator ([`make_cases.py`](https://github.com/0xadityaa/blogs/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/make_cases.py), output in [`cases.jsonl`](https://github.com/0xadityaa/blogs/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/cases.jsonl)): a name in the signature, a product, a quantity (digits or words), a priority cue ("urgent", "no rush"), and a refund or replacement request. Distractors sit in the text: order numbers, prices, "4 weeks to arrive". The schema is [JSON Schema](https://json-schema.org/) with `customer` and `product` as strings, `quantity` as an integer, `priority` as one of low, medium, high, and `refund` as a boolean.
 
 I ran four arms with greedy decoding and the same instruction text. A is the instruction alone. B adds three worked examples. C and D are A and B with decoding constrained to the schema by [Outlines](https://github.com/dottxt-ai/outlines). I score a reply that fails to parse as zero on all five fields. Arm A is scored with its fences stripped, because raw it parses 0 of 120. Intervals are 95% [Wilson](https://en.wikipedia.org/wiki/Binomial_proportion_confidence_interval#Wilson_score_interval), about 8 points either side at these rates.
 
@@ -42,7 +42,7 @@ I ran four arms with greedy decoding and the same instruction text. A is the ins
 | C Constrained | 120 of 120 | 100% | 29.2% | 163 / 34 |
 | D 3-shot + constrained | 120 of 120 | 100% | 32.5% | 694 / 26 |
 
-![Paired bars for four setups on 120 messages. Schema-valid output is 57.5% for instruction only and 100% for the other three. All five fields right is 26.7%, 30.8%, 29.2% and 32.5%.](/images/blog/valid-json-vs-right-answers.svg "120 invented support messages, Qwen2.5-0.5B-Instruct, greedy decoding. Instruction-only is scored with fences stripped. Numbers from [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/output.txt).")
+![Paired bars for four setups on 120 messages. Schema-valid output is 57.5% for instruction only and 100% for the other three. All five fields right is 26.7%, 30.8%, 29.2% and 32.5%.](/images/blog/valid-json-vs-right-answers.svg "120 invented support messages, Qwen2.5-0.5B-Instruct, greedy decoding. Instruction-only is scored with fences stripped. Numbers from [`output.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/output.txt).")
 
 ## What gets a model to valid JSON: the examples or the mask?
 
@@ -69,7 +69,7 @@ Because "high" is a legal answer. The model picked it for every message in A and
 | C Constrained | 118 of 120 | 30.8% |
 | D 3-shot + constrained | 114 of 120 | 33.3% |
 
-![Bars of how often priority is right: 30.0%, 31.7%, 30.8% and 33.3% across the four setups, against 40% for always answering medium.](/images/blog/valid-json-priority.svg "Truth is 36 high, 48 medium and 36 low of 120, so always medium scores 40% and always high 30%. Numbers from [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/output.txt).")
+![Bars of how often priority is right: 30.0%, 31.7%, 30.8% and 33.3% across the four setups, against 40% for always answering medium.](/images/blog/valid-json-priority.svg "Truth is 36 high, 48 medium and 36 low of 120, so always medium scores 40% and always high 30%. Numbers from [`output.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/output.txt).")
 
 Every arm sits below the best constant guess. The three examples cover a high, a medium and a low and still didn't teach the difference. Everything else was nearly solved: B and D get the other four fields right 99% of the time. Format was never the weak part, and a schema check can't see the weak part, because every wrong answer is a well-formed one.
 
@@ -79,7 +79,7 @@ Every arm sits below the best constant guess. The three examples cover a high, a
 
 A fixed block of examples is a stable prefix, which is the shape [prompt caching](/blog/prompt-caching-rewards-boring-prompts) discounts. Whether that pays depends on the provider and the hit rate.
 
-I wrote my guesses down in [`EXPECTATION.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/EXPECTATION.txt) before the first run, and two were wrong. I expected a raw parse-failure rate of 30% to 60% for A and got 100%, all from fences. I expected the few-shot cost to be about 250 tokens and it was 531.
+I wrote my guesses down in [`EXPECTATION.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/EXPECTATION.txt) before the first run, and two were wrong. I expected a raw parse-failure rate of 30% to 60% for A and got 100%, all from fences. I expected the few-shot cost to be about 250 tokens and it was 531.
 
 ## Where I'd stop trusting this post
 
@@ -87,7 +87,7 @@ I wrote my guesses down in [`EXPECTATION.txt`](https://github.com/0xadityaa/Port
 
 **One small model, templated text.** The 120 messages come from templates, the model is 0.5B, the three examples are one fixed set, and my prompt never defines what separates medium from high. A larger model or a written rubric may lift `priority`. A 120-case set also can't resolve small gaps (see [Your 100-Example Eval Is Lying About That 3-Point Win](/blog/your-eval-set-is-too-small-to-tell)). The paired intervals above are what separate B from C.
 
-**Timings are indicative.** I ran on a shared machine, with load averages from 16 to 24 and spikes far higher ([`load.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/load.txt)). Token counts aren't affected.
+**Timings are indicative.** I ran on a shared machine, with load averages from 16 to 24 and spikes far higher ([`load.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/load.txt)). Token counts aren't affected.
 
 ## The takeaway
 

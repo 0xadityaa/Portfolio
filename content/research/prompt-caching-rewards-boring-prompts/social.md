@@ -16,7 +16,7 @@ Put everything that changes per request after everything that does not, serializ
 
 ## Link reply
 The break-even math, the traffic simulation and the prompt-order test: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/prompt-caching-rewards-boring-prompts
+Code and data: https://github.com/0xadityaa/blogs/tree/main/content/research/prompt-caching-rewards-boring-prompts
 
 ## Long post (for when X Premium is active)
 A prompt cache can cost more than no cache, and where your timestamp sits can cost you most of the discount.

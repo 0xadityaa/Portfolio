@@ -13,7 +13,7 @@ Only 2 cases flipped under both the definitions edit and a persona edit, so two 
 Power: a 300-case suite detects the definitions and persona edits 28% and 37% of the time. About 1,000 cases gets 80% and 93%. A stub prompt that lost 17.7 points is caught at 100 cases (98%), so big regressions are cheap to see and small gains are expensive.
 
 ## Link reply
-The flip counts, the control and the sample-size table for your own suite: <BLOG_URL> and https://github.com/0xadityaa/Portfolio/tree/main/content/research/did-your-prompt-edit-help
+The flip counts, the control and the sample-size table for your own suite: <BLOG_URL> and https://github.com/0xadityaa/blogs/tree/main/content/research/did-your-prompt-edit-help
 
 ## Long post (for when X Premium is active)
 A prompt edit that changed only whitespace netted +3 cases out of 300 (p = 0.38). The edit I meant, one sentence of category definitions, netted +7 (p = 0.17) and a persona edit +6 (p = 0.11), so at 300 cases I can't tell either real edit from a no-op.

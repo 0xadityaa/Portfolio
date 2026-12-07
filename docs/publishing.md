@@ -1,6 +1,6 @@
 # Publishing and syndication
 
-The site is the original; every other platform gets a copy with its canonical link pointing home.
+The site is the original; every other platform gets a copy with its canonical link pointing home. Public Markdown articles, research notes, benchmark code, and SVG figures are also mirrored to public `https://github.com/0xadityaa/blogs` while `0xadityaa/Portfolio` remains private.
 
 | Where | How | Needs |
 | --- | --- | --- |
@@ -22,7 +22,9 @@ Short-form posts on X, X Articles, and Substack Notes go through Typefully (`364
 - Automated pipeline: `.github/workflows/content-factory.yml` + `workers/content-pulse/` run autonomously across Claude Pro, Gemini Pro, OpenCode Go, and X/Grok radar (`scripts/factory/`), scheduling into non-colliding Toronto slots (`09:00`, `14:00`, `19:00`).
 - `docs/blog/style.md` applies: every post carries a real measurement, table, chart PNG (`scripts/factory/render-card-png.mjs`), or diff. No engagement bait, no em/en dashes, no emoji, and no link in `posts[0]` (put source links in follow-up replies or inside the X Article).
 - What to cut from: 2026+ measured posts and live niche outliers. Older 2024–early-2025 explainers stay on the site.
-- Weekly pillar shape: canonical blog post (`0xadityaa.dev`) + `dev.to` (`socialTitle` when present) + standalone X Article (`x_article`) + quote/bookmark cuts + Substack newsletter issue (`content/substack/`) + Substack Note.
+- Weekly pillar shape: canonical blog post (`0xadityaa.dev`) + `dev.to` (`socialTitle` when present) + standalone X Article (`x_article`) + quote/bookmark cuts + Substack newsletter issue (`npm run substack:pack` into `content/substack/`) + Substack Note.
+- Public `0xadityaa/blogs` mirror: `scripts/sync-public-blogs.mjs` (`npm run blogs:sync`) and `.github/workflows/sync-blogs.yml` sync non-draft `content/blog/*.md` (with private `crosspost_issue` stripped), `content/research/**` (excluding internal `social.md`), `public/images/blog/**`, and a generated live `README.md` index into `0xadityaa/blogs` using the `BLOGS_DEPLOY_KEY` write deploy key on every merge to `main` and daily at `14:18 UTC`.
+- `GITHUB_DISPATCH_TOKEN` used by `workers/content-pulse/` must be a fine-grained PAT with `Actions` and `Contents` write on the private `0xadityaa/Portfolio` repository.
 - Typefully Creator plan is active; check `social-sets:get` for `publishing_quota` if scaling frequency.
 
 The key: generate one at https://typefully.com/?settings=api and run `.claude/skills/typefully/scripts/typefully.js setup`, choosing the global location so the key lands in `~/.config/typefully/`, outside the repo. `.typefully/` is gitignored in case the local option is picked. For GitHub Actions later: `gh secret set TYPEFULLY_API_KEY`.
@@ -72,6 +74,7 @@ gh secret set DEVTO_API_KEY
 - **`X_AUTH_TOKEN`** & **`X_CT0`**: logged-in X session cookies used by `scripts/factory/` radar, paced VIP replies, and metrics collection.
 - **`GEMINI_OAUTH_CREDS_JSON`** & **`OPENCODE_AUTH_JSON`**: OAuth/API configs for Gemini Pro and OpenCode Go CLIs inside GitHub Actions.
 - **`XAI_API_KEY`** *(optional)*: enables Grok API trend ranking inside `scripts/factory/radar.mjs`.
+- **`BLOGS_DEPLOY_KEY`**: ed25519 SSH write deploy key scoped to `0xadityaa/blogs` so `.github/workflows/sync-blogs.yml` pushes public post/artifact updates from private `0xadityaa/Portfolio`.
 - **`GITHUB_TOKEN`** (Vercel env var, already set): GitHub stats and the repo list on the site.
 
 ## When a run fails

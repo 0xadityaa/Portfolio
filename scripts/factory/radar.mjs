@@ -124,7 +124,9 @@ function scoreXCandidate(tweet, topicWeights) {
     : 12;
   if (ageHours > 44) return 0; // Respect 48h X novelty decay window
   const freshness = Math.max(0.2, 1 - ageHours / 48);
-  return Number(((vf * 10 + Math.log10(views) * 20) * (1 + bmLike) * topicBoost * freshness).toFixed(2));
+  const verifiedBoost = tweet.author_verified ? 1.3 : 0.85;
+  const tierBoost = followers >= 500 && followers <= 60_000 ? 1.15 : 1.0;
+  return Number(((vf * 10 + Math.log10(views) * 20) * (1 + bmLike) * topicBoost * freshness * verifiedBoost * tierBoost).toFixed(2));
 }
 
 export async function runRadar({
@@ -159,7 +161,9 @@ export async function runRadar({
           const bm = (b.topics || []).includes(focusTopic) ? 1 : 0;
           if (bm !== am) return bm - am;
         }
-        return (b.weight || 1) - (a.weight || 1);
+        const aw = (a.weight || 1) * (a.verified === false ? 0.85 : 1.1);
+        const bw = (b.weight || 1) * (b.verified === false ? 0.85 : 1.1);
+        return bw - aw;
       })
       .slice(0, dryRun ? 2 : maxVipAccounts);
 

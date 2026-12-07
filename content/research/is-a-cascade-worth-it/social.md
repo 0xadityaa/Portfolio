@@ -13,7 +13,7 @@ Against escalating at random at the same rate, the 0.5B's confidence was worth b
 Low confidence marks hard questions, and hard for the 0.5B is hard for the 1.5B too: it is right on 4 of the 29 least-confident questions, 14%, against 27% overall. A perfect router would score 29.5% at 0.46 of the cost, so the idea holds and this signal does not.
 
 ## Link reply
-The replay, the sweep and the router comparison on all 112 questions: <BLOG_URL> and https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-a-cascade-worth-it
+The replay, the sweep and the router comparison on all 112 questions: <BLOG_URL> and https://github.com/0xadityaa/blogs/tree/main/content/research/is-a-cascade-worth-it
 
 ## Long post (for when X Premium is active)
 A 0.5B model costs 28.9% of a 1.5B call before it says a word, so a small-first cascade only costs less than always calling the 1.5B if it escalates fewer than 71% of questions. I replayed one on 112 trivia questions.

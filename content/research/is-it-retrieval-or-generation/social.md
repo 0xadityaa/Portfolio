@@ -13,7 +13,7 @@ Retrieval misses were mostly the right article and the wrong paragraph: 24 of th
 Is it just the extra chunk distracting the reader? I reran the genuine generation misses with only the gold chunk. 5 of 30 came out right and 25 stayed wrong, so the reader is most of the cause. Label 50 of your own failures before you pick a fix.
 
 ## Link reply
-Every label, the grader check and the code for the 200 questions: <BLOG_URL> and https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-it-retrieval-or-generation
+Every label, the grader check and the code for the 200 questions: <BLOG_URL> and https://github.com/0xadityaa/blogs/tree/main/content/research/is-it-retrieval-or-generation
 
 ## Long post (for when X Premium is active)
 A small RAG pipeline got 75 of 200 answers marked wrong, and the fix depends on which half you are looking at. Corrected, 67 were wrong: 33 never had the answer in the context and 34 had it right there.

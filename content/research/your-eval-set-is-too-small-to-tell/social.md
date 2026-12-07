@@ -16,7 +16,7 @@ When your eval ticks up two or three points, check your test set size against th
 
 ## Link reply
 The simulation, the full sample-size table and where it stops applying: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/your-eval-set-is-too-small-to-tell
+Code and data: https://github.com/0xadityaa/blogs/tree/main/content/research/your-eval-set-is-too-small-to-tell
 
 ## Long post (for when X Premium is active)
 A 100-example eval cannot tell a real 3-point gain from noise.

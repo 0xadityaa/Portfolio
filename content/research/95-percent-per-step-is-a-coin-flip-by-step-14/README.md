@@ -7,7 +7,7 @@ The simulation behind my post `95% Per Step Is a Coin Flip by Step 14`. Standard
 Python 3.12 (I tested on 3.12.8). Standard library only: no virtualenv, no `pip install`.
 
 ```bash
-git clone https://github.com/0xadityaa/Portfolio.git
+git clone https://github.com/0xadityaa/blogs.git
 cd Portfolio/content/research/95-percent-per-step-is-a-coin-flip-by-step-14
 python3 --version   # 3.12 or newer
 ```

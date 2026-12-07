@@ -15,7 +15,7 @@ Each at its best size, BM25 got 92.2% and the embedder 90.1%, a 2.1-point gap. T
 Check your embedder's input limit first: 43% of 512-token chunks run past bge-small's. Then sweep 128, 256 and 512 at a fixed token budget instead of a fixed k, and try 15% overlap at the small end.
 
 ## Link reply
-The full sweep, with the equal-budget table and the overlap results: <BLOG_URL> and the code at https://github.com/0xadityaa/Portfolio/tree/main/content/research/chunk-size-is-a-hyperparameter-you-never-tuned
+The full sweep, with the equal-budget table and the overlap results: <BLOG_URL> and the code at https://github.com/0xadityaa/blogs/tree/main/content/research/chunk-size-is-a-hyperparameter-you-never-tuned
 
 ## Long post (for when X Premium is active)
 Your RAG chunk size moves recall more than your choice of retriever does. I swept five chunk sizes, two retrievers and two overlaps on 10,570 SQuAD questions.

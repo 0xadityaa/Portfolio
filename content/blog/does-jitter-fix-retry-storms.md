@@ -20,7 +20,7 @@ Then I kept the limit and changed the simulated traffic: 25 requests a second, f
 
 **Jitter fixes a synchronized herd and does nothing for sustained overload. Only pacing your own calls and shedding the excess cut the waste there, and a circuit breaker solves a third problem, a sick provider, by refusing requests that would have succeeded.**
 
-[Why Long Agent Loops Fail](/blog/95-percent-per-step-is-a-coin-flip-by-step-14) treated a retry as free. Retries aren't free when they share a rate limit. I wrote a [discrete-event simulator](https://github.com/0xadityaa/Portfolio/blob/main/content/research/does-jitter-fix-retry-storms/simulate.py) with no model calls, ran seven client policies through three failure scenarios, and measured goodput, p99 latency and wasted calls.
+[Why Long Agent Loops Fail](/blog/95-percent-per-step-is-a-coin-flip-by-step-14) treated a retry as free. Retries aren't free when they share a rate limit. I wrote a [discrete-event simulator](https://github.com/0xadityaa/blogs/blob/main/content/research/does-jitter-fix-retry-storms/simulate.py) with no model calls, ran seven client policies through three failure scenarios, and measured goodput, p99 latency and wasted calls.
 
 ## The short version
 
@@ -45,7 +45,7 @@ $$
 \text{sleep} = \text{random}(0,\ \min(\text{cap},\ \text{base} \cdot 2^{n}))
 $$
 
-My base is 1 s and my cap 30 s, with 8 attempts per request, a 120 s deadline and a 30 s call timeout. Every assumed value is tagged `ASSUMED` in the script and listed in the [README](https://github.com/0xadityaa/Portfolio/blob/main/content/research/does-jitter-fix-retry-storms/README.md). This is a simulation, not production data: the client count, traffic and every threshold are my assumptions.
+My base is 1 s and my cap 30 s, with 8 attempts per request, a 120 s deadline and a 30 s call timeout. Every assumed value is tagged `ASSUMED` in the script and listed in the [README](https://github.com/0xadityaa/blogs/blob/main/content/research/does-jitter-fix-retry-storms/README.md). This is a simulation, not production data: the client count, traffic and every threshold are my assumptions.
 
 The scenarios: a herd of 2,400 requests at t=0; overload at 25 requests a second for 300 s; and a brownout at 8 requests a second, half the limit, where 80% of calls that get through fail for 120 s. Each cell is 20 seeds, with 95% intervals on success rates within 1.1 points (about 2 for the two brownout breaker rows).
 
@@ -53,7 +53,7 @@ The scenarios: a herd of 2,400 requests at t=0; overload at 25 requests a second
 
 Yes. Plain backoff makes every client sleep the same 1, 2, 4, 8 seconds, so the herd returns in eight walls of about 2,300 calls each, against a capacity of 16.7 a second. Full jitter turns the walls into a decaying smear. It's 2,400 roommates at the microwave in the same minute versus drifting in over an hour.
 
-![Calls per second against the API from 2,400 clients that start together: plain backoff makes eight walls of about 2,300 calls, while full jitter spreads the same retries into a decaying curve.](/images/blog/retry-herd-calls-per-second.svg "Simulated, seed 0, 1,000 RPM limit. Plain backoff sent 18,724 calls in total and full jitter 17,731. Values from [`series.json`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/does-jitter-fix-retry-storms/series.json).")
+![Calls per second against the API from 2,400 clients that start together: plain backoff makes eight walls of about 2,300 calls, while full jitter spreads the same retries into a decaying curve.](/images/blog/retry-herd-calls-per-second.svg "Simulated, seed 0, 1,000 RPM limit. Plain backoff sent 18,724 calls in total and full jitter 17,731. Values from [`series.json`](https://github.com/0xadityaa/blogs/blob/main/content/research/does-jitter-fix-retry-storms/series.json).")
 
 My 8-attempt cap bounds total calls, so the gain shows up in calls per success: 137.7 for plain backoff, 22.7 for 25% jitter, 14.5 for full jitter. The 25% shape is what the [Anthropic Python SDK](https://github.com/anthropics/anthropic-sdk-python/blob/f1edcd7d751a4cd6d72cf8b6454930d8aab2c97c/src/anthropic/_base_client.py) ships, a random factor between 0.75 and 1 on each delay. It gets a third of the herd through. Full jitter gets half.
 
@@ -63,7 +63,7 @@ Two things cap the win. The SDK default is 3 attempts, and with 3 every unpaced 
 
 No. When arrivals exceed the limit for good, a random wait only reorders who gets rejected. Jitter is a better queue number, not a bigger room.
 
-![Calls per successful request under 1.5 times overload: retry at once 7.5, plain backoff 6.1, 25 percent jitter 6.2, full jitter 6.8, a token bucket 1.4, a token bucket with shedding 1.0.](/images/blog/retry-overload-calls-per-success.svg "Simulated: 25 requests a second against 16.7, 300 s, 20 seeds. The breaker row equals full jitter because it never opens on 429s. Full table in [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/does-jitter-fix-retry-storms/output.txt).")
+![Calls per successful request under 1.5 times overload: retry at once 7.5, plain backoff 6.1, 25 percent jitter 6.2, full jitter 6.8, a token bucket 1.4, a token bucket with shedding 1.0.](/images/blog/retry-overload-calls-per-success.svg "Simulated: 25 requests a second against 16.7, 300 s, 20 seeds. The breaker row equals full jitter because it never opens on 429s. Full table in [`output.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/does-jitter-fix-retry-storms/output.txt).")
 
 Goodput is the same 16.53 a second for retry-at-once, plain backoff, 25% jitter and full jitter, because the limiter hands out tokens at a fixed rate whatever the clients do. Wasted calls are 86.7%, 83.6%, 84.0% and 85.3%.
 
@@ -117,7 +117,7 @@ Anthropic's docs don't say. [OpenAI's rate-limit guide](https://developers.opena
 
 **I changed three settings after a one-seed pilot.** The breaker first counted 429s and let a refused call use up an attempt, which gave 3.7% success under overload; the final breaker matches full jitter's 73.0%. The goodput window first counted successes that landed after it, which pushed some policies above the limit (no pre-change number is recorded). The shed bound started at 10 s and refused 93% of the herd, so I moved it to 30 s.
 
-**Three of my guesses were wrong.** I guessed full jitter would waste 40% to 60% of calls under overload (85.3%), that a breaker would cost 10% to 30% of brownout goodput (44%), and that 25% jitter would land nearer plain backoff than full jitter (it landed nearer full). [`EXPECTATION.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/does-jitter-fix-retry-storms/EXPECTATION.txt) has them, written before the first full run.
+**Three of my guesses were wrong.** I guessed full jitter would waste 40% to 60% of calls under overload (85.3%), that a breaker would cost 10% to 30% of brownout goodput (44%), and that 25% jitter would land nearer plain backoff than full jitter (it landed nearer full). [`EXPECTATION.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/does-jitter-fix-retry-storms/EXPECTATION.txt) has them, written before the first full run.
 
 ## The takeaway
 

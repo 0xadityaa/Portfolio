@@ -3,6 +3,7 @@ export const DATA = {
   initials: "AN",
   url: "https://www.0xadityaa.dev",
   repo: "https://github.com/0xadityaa/Portfolio",
+  blogsRepo: "https://github.com/0xadityaa/blogs",
   role: "Full stack engineer",
   location: "Toronto, ON",
   locationLink: "https://www.google.com/maps/place/toronto",
@@ -91,6 +92,10 @@ export const DATA = {
       X: {
         name: "X",
         url: "https://x.com/0xadityaa",
+      },
+      Substack: {
+        name: "Substack",
+        url: "https://substack.com/@0xadityaa",
       },
       RSS: {
         name: "RSS",

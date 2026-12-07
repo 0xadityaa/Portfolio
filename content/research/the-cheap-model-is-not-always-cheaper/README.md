@@ -16,7 +16,7 @@ The artifact behind my post `content/blog/the-cheap-model-is-not-always-cheaper.
 Python 3.12.8 (what it ran on; any Python 3.8+ should do) and `xmllint` (ships with macOS; `apt install libxml2-utils` on Debian). The scripts use only the standard library, so there is nothing to install and no virtualenv.
 
 ```bash
-git clone https://github.com/0xadityaa/Portfolio.git
+git clone https://github.com/0xadityaa/blogs.git
 cd Portfolio/content/research/the-cheap-model-is-not-always-cheaper
 python3 --version
 ```

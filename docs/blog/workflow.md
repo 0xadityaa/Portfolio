@@ -47,7 +47,7 @@ The `Publish` action writes that time into `publishedAt`, removes `draft`, merge
 
 ## 5. Publish
 
-Nothing to do. Pages re-render every 10 minutes, so the post appears on the blog, in `/rss.xml`, in `/llms.txt`, and at `<url>.md` within 10 minutes of its `publishedAt`.
+Nothing to do. Pages re-render every 10 minutes, so the post appears on the blog, in `/rss.xml`, in `/llms.txt`, and at `<url>.md` within 10 minutes of its `publishedAt`. Because `0xadityaa/Portfolio` is private, pushing to `main` also triggers `.github/workflows/sync-blogs.yml` to mirror non-draft posts, research artifacts (excluding internal `social.md`), and `public/images/blog/` assets into the public `0xadityaa/blogs` repository.
 
 To change the time after merging, edit `publishedAt` in a new pull request. To pull a live post, set `draft: true`.
 

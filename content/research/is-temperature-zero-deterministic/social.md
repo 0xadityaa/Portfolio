@@ -16,7 +16,7 @@ Do not assert exact string equality on LLM output in tests. Run your prompts alo
 
 ## Link reply
 Sydney 100 times at temperature 0, and the full bf16 and fp32 batching result: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-temperature-zero-deterministic
+Code and data: https://github.com/0xadityaa/blogs/tree/main/content/research/is-temperature-zero-deterministic
 
 ## Long post (for when X Premium is active)
 Temperature 0 is not deterministic once your prompt shares a batch.

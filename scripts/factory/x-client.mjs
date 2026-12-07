@@ -79,6 +79,8 @@ export async function enrichWithFxTwitter(handle, tweetId) {
       url: t.url || `https://x.com/${clean}/status/${tweetId}`,
       author: t.author?.screen_name || clean,
       followers: Number(t.author?.followers ?? 0),
+      author_verified: Boolean(t.author?.verification?.verified),
+      verification_type: t.author?.verification?.type || null,
       text,
       created_at: t.created_at || "",
       views: Number(t.views ?? 0),

@@ -33,8 +33,10 @@ const contact = () => {
   const social = DATA.contact.social;
   return `- Email: ${DATA.contact.email}
 - GitHub: ${social.GitHub.url}
+- Articles & benchmark artifacts: ${DATA.blogsRepo}
 - LinkedIn: ${social.LinkedIn.url}
 - X: ${social.X.url}
+- Substack: ${social.Substack.url}
 - RSS: ${abs("/rss.xml")}`;
 };
 
@@ -127,10 +129,13 @@ async function blogPost(slug: string) {
 - Published: ${formatDate(publishedAt)}
 - Reading time: ${readingTime} min
 ${tags?.length ? `- Tags: ${tags.join(", ")}\n` : ""}- Canonical URL: ${abs(`/blog/${slug}`)}
+- Source & artifacts: ${DATA.blogsRepo}/blob/main/content/blog/${slug}.md
 
 > ${summary}
 
 ${absolutize(post.markdown)}
+
+Subscribe: [Substack](${DATA.contact.social.Substack.url}) | [RSS](${abs("/rss.xml")})
 ${footer}`;
 }
 

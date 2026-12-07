@@ -22,7 +22,7 @@ A semantic cache in front of an LLM saves tokens and latency, and this is the fa
 
 The "narrow cone" of embedding space, where even unrelated text scores high, is real but mostly a distraction here. Read that 28% as a worst case, not a production rate: QQP's non-duplicate pairs are mostly related questions, so almost every close neighbour is a near miss, and a real cache also sees plenty of easy misses.
 
-I measured it on 5,000 Quora question pairs with three small embedding models. The numbers are below, and every script and output is in [the artifact folder](https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-your-semantic-cache-lying). The provider-side kind that reuses an identical prompt prefix is a separate story in [Does Prompt Caching Always Save?](/blog/prompt-caching-rewards-boring-prompts). This post is about the kind that decides two different strings mean the same thing.
+I measured it on 5,000 Quora question pairs with three small embedding models. The numbers are below, and every script and output is in [the artifact folder](https://github.com/0xadityaa/blogs/tree/main/content/research/is-your-semantic-cache-lying). The provider-side kind that reuses an identical prompt prefix is a separate story in [Does Prompt Caching Always Save?](/blog/prompt-caching-rewards-boring-prompts). This post is about the kind that decides two different strings mean the same thing.
 
 ## The short version
 
@@ -53,7 +53,7 @@ Yes. Embedding models do not spread text evenly over the sphere. [Ethayarajh (20
 
 I took a seeded sample of 5,000 pairs from the validation split of Quora Question Pairs (QQP, part of [GLUE](https://arxiv.org/abs/1804.07461); 37.0% of the sample is labelled duplicate), then paired each question 1 with the question 2 of a different pair. I embedded them with [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) and [e5-small-v2](https://huggingface.co/intfloat/e5-small-v2) (with its required `query: ` prefix).
 
-![Range of cosine similarity for random unrelated question pairs: MiniLM from about -0.11 to 0.31, bge-small from 0.23 to 0.57, e5-small from 0.70 to 0.86, with a line at 0.80 that only e5-small straddles.](/images/blog/embedding-cone-random-pairs.svg "5,000 random Quora question pairs, middle 98% (1st to 99th percentile) and the mean. Values from [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-your-semantic-cache-lying/output.txt).")
+![Range of cosine similarity for random unrelated question pairs: MiniLM from about -0.11 to 0.31, bge-small from 0.23 to 0.57, e5-small from 0.70 to 0.86, with a line at 0.80 that only e5-small straddles.](/images/blog/embedding-cone-random-pairs.svg "5,000 random Quora question pairs, middle 98% (1st to 99th percentile) and the mean. Values from [`output.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-your-semantic-cache-lying/output.txt).")
 
 The same kind of pair is "0.77 similar" on one model and "0.05 similar" on another, so a threshold copied from a blog post, including this one, belongs to one model. On e5-small, 99% of unrelated pairs score at least 0.70 and 69% score at least 0.75, so the 0.80 default people reach for would hit 14% of pairs about nothing in common. On MiniLM and bge-small only one random pair in 5,000 reached 0.80. The maximum was about 0.9, probably a question QQP repeats, which I did not check.
 
@@ -70,7 +70,7 @@ From questions that share almost every word. Four pairs QQP labels as not duplic
 
 An embedding model is trained to put paraphrases close together, and the detail that flips the answer (a county, a university, a gestation week, a language) is a tiny part of the vector. A higher threshold cannot separate these pairs from real duplicates, because they score the same.
 
-![Horizontal bars of hits as a share of all pairs for a MiniLM cache at thresholds 0.70 to 0.95, each split into right and wrong answers; at 0.85 the cache hits 32 percent and 28 percent of hits are wrong, and at 0.95 it hits 9 percent with 14 percent wrong.](/images/blog/semantic-cache-false-hits.svg "MiniLM-L6 on 5,000 QQP validation pairs, a hard case because most non-duplicates are related questions. Seed 20261127. Full sweep for all three models in [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-your-semantic-cache-lying/output.txt) and [`results.json`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-your-semantic-cache-lying/results.json).")
+![Horizontal bars of hits as a share of all pairs for a MiniLM cache at thresholds 0.70 to 0.95, each split into right and wrong answers; at 0.85 the cache hits 32 percent and 28 percent of hits are wrong, and at 0.95 it hits 9 percent with 14 percent wrong.](/images/blog/semantic-cache-false-hits.svg "MiniLM-L6 on 5,000 QQP validation pairs, a hard case because most non-duplicates are related questions. Seed 20261127. Full sweep for all three models in [`output.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-your-semantic-cache-lying/output.txt) and [`results.json`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-your-semantic-cache-lying/results.json).")
 
 The wrong share shrinks slowly as the threshold rises, and the hits disappear faster. Each cell is the hit rate over all 5,000 pairs, then the share of those hits that were wrong:
 
@@ -111,7 +111,7 @@ I did not test these, so they are next experiments. First, calibrate the thresho
 
 **Three small models, short questions.** Larger embedding models, long prompts and other languages may separate paraphrases from near misses better. I did not test them, and I left out the vector index and storage.
 
-**Two of my expectations were off.** I guessed 5 to 15% wrong hits at 0.85 to 0.90 and measured 21 to 55%, and I guessed 5 to 15 ms per query and measured 33 to 84. My cone guesses were close (bge-small came in a little under my range, at 0.38). [`EXPECTATION.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-your-semantic-cache-lying/EXPECTATION.txt) has them, written before the run.
+**Two of my expectations were off.** I guessed 5 to 15% wrong hits at 0.85 to 0.90 and measured 21 to 55%, and I guessed 5 to 15 ms per query and measured 33 to 84. My cone guesses were close (bge-small came in a little under my range, at 0.38). [`EXPECTATION.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/is-your-semantic-cache-lying/EXPECTATION.txt) has them, written before the run.
 
 ## The takeaway
 

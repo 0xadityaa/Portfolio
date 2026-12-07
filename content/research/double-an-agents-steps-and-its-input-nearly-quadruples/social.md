@@ -15,7 +15,7 @@ Compacting every 25 steps cost $1.21 with caching on, the cheapest of the five. 
 Turn caching on first and check your usage fields for cache reads. If you clear, clear in big batches. Caching is the money tool, and clearing and compaction are window and quality tools.
 
 ## Link reply
-All five strategies, priced at 10 to 100 steps, with the monthly bill at three volumes: <BLOG_URL> and the model at https://github.com/0xadityaa/Portfolio/tree/main/content/research/double-an-agents-steps-and-its-input-nearly-quadruples
+All five strategies, priced at 10 to 100 steps, with the monthly bill at three volumes: <BLOG_URL> and the model at https://github.com/0xadityaa/blogs/tree/main/content/research/double-an-agents-steps-and-its-input-nearly-quadruples
 
 ## Long post (for when X Premium is active)
 Double your agent's steps and its input tokens nearly quadruple. I priced a 100-step agent loop on Sonnet 5.5 in a cost model to see which fix bends the curve.

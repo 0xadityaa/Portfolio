@@ -20,7 +20,7 @@ devto_url: >-
 
 Retries, checkpoints and idempotency keys are the fixes, and the short version below has the numbers: two retries lifted a 20-step run from 35.5% to 99.8%, and checkpoints every 5 steps finished 100.0% of transient runs.
 
-Back in [Do You Really Need Agents?](/blog/do-you-really-need-agents), I admitted I hadn't put hard numbers on error rates. This is the partial sequel, on reliability only. I wrote a [seeded simulation](https://github.com/0xadityaa/Portfolio/blob/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14/simulate.py) of a multi-step task and tested five ways to survive failures. It is a simulation, not a live benchmark of a real LLM.
+Back in [Do You Really Need Agents?](/blog/do-you-really-need-agents), I admitted I hadn't put hard numbers on error rates. This is the partial sequel, on reliability only. I wrote a [seeded simulation](https://github.com/0xadityaa/blogs/blob/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14/simulate.py) of a multi-step task and tested five ways to survive failures. It is a simulation, not a live benchmark of a real LLM.
 
 **Per-step reliability compounds, so long agent loops fail far more often than your gut predicts. Retries only rescue you when failures are temporary and safe to repeat. Once they are, checkpoints and shorter loops buy back far more reliability than rewriting your system prompt.**
 
@@ -37,7 +37,7 @@ Because every single step has to succeed, so the probabilities multiply instead 
 
 Want a quick mental formula? Any agent hits the 50% coin-flip mark after $$\frac{\ln 0.5}{\ln p}$$ steps. Plug in the numbers: 6.6 steps at 90%, 13.5 steps at 95%, and 69 steps at 99%. Even a 99% agent is down to two-in-three odds by step 40.
 
-![Chance every step succeeds against number of steps for 90, 95 and 99 percent per step; the 95 percent curve is 49 percent at step 14](/images/blog/success-vs-steps-compounding.svg "Closed form, 0.95 to the power n, no retries. Values from [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14/output.txt).")
+![Chance every step succeeds against number of steps for 90, 95 and 99 percent per step; the 95 percent curve is 49 percent at step 14](/images/blog/success-vs-steps-compounding.svg "Closed form, 0.95 to the power n, no retries. Values from [`output.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14/output.txt).")
 
 Without checkpoints, your odds shrink with every step.
 
@@ -45,13 +45,13 @@ Researchers hit the same wall on real benchmarks. [τ-bench](https://arxiv.org/a
 
 ## How I set up the simulation
 
-I modeled a task as $$n$$ sequential steps, where each model call succeeds with probability $$p$$. I ran 20,000 simulated tasks for 5, 10, 20, and 40 steps at $$p = 0.90$$, `0.95`, and `0.99`, using a fixed random seed. As a sanity check, at 95% over 20 steps with no retries, my simulation finished 35.5% of runs, right on top of the theoretical $$0.95^{20} = 35.8\%$$. The script is [`simulate.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14/simulate.py), the raw output and full grid are in [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14/output.txt), and the write-up is the [README](https://github.com/0xadityaa/Portfolio/blob/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14/README.md).
+I modeled a task as $$n$$ sequential steps, where each model call succeeds with probability $$p$$. I ran 20,000 simulated tasks for 5, 10, 20, and 40 steps at $$p = 0.90$$, `0.95`, and `0.99`, using a fixed random seed. As a sanity check, at 95% over 20 steps with no retries, my simulation finished 35.5% of runs, right on top of the theoretical $$0.95^{20} = 35.8\%$$. The script is [`simulate.py`](https://github.com/0xadityaa/blogs/blob/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14/simulate.py), the raw output and full grid are in [`output.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14/output.txt), and the write-up is the [README](https://github.com/0xadityaa/blogs/blob/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14/README.md).
 
 I tested five recovery strategies: no retries, retry twice on transient errors, retry twice when half the errors are persistent, checkpoint every 5 steps and resume, and retrying non-idempotent steps. Checkpoint and restart strategies were capped at `3n` total model calls so they couldn't loop forever.
 
 ## Do simple retries fix the problem?
 
-Only if the failure is the kind that disappears when you try again (a flaky network call, a brief rate limit, a random formatting hiccup). One slice of [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14/output.txt), at 95% per step across 20 steps:
+Only if the failure is the kind that disappears when you try again (a flaky network call, a brief rate limit, a random formatting hiccup). One slice of [`output.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14/output.txt), at 95% per step across 20 steps:
 
 | Strategy | Success | Model calls per completed task |
 | --- | --- | --- |
@@ -71,7 +71,7 @@ At 90% per step over 40 steps the split is wide: 1.5% with no retries, 95.8% wit
 
 Saving state every 5 steps, a 20-step run at 95% per step finished 100.0% of transient runs with 23.4 calls per success. Restarting from step 1 finished 88.8% and burned 37.4 calls. At 40 steps, checkpoints still held 100.0% against 57.8% for full restarts. If you trip on step 18 and saved at step 15, you redo three steps instead of eighteen.
 
-![Twenty steps with no checkpoints finish 35.5 percent of the time; with a checkpoint every 5 steps, four short hops, 100.0 percent](/images/blog/checkpoint-hops.svg "With checkpoints, one 20-step tightrope becomes four short hops. Simulated at 95% per step, transient failures, from [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14/output.txt).")
+![Twenty steps with no checkpoints finish 35.5 percent of the time; with a checkpoint every 5 steps, four short hops, 100.0 percent](/images/blog/checkpoint-hops.svg "With checkpoints, one 20-step tightrope becomes four short hops. Simulated at 95% per step, transient failures, from [`output.txt`](https://github.com/0xadityaa/blogs/blob/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14/output.txt).")
 
 Of course, that 100.0% assumes transient errors. Put a checkpoint in front of a broken tool and it replays the same failure. Checkpoints make recovery cheap. They don't repair a persistent bug.
 

@@ -13,7 +13,9 @@
     "posts:check": "node scripts/check-posts.mjs",
     "social:check": "node scripts/check-social.mjs",
     "crosspost": "node scripts/crosspost.mjs",
-    "posts:schedule": "node scripts/schedule-post.mjs"
+    "posts:schedule": "node scripts/schedule-post.mjs",
+    "blogs:sync": "node scripts/sync-public-blogs.mjs",
+    "substack:pack": "node scripts/factory/export-substack-pack.mjs"
   },
   "dependencies": {
     "@radix-ui/react-separator": "^1.1.0",

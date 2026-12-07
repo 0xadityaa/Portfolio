@@ -16,7 +16,7 @@ What runs short is reading. A reviewer reads a diff at the speed of a person, wh
 
 ## Link reply
 The arithmetic, the coal chart, the GitHub and DORA numbers with their caveats, and where my argument fails: <BLOG_URL>
-Research note: https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-cheap-code-actually-cheap.md
+Research note: https://github.com/0xadityaa/blogs/blob/main/content/research/is-cheap-code-actually-cheap.md
 
 ## Long post (for when X Premium is active)
 Cheap code is only cheap to write. Owning it is not cheap, and the cheaper the first gets, the more of the second you end up holding.

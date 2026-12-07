@@ -83,6 +83,9 @@ for (const post of loadPosts()) {
   if (data.updated && Number.isNaN(new Date(String(data.updated)).getTime())) {
     fail(`updated "${data.updated}" is not a date`);
   }
+  if (/github\.com\/0xadityaa\/Portfolio\/(?:blob|tree)\//i.test(content)) {
+    fail("links to private 0xadityaa/Portfolio instead of public 0xadityaa/blogs");
+  }
 }
 
 if (problems.length > 0) {

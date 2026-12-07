@@ -20,8 +20,8 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { parseJsonBlock, runCliJson } from "./cli-llm.mjs";
 import { listDrafts } from "./typefully-client.mjs";
 import { createXClient, enrichWithFxTwitter, getUserSafe } from "./x-client.mjs";
 
@@ -794,20 +794,6 @@ function applyWatchlistChanges({ proposal, vip, ledger, bookmarkSignals, day }) 
 
 // ---------- LLM ----------
 
-function runCliPrompt(prompt) {
-  return execFileSync("claude", ["-p", prompt], { encoding: "utf8", maxBuffer: 4 * 1024 * 1024, timeout: 240_000 });
-}
-
-function parseJsonBlock(raw) {
-  const s = String(raw);
-  const fenced = s.match(/```(?:json)?\s*([\s\S]*?)```/);
-  const body = fenced ? fenced[1] : s;
-  const a = body.indexOf("{");
-  const b = body.lastIndexOf("}");
-  if (a < 0 || b <= a) throw new Error("no JSON object in model output");
-  return JSON.parse(body.slice(a, b + 1));
-}
-
 function buildReviewPrompt({ day, tomorrow, stats, records, weights, vip, lastReviews, cal, liveSlugs, ceilings, todaysPlan, bookmarkSignals }) {
   const compactRecords = records.map((r) => ({
     kind: r.kind, source: r.source, piece: r.piece, format: r.format, hook_style: r.hook_style, topic: r.topic,
@@ -873,8 +859,10 @@ JSON schema:
 async function askReview(promptArgs) {
   const stub = process.env.REVIEW_STUB_LLM;
   if (stub === "fail") throw new Error("LLM stubbed to fail (REVIEW_STUB_LLM=fail)");
-  const raw = stub === "junk" ? "I could not produce JSON, sorry." : runCliPrompt(buildReviewPrompt(promptArgs));
-  const parsed = parseJsonBlock(raw);
+  const parsed =
+    stub === "junk"
+      ? parseJsonBlock("I could not produce JSON, sorry.")
+      : runCliJson("claude", buildReviewPrompt(promptArgs), { timeoutMs: 240_000 });
   if (!parsed || typeof parsed !== "object" || !parsed.plan) throw new Error("review JSON missing plan");
   return parsed;
 }

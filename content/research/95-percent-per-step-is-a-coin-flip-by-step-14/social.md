@@ -16,7 +16,7 @@ If your agent sends emails or charges cards, blind retries fire the action twice
 
 ## Link reply
 The simulation of five recovery strategies and where it stops matching real agents: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14
+Code and data: https://github.com/0xadityaa/blogs/tree/main/content/research/95-percent-per-step-is-a-coin-flip-by-step-14
 
 ## Long post (for when X Premium is active)
 A 95% reliable agent fails about half of its 14-step runs, and prompt tuning is the expensive way to fix it.

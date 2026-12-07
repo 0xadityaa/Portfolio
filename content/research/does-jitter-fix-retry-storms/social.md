@@ -13,7 +13,7 @@ At a sustained 1.5x overload, retry-at-once, plain backoff, 25% jitter and full 
 What cut the waste was a shared client-side token bucket at 0.9 of the limit (1.4 calls per success), then shedding any call that would wait over 30 s: 1.0 calls per success, p99 down from 118.8 s to 39.0 s, and 33.8% of requests refused.
 
 ## Link reply
-The simulator, the three scenarios and every assumed parameter: <BLOG_URL> and https://github.com/0xadityaa/Portfolio/tree/main/content/research/does-jitter-fix-retry-storms
+The simulator, the three scenarios and every assumed parameter: <BLOG_URL> and https://github.com/0xadityaa/blogs/tree/main/content/research/does-jitter-fix-retry-storms
 
 ## Long post (for when X Premium is active)
 Your retry jitter fixes a thundering herd and does nothing for sustained overload. In a simulation, 2,400 clients that wake up at once against a 1,000 requests a minute limit got 5.7% answered with plain backoff and 50.9% with full jitter.

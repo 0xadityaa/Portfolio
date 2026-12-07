@@ -93,8 +93,8 @@ export default function RootLayout({
               <Link href="/llms.txt" prefetch={false} className="transition-colors hover:text-foreground">
                 llms.txt
               </Link>
-              <a href={DATA.repo} className="transition-colors hover:text-foreground">
-                Source
+              <a href={DATA.blogsRepo} className="transition-colors hover:text-foreground">
+                Articles
               </a>
             </nav>
           </footer>

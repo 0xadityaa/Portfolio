@@ -63,7 +63,7 @@ After scoring the notes, my code has to pack the best ones into a fixed token bu
 
 That isn't knapsack packing. That's just top-k with a ceiling. Token size never entered the math, so one bloated 2,000-token note scoring 0.90 would shove out twenty crisp 100-token notes scoring 0.85. Same budget, one note instead of twenty.
 
-![Two bars with the same token budget: sorting by raw score fills it with one 2,000-token note scoring 0.90; packing by value per token fills it with twenty 100-token notes scoring 0.85](/images/blog/top-k-vs-value-per-token.svg "Illustrative, using the example above. See the [research note](https://github.com/0xadityaa/Portfolio/blob/main/content/research/five-percent-a-day-sounds-gentle.md).")
+![Two bars with the same token budget: sorting by raw score fills it with one 2,000-token note scoring 0.90; packing by value per token fills it with twenty 100-token notes scoring 0.85](/images/blog/top-k-vs-value-per-token.svg "Illustrative, using the example above. See the [research note](https://github.com/0xadityaa/blogs/blob/main/content/research/five-percent-a-day-sounds-gentle.md).")
 
 ## Why did my benchmark miss all of this?
 
@@ -91,7 +91,7 @@ function recencyMultiplier(tier: Tier, days: number): number {
 
 The difference across a full year:
 
-![Score multiplier against note age over 365 days: 0.95 to the power of days is half gone by day 13.5 and near zero by six months; the 180-day half-life with a 0.35 floor keeps 68 percent at day 180 and 51 percent at a year](/images/blog/decay-curves.svg "Before is 0.95 to the power of days. After is the 180-day half-life with a 0.35 floor, normal tier. Sources in the [research note](https://github.com/0xadityaa/Portfolio/blob/main/content/research/five-percent-a-day-sounds-gentle.md).")
+![Score multiplier against note age over 365 days: 0.95 to the power of days is half gone by day 13.5 and near zero by six months; the 180-day half-life with a 0.35 floor keeps 68 percent at day 180 and 51 percent at a year](/images/blog/decay-curves.svg "Before is 0.95 to the power of days. After is the 180-day half-life with a 0.35 floor, normal tier. Sources in the [research note](https://github.com/0xadityaa/blogs/blob/main/content/research/five-percent-a-day-sounds-gentle.md).")
 
 The numbers side by side:
 

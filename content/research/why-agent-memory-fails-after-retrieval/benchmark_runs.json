@@ -1,0 +1,96 @@
+{
+  "generated_from": [
+    "locomo-sonnet-agent (400 LoCoMo questions, live HTTP API, Sonnet answerer + Haiku judge)",
+    "engine-2026-09-27 (offline harness, Llama-3.3-70B answerer + judge, strict rubric, LoCoMo n=1536 & LongMemEval knowledge-update n=78)"
+  ],
+  "sonnet_400_live_temporal": {
+    "n": 400,
+    "any_evidence_retrieval_pct": 72.0,
+    "mean_payload_tokens": 473,
+    "paired_fixed": 78,
+    "paired_broken": 9,
+    "nodates": {
+      "total": { "ok": 237, "n": 400 },
+      "categories": {
+        "multi_hop": { "ok": 36, "n": 78 },
+        "temporal": { "ok": 27, "n": 99 },
+        "open_domain": { "ok": 13, "n": 23 },
+        "single_hop": { "ok": 161, "n": 200 }
+      }
+    },
+    "dated_with_rule": {
+      "total": { "ok": 306, "n": 400 },
+      "categories": {
+        "multi_hop": { "ok": 36, "n": 78 },
+        "temporal": { "ok": 88, "n": 99 },
+        "open_domain": { "ok": 16, "n": 23 },
+        "single_hop": { "ok": 166, "n": 200 }
+      }
+    }
+  },
+  "llama70b_temporal_controls": {
+    "locomo_400_ablation": {
+      "n": 400,
+      "temporal_n": 84,
+      "recall_pct": 75.3,
+      "tok_per_q": 444,
+      "undated": { "total_ok": 310, "temporal_ok": 54 },
+      "dated_no_header_rule": { "total_ok": 306, "temporal_ok": 54 },
+      "dated_with_header_rule": { "total_ok": 312, "temporal_ok": 60 }
+    },
+    "locomo_321_full_temporal": {
+      "n": 321,
+      "tok_per_q": 443,
+      "baseline_ok": 213,
+      "dated_ok": 249,
+      "paired_fixed": 54,
+      "paired_broken": 18
+    }
+  },
+  "knowledge_update_e2e": {
+    "n": 78,
+    "undated": { "ok": 55, "n": 78, "supersessions_per_q": 2.0 },
+    "dated_in_order": { "ok": 62, "n": 78, "supersessions_per_q": 2.0 },
+    "dated_newest_first": { "ok": 61, "n": 78, "supersessions_per_q": 1.03 },
+    "paired_undated_to_dated": { "fixed": 7, "broken": 0 },
+    "paired_inorder_to_reversed": { "fixed": 0, "broken": 1 },
+    "failed_recency_header_control_n72": {
+      "n": 72,
+      "baseline_ok": 52,
+      "recency_rule_ok": 50
+    }
+  },
+  "false_supersession_guards": {
+    "write_time_cosine_092_locomo": {
+      "before": { "retired_total": 312, "evidence_retired": 62 },
+      "after_shared_word_05": { "retired_total": 94, "evidence_retired": 3 }
+    },
+    "read_time_numeric_overwrite_locomo_1536": {
+      "before": { "removed_total": 646, "evidence_removed": 85, "questions_hurt": 79, "questions_total": 1536 },
+      "after_shared_word": { "removed_total": 135, "evidence_removed": 5, "questions_hurt": 5, "questions_total": 1536 }
+    }
+  },
+  "multihop_coverage_cat1": {
+    "n": 78,
+    "sweeps": [
+      { "config": "limit=10 (baseline)", "full_evidence_ok": 20, "mean_tokens": 481 },
+      { "config": "limit=15", "full_evidence_ok": 20, "mean_tokens": 656 },
+      { "config": "limit=20", "full_evidence_ok": 22, "mean_tokens": 816 },
+      { "config": "limit=30", "full_evidence_ok": 23, "mean_tokens": 1088 },
+      { "config": "limit=10 + rewriteQuery", "full_evidence_ok": 18, "mean_tokens": 479 },
+      { "config": "limit=10 + decompose", "full_evidence_ok": 21, "mean_tokens": 483 }
+    ]
+  },
+  "full_corpus_depth_vs_cost": {
+    "n": 1536,
+    "sonnet_5_5_input_usd_per_1m": 2.0,
+    "sonnet_pricing_checked": "2026-11-14",
+    "arms": [
+      { "label": "limit=10 (packed)", "tok_per_q": 540, "recall_pct": 78.2, "qa_pct": 79.4, "multihop_pct": 65.6, "temporal_pct": 77.6 },
+      { "label": "limit=20 (shipped)", "tok_per_q": 914, "recall_pct": 82.7, "qa_pct": 82.9, "multihop_pct": 72.0, "temporal_pct": 80.7 },
+      { "label": "limit=40", "tok_per_q": 1392, "recall_pct": 85.7, "qa_pct": 83.8, "multihop_pct": 74.8, "temporal_pct": 81.0 },
+      { "label": "Full conversation paste", "tok_per_q": 18853, "recall_pct": 99.7, "qa_pct": null, "multihop_pct": null, "temporal_pct": null }
+    ],
+    "monthly_query_volumes": [1000, 50000, 1000000]
+  }
+}

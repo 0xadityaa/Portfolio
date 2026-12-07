@@ -15,7 +15,7 @@ Softer metrics fail fewer right answers and pass more wrong ones. Token F1 at 0.
 No threshold got under 10% on both. Pick the metric by the failure you can least afford, then read 50 of its disagreements.
 
 ## Link reply
-The full comparison, the 100 hand-written wrong answers and the threshold sweep: <BLOG_URL> and the code at https://github.com/0xadityaa/Portfolio/tree/main/content/research/exact-match-would-fail-the-humans-too
+The full comparison, the 100 hand-written wrong answers and the threshold sweep: <BLOG_URL> and the code at https://github.com/0xadityaa/blogs/tree/main/content/research/exact-match-would-fail-the-humans-too
 
 ## Long post (for when X Premium is active)
 Exact match marks 18% of correct human answers wrong, so if your eval grades against a reference string, part of your accuracy gap is the metric. I scored 34,723 SQuAD human answers against each other.

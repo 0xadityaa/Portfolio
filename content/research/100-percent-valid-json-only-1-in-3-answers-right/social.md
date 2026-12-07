@@ -13,7 +13,7 @@ The weak field was priority. The model said "high" for 114 to 120 of 120 message
 Report two numbers: valid and right. For every enum field, compare accuracy with the best constant guess before you trust it. That is one line of arithmetic, and it flags priority without running a model.
 
 ## Link reply
-The full write-up with the four-setup table and what three examples cost in tokens: <BLOG_URL> and the code and every raw reply: https://github.com/0xadityaa/Portfolio/tree/main/content/research/100-percent-valid-json-only-1-in-3-answers-right
+The full write-up with the four-setup table and what three examples cost in tokens: <BLOG_URL> and the code and every raw reply: https://github.com/0xadityaa/blogs/tree/main/content/research/100-percent-valid-json-only-1-in-3-answers-right
 
 ## Long post (for when X Premium is active)
 Constrained decoding on a 0.5B model: 120 customer messages in, 120 valid JSON objects out, and only 35 with all five fields right.
