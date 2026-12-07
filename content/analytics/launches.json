@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "launches": {
+    "is-your-llm-judge-guessing": {
+      "publishedAt": "2026-12-14T14:00:00Z",
+      "pieces": {
+        "followup-2": {
+          "draftId": 12464652,
+          "scheduledAt": "2026-12-29T00:00:00.000Z"
+        },
+        "followup-1": {
+          "draftId": 12464651,
+          "scheduledAt": "2026-12-22T00:00:00.000Z"
+        },
+        "long": {
+          "draftId": 12464650,
+          "scheduledAt": "2026-12-16T14:30:00.000Z"
+        },
+        "thread": {
+          "draftId": 12464649,
+          "scheduledAt": "2026-12-14T22:00:00.000Z"
+        },
+        "article": {
+          "draftId": 12464648,
+          "scheduledAt": "2026-12-14T17:00:00.000Z"
+        }
+      },
+      "skipped": {}
+    },
+    "exact-match-would-fail-the-humans-too": {
+      "publishedAt": "2026-12-11T14:00:00Z",
+      "pieces": {
+        "followup-2": {
+          "draftId": 12464646,
+          "scheduledAt": "2026-12-26T00:00:00.000Z"
+        },
+        "followup-1": {
+          "draftId": 12464645,
+          "scheduledAt": "2026-12-19T00:00:00.000Z"
+        },
+        "long": {
+          "draftId": 12464643,
+          "scheduledAt": "2026-12-13T14:30:00.000Z"
+        },
+        "thread": {
+          "draftId": 12464642,
+          "scheduledAt": "2026-12-11T22:00:00.000Z"
+        },
+        "article": {
+          "draftId": 12464641,
+          "scheduledAt": "2026-12-11T17:00:00.000Z"
+        }
+      },
+      "skipped": {}
+    },
+    "is-temperature-zero-deterministic": {
+      "publishedAt": "2026-12-09T14:00:00Z",
+      "pieces": {
+        "followup-2": {
+          "draftId": 12464639,
+          "scheduledAt": "2026-12-24T00:00:00.000Z"
+        },
+        "followup-1": {
+          "draftId": 12464638,
+          "scheduledAt": "2026-12-17T00:00:00.000Z"
+        },
+        "long": {
+          "draftId": 12464637,
+          "scheduledAt": "2026-12-11T14:30:00.000Z"
+        },
+        "thread": {
+          "draftId": 12464636,
+          "scheduledAt": "2026-12-09T22:00:00.000Z"
+        },
+        "article": {
+          "draftId": 12464634,
+          "scheduledAt": "2026-12-09T17:00:00.000Z"
+        }
+      },
+      "skipped": {}
+    }
+  },
+  "updatedAt": "2026-12-07T01:38:49.819Z"
+}

@@ -1,0 +1,18 @@
+{
+  "note": "Live posts relaunched on X by scripts/factory/launch-posts.mjs. date is D0 in Toronto: X Article 12:00, thread 17:00, long post D+2 09:30, follow-ups D+7 and D+14 19:00. New posts launch on their publish day (Mon/Wed/Fri); relaunches take Tue/Thu.",
+  "relaunches": [
+    { "slug": "every-mcp-server-taxes-every-prompt", "date": "2026-12-08" },
+    { "slug": "prompt-caching-rewards-boring-prompts", "date": "2026-12-10" },
+    { "slug": "your-context-window-is-a-memory-bill", "date": "2026-12-15" },
+    { "slug": "your-eval-set-is-too-small-to-tell", "date": "2026-12-17" },
+    { "slug": "why-ai-tools-forget-you", "date": "2026-12-22" },
+    { "slug": "95-percent-per-step-is-a-coin-flip-by-step-14", "date": "2026-12-29" },
+    { "slug": "what-4-bit-quantization-actually-costs", "date": "2027-01-05" },
+    { "slug": "five-percent-a-day-sounds-gentle", "date": "2027-01-07" },
+    { "slug": "going-event-driven-read-the-bill-first", "date": "2027-01-12" },
+    { "slug": "is-cheap-code-actually-cheap", "date": "2027-01-14" },
+    { "slug": "a-folder-that-contains-nothing-is-a-lie", "date": "2027-01-19" },
+    { "slug": "microservices-do-you-really-need-them", "date": "2027-01-21" },
+    { "slug": "building-in-silence-is-not-failure", "date": "2027-01-26" }
+  ]
+}
