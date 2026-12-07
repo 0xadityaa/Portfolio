@@ -1,92 +1,50 @@
-## Thread
+## Card
+Hero pair "120/120 valid JSON" in ink against "35/120 all five fields right" in clay, with the line "same replies, constrained decoding". Reuse the idea of `public/images/blog/valid-json-vs-right-answers.svg`. 1200x675, palette #30302E / #FAF9F5 / #D97757, no title text.
 
-I ran a small model through constrained decoding on 120 customer messages. 120 of 120 valid JSON. 0 parse failures.
-
-Only 29.2% of answers had all five fields right.
-
-Three examples in the prompt got the same 100% valid and 30.8% right. Format is solved. The answers aren't. ↓
-
-[image: /images/blog/valid-json-vs-right-answers.svg]
-
+## Launch thread
+If your extraction dashboard tracks parse errors, it is measuring the wrong thing. I ran 120 customer messages through a small model with constrained decoding: 120 of 120 valid JSON, 0 schema violations, 35 with all five fields right (29.2%).
 ---
-
-Instruction only: all 120 replies came wrapped in a code fence, so json.loads fails on every one.
-
-Strip the fences and 42.5% still break the schema. The model adds a key nobody asked for, like "reason" or "message".
-
+Three examples in the prompt, no mask, also reached 100% valid and 30.8% right. Constrained decoding plus examples: 32.5%. Structure took valid output from 57.5% to 100% in every setup and did not move accuracy off about 1 in 3.
 ---
-
-Priority is where it goes wrong.
-
-The model said "high" for 114 to 120 of 120 messages in every setup. Always guessing "medium" scores 40%. Always "high" scores 30%. Every setup landed at 30% to 33%.
-
-"high" is a legal enum value, so the schema never complains.
-
+Instruction only was worse in a dull way: all 120 replies came wrapped in a code fence, so none parsed. Strip the fences and 57.5% fit the schema. The rest added a key nobody asked for, like reason or message.
 ---
-
-Constraint on its own cost nothing in accuracy: -0.3 points [-1.7, +1.0] against the plain prompt.
-
-Three examples on top of the mask added 3.8 points [+2.3, +5.5], mostly in the refund field. A mask can force true or false to appear. It can't pick which one the customer meant.
-
+The weak field was priority. The model said "high" for 114 to 120 of 120 messages in every setup, and "high" is a legal value. Always answering "medium" would score 40%. The four setups scored 30.0% to 33.3%.
 ---
+Report two numbers: valid and right. For every enum field, compare accuracy with the best constant guess before you trust it. That is one line of arithmetic, and it flags priority without running a model.
 
-Report valid and right as two numbers. For every enum field, compare accuracy with the best constant guess before you trust it.
+## Link reply
+The full write-up with the four-setup table and what three examples cost in tokens: <BLOG_URL> and the code and every raw reply: https://github.com/0xadityaa/Portfolio/tree/main/content/research/100-percent-valid-json-only-1-in-3-answers-right
 
-Full post: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/100-percent-valid-json-only-1-in-3-answers-right
+## Long post (for when X Premium is active)
+Constrained decoding on a 0.5B model: 120 customer messages in, 120 valid JSON objects out, and only 35 with all five fields right.
 
-## Singles
+Zero parse failures, zero schema violations, 29.2% right. I compared four setups on the same messages:
 
-All 120 instruction-only replies came wrapped in a ```json fence. json.loads failed on every one.
+→ instruction only: 0 of 120 raw replies parse (all fenced), 26.7% right
+→ three examples: 120 of 120 valid, 30.8% right, 531 more prompt tokens per request
+→ constrained decoding: 120 of 120 valid, 29.2% right
+→ both: 120 of 120 valid, 32.5% right
 
-Strip the fences and 42.5% still broke the schema, because the model added a key. Parse errors are the cheap half of the problem.
+The weak field was priority. The model said "high" for 114 to 120 of 120 messages, and always answering "medium" would have scored 40%. A schema check can't see this, because every wrong answer is well formed.
 
----
+Caveat: the messages are templated and the model is 0.5B, so a larger model or a written rubric may lift priority. Before you trust any enum field, compare its accuracy with the best constant guess.
 
-100% schema-valid. 31% right on priority (constrained decoding).
+## X Article
+Title: Valid JSON Is Not Right JSON
+Host post: Your extraction dashboard shows zero parse errors. On 120 messages my pipeline had 120 valid objects and 35 right ones.
+The article has the four-setup comparison and the one-line check that catches the gap.
 
-The model answered "high" for 118 of 120 messages, and "high" is a legal enum value. A schema check can't tell a confident wrong answer from a right one.
-
----
-
-Adding the mask on top of three examples: +0.5 points [0.0, 1.2].
-
-Adding the examples on top of the mask: +3.8 [+2.3, +5.5].
-
-The examples carry content. The mask only carries shape.
-
----
-
-Always answering "medium" scores 40% on a three-way priority field.
-
-A 0.5B model with a schema, three examples, or both scored 31% to 33%. Check every enum field against the constant guess before it ships.
-
----
-
-Constrained decoding changed accuracy by -0.3 points [-1.7, +1.0] on my 120-message extraction task.
-
-Quality didn't drop. The wrong answers just arrived in perfect JSON.
-
-## Link post
-
-Valid JSON is not right JSON. I got 100% schema-valid output and 30.8% right priorities from Qwen2.5-0.5B with constrained decoding.
-
-A parse-error dashboard stays green while the answers are wrong. <BLOG_URL>
-
-[image: /images/blog/valid-json-vs-right-answers.svg]
-
-## Question
-
-For LLM extraction in production: do you have a per-field accuracy number against a labelled set, or only the parse-error rate?
+## Follow-ups
+1. (+7 days) The objection was that a bigger model fixes this. Maybe, and I did not test one. What I did measure: a mask and three examples each took valid output to 100%, and none lifted priority above 33.3%, below the 40% of always answering "medium".
+2. (+14 days) The rule I apply to any extraction pipeline: track valid and right as two numbers, and check every enum field against the best constant guess. It is one line of arithmetic.
 
 ## Substack Note
-
 120 messages, 120 valid JSON objects, and only 35 with all five fields right.
 
 I ran Qwen2.5-0.5B-Instruct through constrained decoding on a five-field extraction task. The schema guaranteed the shape: no parse failures, no stray keys, every enum value legal. It could not guarantee the content. The model answered "high" for 118 of 120 messages, so priority scored 30.8% (wrong 69% of the time), below the 40% an always-"medium" guess would get.
 
-Three examples in the prompt got to 100% valid too, without any mask, and added 531 input tokens per request. The mask on top of the examples moved accuracy by half a point.
+Three examples in the prompt reached 100% valid too, without any mask, and added 531 input tokens per request. The mask on top of the examples moved accuracy by half a point.
 
-Instruction alone failed in a boring way: every reply was wrapped in a code fence, and 42.5% still failed the schema after stripping it.
+Instruction alone failed in a boring way: every reply was wrapped in a code fence, and after stripping it only 57.5% fit the schema.
 
 Valid and right are two different numbers. Full write-up, with code and raw output: <BLOG_URL>

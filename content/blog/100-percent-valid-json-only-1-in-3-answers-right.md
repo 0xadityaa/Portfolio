@@ -1,5 +1,6 @@
 ---
 title: 'Is Valid JSON Enough?'
+socialTitle: "Your extraction pipeline can show 0 parse errors while only 29% of answers are right"
 publishedAt: '2026-12-31'
 summary: >-
   Constrained decoding and 3-shot prompts both took a 0.5B model to 100% schema-valid JSON on 120 messages. Neither lifted all-five-fields-right above 33%.
@@ -10,11 +11,11 @@ tags:
 draft: true
 ---
 
-I fed 120 customer messages to a small model and got back 120 valid JSON objects. Only 35 of them had all five fields right.
+I fed 120 customer messages to a small model and got back 120 valid JSON objects. Only 35 of them (29.2%) had all five fields right, meaning every field matched the truth.
 
-That was constrained decoding on [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct): zero parse failures, zero schema violations, and 29.2% of answers with every field matching the truth. "Right" here means all five fields correct. The weak one is `priority`, wrong 69% of the time. So what did the schema buy me?
+That was constrained decoding on [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct), with zero parse failures and zero schema violations. The weak field was `priority`, wrong 69% of the time, and a schema check can't see that, because every wrong answer is a well-formed one. An extraction pipeline judged by its parse-error rate goes green long before the answers are right.
 
-An extraction pipeline judged by its parse-error rate goes green long before the answers are right. I ran four setups over the same 120 invented support messages and five fields with [`run.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/run.py) and scored them with [`analyze.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/analyze.py). Everything is in the [artifact folder](https://github.com/0xadityaa/Portfolio/tree/main/content/research/100-percent-valid-json-only-1-in-3-answers-right), including every raw reply in [`results/`](https://github.com/0xadityaa/Portfolio/tree/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/results).
+I ran four setups over the same 120 invented support messages and five fields with [`run.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/run.py) and scored them with [`analyze.py`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/analyze.py). Everything is in the [artifact folder](https://github.com/0xadityaa/Portfolio/tree/main/content/research/100-percent-valid-json-only-1-in-3-answers-right), including every raw reply in [`results/`](https://github.com/0xadityaa/Portfolio/tree/main/content/research/100-percent-valid-json-only-1-in-3-answers-right/results).
 
 **Structure is cheap and says nothing about accuracy: a logit mask and three examples each took schema-valid output from 57.5% to 100%, and neither moved all-five-fields-right (26.7% to 32.5% across the four setups) off about 1 in 3.**
 
