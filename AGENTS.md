@@ -2,13 +2,13 @@
 
 Aditya Negandhi's personal site and blog, live at https://www.0xadityaa.dev. Next.js App Router on Vercel. `main` is production: every merge deploys.
 
-`0xadityaa/Portfolio` (this repository) is **private** and holds the site source, scheduling scripts, analytics ledger, and autonomous publishing workflows. All published blog posts, research notes, runnable benchmark scripts, and figures are mirrored automatically to the **public** repository `0xadityaa/blogs` (`DATA.blogsRepo`). Content is Markdown in the repo, review happens in pull requests, scheduling and syndication run in GitHub Actions. There is no CMS and no database.
+`0xadityaa/Portfolio` (this repository) is meant to be private, but is **public from 2026-12-07 until January 2027** because the account ran out of private Actions minutes. It holds the site source, scheduling scripts, analytics ledger, and autonomous publishing workflows. All published blog posts, research notes, runnable benchmark scripts, and figures are mirrored automatically to the **public** repository `0xadityaa/blogs` (`DATA.blogsRepo`). Content is Markdown in the repo, review happens in pull requests, scheduling and syndication run in GitHub Actions. There is no CMS and no database.
 
 ## Working here
 
 - Install with `npm install --force` (the React 19 peer ranges need it; Vercel does the same).
 - Before opening a pull request, run `npm run posts:check && npm run social:check && npm run typecheck && npm run build`. CI runs the checks on every PR.
-- Keep all public links to articles, research notes, raw data, and runnable code pointed at `0xadityaa/blogs` (`DATA.blogsRepo`), never private `0xadityaa/Portfolio`. Run `npm run blogs:sync -- --dry-run` (or `--push`) to preview or mirror to `0xadityaa/blogs`; `.github/workflows/sync-blogs.yml` syncs automatically on push to `main`.
+- Keep all public links to articles, research notes, raw data, and runnable code pointed at `0xadityaa/blogs` (`DATA.blogsRepo`), never `0xadityaa/Portfolio`, which goes private again. Run `npm run blogs:sync -- --dry-run` (or `--push`) to preview or mirror to `0xadityaa/blogs`; `.github/workflows/sync-blogs.yml` syncs automatically on push to `main`.
 - Work on a branch and open a pull request. Merging is Aditya's call: a merge is a production deploy. Blog posts are the exception: a post's pull request carries a `Publish: YYYY-MM-DD HH:MM` line (Toronto time) and the `Auto-publish` action merges it within an hour of that time, with no human step. Aditya stops one by labelling the pull request `hold`. A post pull request that touches anything outside the post still needs him.
 - Secrets live in GitHub Actions secrets and Vercel env vars. Refer to them by name only.
 
