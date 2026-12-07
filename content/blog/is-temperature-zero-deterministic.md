@@ -1,5 +1,6 @@
 ---
 title: Is Temperature Zero Deterministic?
+socialTitle: "If your tests assume temperature 0 repeats, bf16 batching changed 75 of 200 outputs"
 publishedAt: '2026-11-27'
 summary: >-
   Greedy repeated itself 20 of 20 times on one machine. Batched in bf16, 75 of 200 prompts changed text (fp32: 0), and T=0.7 scored within 3.3 points of greedy.
@@ -15,7 +16,7 @@ I asked a small model for the capital of Australia at temperature 0, a hundred t
 
 Then I raised the temperature to 0.7 and asked a hundred more. It said Canberra 54 times ([raw output](https://github.com/0xadityaa/Portfolio/blob/main/content/research/is-temperature-zero-deterministic/output-sample.txt)).
 
-So is temperature zero the safe setting? Is it even repeatable? I ran [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) on my Mac's CPU, four threads, to find out.
+Repeatable, though? On its own, yes: twenty greedy runs gave one output. Batched with other prompts in bf16, 75 of 200 outputs changed, and in fp32 none did. I ran [Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) on my Mac's CPU, four threads, to find all of this out.
 
 **Temperature zero makes the final pick deterministic, not the answer: the logits underneath can still move, and the top one isn't always right.** If your evals, regression tests or caches assume `temperature=0` returns identical text, this is the post where that assumption gets checked.
 

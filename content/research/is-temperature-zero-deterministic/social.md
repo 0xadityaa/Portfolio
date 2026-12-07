@@ -1,89 +1,48 @@
-## Thread
+## Card
+Hero "75 / 200" in #D97757 next to "0 / 200" in #FAF9F5 on #30302E, no title text, with the two small captions "bf16, batched" and "fp32, batched". Reuse public/images/blog/greedy-flips-fp32-vs-bf16.svg if it fits.
 
-At temperature 0 in bf16, batching changed the text for 75 of 200 prompts. In fp32, it changed 0 of 200.
+## Launch thread
+If your tests assume temperature 0 gives the same text twice, batching can break them. Same prompts, greedy decoding, bf16: 75 of 200 outputs changed once they ran inside a batch of 8. In fp32, 0 of 200 did.
 
-Same model, same prompts, greedy decoding. The only difference was whether a prompt ran alone or inside a batch of 8. ↓
-
-[image: /images/blog/greedy-flips-fp32-vs-bf16.svg]
+[image: card]
 ---
-Why bf16 flips: it has 8 significant bits, so logits between 16 and 32 move in steps of 0.125.
-
-Of the 75 flips, 43 began at an exact tie between the top two tokens, 30 one step apart, 2 two steps apart. A rounding nudge decides the winner.
+Why bf16 flips: it keeps 8 significant bits, so logits between 16 and 32 move in steps of 0.125. Of the 75 flips, 43 started at an exact tie between the top two tokens, 30 one step apart, 2 two steps apart. A rounding nudge picks the winner.
 ---
-On 50 questions, T=0.7 scored 3.3 points under greedy, and I can't call that a real gap.
-
-greedy 74.0%
-T=0.7 70.7% (difference from greedy: -3.3, interval -8.3 to +1.6, which includes zero)
-T=1.0 64.7%
-T=1.5 38.3%
-
-I predicted T=0.7 would lose 5 to 10 points. It lost 3.3.
+On one machine it is repeatable: 20 greedy runs gave one distinct output on all three prompts. The damage needs a different batch shape, and a hosted API changes yours with its load.
 ---
-Greedy was wrong on 13 of the 50. Sampling at T=0.7 got 16.7% of those right.
-
-Australia: Sydney 100 out of 100 at temperature 0. Canberra 54 out of 100 at T=0.7.
-
-Small model, short factual answers.
+Is temperature 0 at least the more accurate setting? On 50 questions, greedy scored 74.0% and T=0.7 scored 70.7%. The gap has an interval of -8.3 to +1.6, so it could be zero. Greedy was wrong on 13, and sampling got 16.7% of those right.
 ---
-Temperature 0 is low variance, not a contract. Don't assert exact string equality on LLM output, and suspect batching before the model when a temperature-0 eval moves.
+Do not assert exact string equality on LLM output in tests. Run your prompts alone, then inside a batch, and diff the text.
 
-Full post: <BLOG_URL>
+## Link reply
+Sydney 100 times at temperature 0, and the full bf16 and fp32 batching result: <BLOG_URL>
 Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/is-temperature-zero-deterministic
 
-## Singles
+## Long post (for when X Premium is active)
+Temperature 0 is not deterministic once your prompt shares a batch.
 
-Greedy decoding, 200 prompts, alone versus a batch of 8.
+I ran Qwen2.5-0.5B-Instruct on a CPU, 200 prompts, 64 tokens of greedy text each, once alone and once inside a left-padded batch of 8. In fp32, 0 of 200 changed. In bf16, 75 of 200 changed (37.5%).
 
-fp32: 0 changed.
-bf16: 75 changed.
+What I found:
+→ Same prompt, same machine, greedy run 20 times: one distinct output on all three prompts
+→ Identical rows in a batch gave bit-identical logits, so repeatability breaks with padded, mixed batches
+→ In 43 of the 75 flips the top two tokens were exactly tied, and the rest were one or two steps of 0.125 apart
+→ Greedy scored 74.0% on 50 questions and T=0.7 scored 70.7%, a gap with an interval of -8.3 to +1.6
 
-The model, the prompts and the temperature were identical. The batch wasn't.
+Thinking Machines saw the same effect on Qwen3-235B: 80 unique completions from 1,000 samples at temperature 0, and 1,000 identical ones with batch-invariant kernels. I can't say whether padding or batch shape does the damage, and this is one small model on one CPU. To test yours, run your prompt set alone, then inside a batch, and diff the text.
 
----
+## X Article
+Title: Why Temperature 0 Still Changes Your Output
+Host post: If your eval moves between runs with the same prompts and temperature 0, suspect the batch before the model.
+In bf16 it changed 75 of 200 outputs. Here is the mechanism and the ten-line test.
 
-I predicted the same prompt at batch size 1 and batch size 32 would differ by about 1e-5 in fp32 and 1e-1 in bf16.
-
-Measured max difference in the logits: exactly 0, in both. Identical rows don't disturb each other on this CPU. Padded batches of different prompts did, in bf16.
-
----
-
-Greedy said the capital of Australia is Sydney, 100 times out of 100. Temperature 0.7 said Canberra 54 times.
-
-Consistent isn't the same as correct.
-
----
-
-Across 50 questions on a 0.5B model, T=0.2 scored +0.7 points against greedy. T=0.7 scored -3.3, with an interval that includes zero. T=1.0 was -9.3, and T=1.5 lost 35.7 points.
-
-
----
-
-I summed the same 1,000,000 float32 numbers in eight different orders and got six different totals.
-
-A matmul picks its order from the shape of the work. Change the batch shape and the order can change. At temperature 0, a near tie can then pick a different token.
-
-## Link post
-
-Temperature 0 made 75 of 200 outputs change in bf16, just from batching. It made none change in fp32.
-
-I measured both, plus accuracy on 50 questions, and what a bf16 tie looks like in the logits:
-
-<BLOG_URL>
-
-[image: /images/blog/greedy-flip-logit-gap.svg]
-
-## Question
-
-If you run evals or tests at temperature 0, do you assert exact output equality, or do you compare with a tolerance or a judge? What made you pick it?
+## Follow-ups
+1. (+7 days) "My provider uses fp32 or does something smarter." Possible. Thinking Machines got 1,000 identical completions from Qwen3-235B only with batch-invariant kernels. Without them, 1,000 samples at temperature 0 gave 80 unique completions.
+2. (+14 days) The rule: treat temperature=0 as low variance, not a contract. Compare outputs with a tolerance or a judge, or store the response and replay it. In my run, 37.5% of bf16 outputs changed when batched.
 
 ## Substack Note
+I asked a small model for the capital of Australia at temperature 0, a hundred times. It said Sydney a hundred times. At temperature 0.7 it said Canberra 54 times. So I checked whether temperature 0 is at least repeatable.
 
-Out of 200 prompts, 75 produced different text in bf16 when I ran them inside a batch instead of alone. Greedy decoding, temperature 0, same model. In fp32 it was 0 of 200.
+On its own, yes: 20 greedy runs gave one distinct output on all three prompts. Batched with other prompts, it depends on precision. In fp32, 0 of 200 outputs changed. In bf16, 75 of 200 changed, and in 43 of those the top two tokens were exactly tied, so a rounding error picked the winner.
 
-I ran Qwen2.5-0.5B on my Mac's CPU to check whether temperature zero is deterministic. On one machine, with the batch held fixed, it repeated itself 20 of 20 times. Once the batch changed, bf16 flipped 37.5% of outputs. In 43 of the 75 flips the top two tokens were exactly tied, and bf16's step at those logit sizes is 0.125.
-
-Accuracy told a quieter story. Across 50 questions, T=0.7 scored 3.3 points under greedy, with an interval that includes zero, so I can't say either is better. Greedy was wrong on 13.
-
-The full write-up has the code, the raw output and the three figures:
-
-<BLOG_URL>
+If your evals, regression tests or caches assume temperature 0 returns identical text, run your prompts alone, then inside a batch, and diff them. The post has the mechanism, the 50-question accuracy sweep and where it stops applying: <BLOG_URL>
