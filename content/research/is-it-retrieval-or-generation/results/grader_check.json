@@ -1,0 +1,211 @@
+[
+ {
+  "i": 0,
+  "question": "What happens to reactive oxygen species signals since they don't leave the chloroplast?",
+  "gold": [
+   "pass on their signal",
+   "pass on their signal to an unknown second messenger molecule"
+  ],
+  "answer": "probably don't leave the chloroplast, but instead pass on their signal to an",
+  "f1": 0.53
+ },
+ {
+  "i": 5,
+  "question": "What was the proportion of Huguenots to Catholics at their peak?",
+  "gold": [
+   "about one-eighth",
+   "about one-eighth the number"
+  ],
+  "answer": "one-eighth",
+  "f1": 0.67
+ },
+ {
+  "i": 13,
+  "question": "What animals does the Vistula river's ecosystem include?",
+  "gold": [
+   "otter, beaver and hundreds of bird species",
+   "otter, beaver and hundreds of bird species."
+  ],
+  "answer": "otter, beaver, hundreds of bird species",
+  "f1": 0.92
+ },
+ {
+  "i": 21,
+  "question": "How much food does a ctenophora eat in a day?",
+  "gold": [
+   "ten times their own weight"
+  ],
+  "answer": "10 times their own weight",
+  "f1": 0.8
+ },
+ {
+  "i": 53,
+  "question": "What position at ABC did Thomas Murphy stay on for after stepping down as president?",
+  "gold": [
+   "chairman",
+   "chairman and CEO"
+  ],
+  "answer": "chairman and CEO emeritus",
+  "f1": 0.86
+ },
+ {
+  "i": 64,
+  "question": "When was there an attempt to reform the law of the EU?",
+  "gold": [
+   "2004",
+   "Following the Nice Treaty"
+  ],
+  "answer": "Nice Treaty",
+  "f1": 0.8
+ },
+ {
+  "i": 75,
+  "question": "Where was France's Huguenot population largely centered?",
+  "gold": [
+   "about one-eighth",
+   "southern and central parts of France,",
+   "the southern and central parts of France"
+  ],
+  "answer": "south and central parts of France",
+  "f1": 0.83
+ },
+ {
+  "i": 89,
+  "question": "What is reduced by using plastid transformation for gene modification?",
+  "gold": [
+   "environmental risks"
+  ],
+  "answer": "biological risks",
+  "f1": 0.5
+ },
+ {
+  "i": 90,
+  "question": "What type of defense is sometimes used in court by protestors?",
+  "gold": [
+   "competing harms defense",
+   "necessity",
+   "necessity defense"
+  ],
+  "answer": "political defense",
+  "f1": 0.5
+ },
+ {
+  "i": 92,
+  "question": "What collection does the V&A Theatre & Performance galleries hold?",
+  "gold": [
+   "UK's biggest national collection of material about live performance in the UK",
+   "material about live performance",
+   "material about live performance in the UK since Shakespeare's day"
+  ],
+  "answer": "UK's biggest national collection of material about live performance in the UK since Shakespeare's",
+  "f1": 0.92
+ },
+ {
+  "i": 101,
+  "question": "Who brought together the former rivals at the signing ceremony?",
+  "gold": [
+   "Annan and his UN-backed panel and African Union chairman Jakaya Kikwete",
+   "Jakaya Kikwete"
+  ],
+  "answer": "Annan and his UN-backed panel",
+  "f1": 0.62
+ },
+ {
+  "i": 116,
+  "question": "what did Tesla think nitrous acid contributed to? ",
+  "gold": [
+   "damage to the skin",
+   "skin damage"
+  ],
+  "answer": "to skin damage",
+  "f1": 1.0
+ },
+ {
+  "i": 128,
+  "question": "What encoding decision needs to be made in order to determine an exact definition of the formal language?",
+  "gold": [
+   "how graphs are encoded as binary strings"
+  ],
+  "answer": "by deciding how graphs are encoded as binary strings.",
+  "f1": 0.88
+ },
+ {
+  "i": 129,
+  "question": "What would create a conflict between a problem X and problem C within the context of reduction? ",
+  "gold": [
+   "if every problem in C can be reduced to X",
+   "problem in C is harder than X"
+  ],
+  "answer": "no problem in C is harder than X",
+  "f1": 0.93
+ },
+ {
+  "i": 130,
+  "question": "Among whom was Genghis Khan's empire split after his death?",
+  "gold": [
+   "his sons and grandsons",
+   "his sons and grandsons.",
+   "sons and grandsons"
+  ],
+  "answer": "\u00d6gedei Khan and his sons",
+  "f1": 0.67
+ },
+ {
+  "i": 133,
+  "question": "Intractable problems lacking polynomial time solutions necessarily negate the practical efficacy of what type of algorithm?",
+  "gold": [
+   "exponential-time",
+   "exponential-time algorithms"
+  ],
+  "answer": "polynomial-time algorithms",
+  "f1": 0.5
+ },
+ {
+  "i": 163,
+  "question": "When did oil start getting priced in the terms of gold?",
+  "gold": [
+   "In September 1971",
+   "September 1971"
+  ],
+  "answer": "1971",
+  "f1": 0.67
+ },
+ {
+  "i": 165,
+  "question": "In what interval are some of the greatest primes without a distinct form discovered in?",
+  "gold": [
+   "[256kn + 1, 256k(n + 1) \u2212 1]",
+   "[256kn + 1, 256k(n + 1) \u2212 1]."
+  ],
+  "answer": "[256kn + 1, 256k(n +",
+  "f1": 0.67
+ },
+ {
+  "i": 171,
+  "question": "How much Saharan dust is blown and falls upon the Caribbean Sea each year?",
+  "gold": [
+   "43 million tons"
+  ],
+  "answer": "182 million tons",
+  "f1": 0.67
+ },
+ {
+  "i": 179,
+  "question": "How big was the Vertical Assembly Building?",
+  "gold": [
+   "130 million cubic foot",
+   "3.7 million cubic meter"
+  ],
+  "answer": "130 million cubic feet (3.7 million cubic meters)",
+  "f1": 0.5
+ },
+ {
+  "i": 181,
+  "question": "What cataloging system was used by the National Art Library from the 1980s to the 1990s?",
+  "gold": [
+   "MODES"
+  ],
+  "answer": "MODES cataloging system",
+  "f1": 0.5
+ }
+]

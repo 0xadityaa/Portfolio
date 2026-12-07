@@ -1,0 +1,22 @@
+i	verdict	note
+0	right	Gold "pass on their signal"; reader's longer answer says the same.
+5	right	"one-eighth" for "about one-eighth".
+13	right	List without "and".
+21	right	"10 times" for "ten times".
+53	right	"chairman and CEO emeritus" contains the gold "chairman and CEO".
+64	right	"Nice Treaty" for "Following the Nice Treaty".
+75	right	"south and central parts of France".
+89	wrong	"biological risks" for "environmental risks". One shared word passes the F1 rule.
+90	wrong	"political defense" for "competing harms defense" or "necessity".
+92	right	Same phrase with a trailing clause.
+101	right	Matches the first gold answer's first half.
+116	right	"to skin damage".
+128	right	Same phrase.
+129	right	Same clause.
+130	arguable	"Ogedei Khan and his sons" names one son where the gold says "his sons and grandsons".
+133	wrong	"polynomial-time algorithms" for "exponential-time". Opposite meaning, passes on shared words.
+163	right	"1971" for "September 1971".
+165	right	Truncated at the generation limit but matches the gold interval prefix.
+171	wrong	"182 million tons" for "43 million tons". Passes on "million tons".
+179	right	"130 million cubic feet (3.7 million cubic meters)" matches both gold answers.
+181	right	"MODES cataloging system".

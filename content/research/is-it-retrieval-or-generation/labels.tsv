@@ -1,0 +1,76 @@
+i	side	category	note
+1	retrieval	no-anchor	"Who discovered this and where did they come from?" names nothing. Gold chunk (Amazon rainforest) ranked 21st; the top two came from Kenya and Chloroplast.
+43	retrieval	no-anchor	"How long would this coalition last?" Which coalition? Retrieved Islamism and Methodist chunks; gold is in Kenya.
+52	retrieval	no-anchor	"How was it determined how many from each camp would be appointed?" No subject. Retrieved Methodist and Genghis Khan chunks.
+61	retrieval	no-anchor	"Where did these uprisings take place?" Retrieved Luther and Warsaw chunks; gold is in Huguenot.
+147	retrieval	no-anchor	"By what other name was the Gate known?" Which gate? Retrieved Newcastle and French and Indian War chunks.
+151	retrieval	no-anchor	"What was the name of the King of the Scots?" Many Scottish kings across the corpus; retrieved two Normans chunks, gold is in Newcastle (rank 14).
+136	retrieval	wrong-article	Rare words (Archangel Michael, shrine) but the retriever returned Newcastle and V&A chunks; gold is in Normans at rank 3.
+73	retrieval	wrong-article	"Galaxy Public School" appears in the gold chunk (Private school, rank 10). Retrieved Southern California and University of Chicago chunks instead.
+160	retrieval	wrong-article	"Genghis's 3rd son": retrieved two Genghis Khan chunks; the answer sentence is in Yuan dynasty (rank 20).
+6	retrieval	chunk-lost-its-subject	"What genre of music is Lindisfarne?" The answer chunk starts mid-sentence at "folk-rock group with a strong Tyneside connection", so the name Lindisfarne is in the previous chunk. Same article, rank 21.
+35	retrieval	boundary	The one question in the 200 whose answer span fits in no 256-token chunk (cut by a chunk edge). Reader's answer is a plausible but different sentence.
+2	retrieval	right-article-wrong-passage	Both retrieved chunks are from Civil disobedience; the answer ("utterly debased") is in a chunk ranked 12th.
+8	retrieval	right-article-wrong-passage	Civil disobedience again; gold chunk ranked 13th. Reader said "pleading guilty", a plausible fact from the retrieved text.
+16	retrieval	right-article-wrong-passage	Pharmacy article; gold sentence ("various disciplines of pharmacy") ranked 5th. The retrieved chunk lists specialties, so the reader listed those.
+19	retrieval	right-article-wrong-passage	Pharmacy; gold ranked 4th.
+20	retrieval	right-article-wrong-passage	V&A glass collection vs sculpture collection chunks; gold ranked 6th. Reader said 4.5 million (the museum's total).
+27	retrieval	right-article-wrong-passage	Ctenophora article; the "late 1980s" sentence is in a chunk ranked 3rd. Reader guessed 1991 to 1993.
+28	retrieval	right-article-wrong-passage	Immune system article, gold ranked 3rd. Reader said "pathogens" for gold "microorganisms", a near miss.
+38	retrieval	right-article-wrong-passage	Huguenot article; New Rochelle chunk ranked 3rd. Reader said Charleston.
+42	retrieval	right-article-wrong-passage	Jacksonville article; gold ("thousands of years") ranked 3rd. Reader said 2500 BC from the retrieved chunk.
+54	retrieval	right-article-wrong-passage	Yuan dynasty article; the Temur chunk ranked 7th; the retrieved chunks were about other rulers.
+55	retrieval	right-article-wrong-passage	V&A costume collection vs sculpture collection; gold ranked 3rd.
+58	retrieval	right-article-wrong-passage	Civil disobedience; gold ranked 9th.
+69	retrieval	right-article-wrong-passage	Economic inequality; the Kuznets sentence ranked 7th. Reader abstained, which is the right call for the context it had.
+79	retrieval	right-article-wrong-passage	Martin Luther article; gold sentence is cut at a chunk edge and the answer sits in the chunk ranked 3rd.
+81	retrieval	right-article-wrong-passage	EU law; "TFEU article 294" ranked 4th. Reader said Article 4.
+85	retrieval	right-article-wrong-passage	Civil disobedience; gold ranked 3rd. Several valid answers in the article; the reader's came from another passage.
+86	retrieval	right-article-wrong-passage	Huguenot article; gold ranked 13th. Reader said "Protestantism", which is arguably right (the retrieved text supports it); the grader failed it.
+91	retrieval	right-article-wrong-passage	University of Chicago alumni list; gold name ranked 3rd. Reader named Saul Bellow, another real Chicago alumnus from the retrieved list.
+102	retrieval	right-article-wrong-passage	Tesla article; gold ranked 3rd.
+119	retrieval	right-article-wrong-passage	Force article; gold ranked 3rd. Reader answered with spin and Pauli, from the retrieved text.
+123	retrieval	right-article-wrong-passage	Southern California article; the "ten" sentence is cut by a chunk edge and the answer chunk ranked 4th. Reader said 8.
+146	retrieval	right-article-wrong-passage	Rhine; gold ranked 6th.
+166	retrieval	right-article-wrong-passage	Luther; gold ranked 3rd. Reader's "William Tyndale's English Bible" is right (probably from its own memory), and the F1 rule failed it at 0.33.
+174	retrieval	right-article-wrong-passage	Harvard; gold ranked 3rd. Reader named Alberto Calderon, a Fields medalist from another passage, not a Harvard faculty member in the text.
+24	generation	grader-miss	"ignoring Christ's counsel to Render unto Caesar..." contains the gold "ignoring". Right answer, too long for F1 0.5.
+25	generation	grader-miss	"majority of all MEPs" contains the gold "a majority".
+29	generation	grader-miss	"William Hanna and Joseph Barbera" is the pair behind Hanna-Barbera. Equivalent.
+36	generation	grader-miss	"take Fort Duquesne" vs gold "dislodge the French". Arguable: a different but valid statement of the expedition's goal.
+57	generation	grader-miss	"case law by the Court of Justice" is also listed as a supplementary source in the passage. Gold only lists one.
+77	generation	grader-miss	"3" for gold "three".
+100	generation	grader-miss	"6" for gold "six".
+111	generation	grader-miss	"4" for gold "four".
+134	generation	grader-miss	"Einstein's theory of relativity" contains the gold "Einstein's".
+173	generation	grader-miss	"multiplying two integers" for gold "multiplication".
+78	generation	abstained	Said "not in the context" although the sentence ("North America") was in the first chunk.
+159	generation	abstained	Said "not in the context"; the chunk says the Doctor "rarely travels alone".
+114	generation	copied-from-other-chunk	Took "Roman times" from the non-gold chunk; the gold chunk says since ~3000 yr BP.
+167	generation	copied-from-other-chunk	Said "Denver Broncos", the team named in the question, from the non-gold chunk; the gold chunk names the Falcons.
+182	generation	copied-from-other-chunk	Said "David Tennant" from the other chunk; the gold chunk lists the Zygons.
+7	generation	wrong-span-gold-chunk	Gold chunk contains "Ealy knocked"; reader named DeMarcus Ware, mentioned a few lines away. The answer sentence is cut across two chunks.
+32	generation	wrong-span-gold-chunk	Gold: "the seventh team"; reader said "ten".
+33	generation	wrong-span-gold-chunk	Gold "comb jellies"; reader said "combs", the next noun in the passage.
+39	generation	wrong-span-gold-chunk	"When was the article published?" Gold 20 December 1914; reader said 1900. The question has no anchor either, but the answer chunk was retrieved.
+51	generation	wrong-span-gold-chunk	Asked for the outcome of the tree sit; reader gave the duration (738 days) from the same sentence.
+62	generation	wrong-span-gold-chunk	Question names Synechococcus; reader gave the chromatophore genome ("about a million") from the same sentence. Gold itself is odd (two answers).
+67	generation	wrong-span-gold-chunk	Asked who the extremists attacked; reader named one victim (Sadat) rather than the class (apostate leaders).
+74	generation	wrong-span-gold-chunk	Reversed the question: red algae have phycobilisomes, green chloroplasts have chlorophyll b. Reader gave the green side.
+76	generation	wrong-span-gold-chunk	Merged two names into "San Bernardino-Riverside"; gold Riverside.
+87	generation	wrong-span-gold-chunk	East flows Atlantic, west flows Pacific. Reader said Atlantic: swapped the direction.
+93	generation	wrong-span-gold-chunk	Reader named the Parliamentary Bureau, an organisation in the passage; the Presiding Officer decides speaking time.
+95	generation	wrong-span-gold-chunk	Passage says Tesla worked for the Continental Edison Company in France. Reader said Budapest, a place named elsewhere in the same chunk.
+99	generation	wrong-span-gold-chunk	Asked what the IPCC said was mistaken; reader gave a paraphrase of a criticism instead of "the date".
+103	generation	wrong-span-gold-chunk	Question "What party forms the Scottish Parliament?" (the passage says the majority party forms the Government). Reader said "the Scottish Government".
+107	generation	wrong-span-gold-chunk	Gold 2017 (the closure year); reader gave February 2014, the date of the statement.
+112	generation	wrong-span-gold-chunk	Question excludes "banning his works"; reader answered "banning his literature".
+124	generation	wrong-span-gold-chunk	Gold "a tundra"; reader said "a glacier", from the preceding sentence.
+127	generation	wrong-span-gold-chunk	Gold "helicosproidia"; reader said "green algae", a neighbouring group.
+139	generation	wrong-span-gold-chunk	Gold L (the class); reader said "n", the symbol in the neighbouring sentence.
+150	generation	wrong-span-gold-chunk	Gold chunk says "within the US"; reader said Australia.
+153	generation	wrong-span-gold-chunk	Gold "his brutality"; reader gave "historical records".
+155	generation	wrong-span-gold-chunk	Gold chunk names Litton's Weekend Adventure; reader named a different show from the same chunk.
+186	generation	wrong-span-gold-chunk	Answer ("the two parties would share power equally") is in the gold chunk; reader quoted the preceding sentence instead.
+187	generation	wrong-span-gold-chunk	Gold "organisms"; reader said "fossils", the preceding noun. Arguable.
+197	generation	wrong-span-gold-chunk	Passage: the latest Miami Super Bowl was XLIV in 2010; the reader picked 1985 (the Bay Area's last).

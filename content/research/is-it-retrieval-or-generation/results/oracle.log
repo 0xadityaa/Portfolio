@@ -1,0 +1,9 @@
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+W1128 08:02:28.868000 85751 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:04<24:54,  4.44s/it]Loading weights:  51%|█████     | 171/338 [00:04<00:03, 50.33it/s]Loading weights:  61%|██████    | 206/338 [00:05<00:02, 46.15it/s]Loading weights:  67%|██████▋   | 227/338 [00:06<00:02, 43.14it/s]Loading weights:  71%|███████▏  | 241/338 [00:06<00:02, 41.90it/s]Loading weights:  75%|███████▍  | 252/338 [00:07<00:02, 39.09it/s]Loading weights:  77%|███████▋  | 260/338 [00:07<00:02, 35.68it/s]Loading weights:  79%|███████▊  | 266/338 [00:08<00:02, 25.93it/s]Loading weights:  83%|████████▎ | 280/338 [00:08<00:01, 32.26it/s]Loading weights:  85%|████████▍ | 286/338 [00:10<00:03, 13.40it/s]Loading weights: 100%|██████████| 338/338 [00:10<00:00, 32.36it/s]
+dtype torch.float32
+oracle: 10 done, 363.2 s each, elapsed 60.5 min
+oracle: 20 done, 489.8 s each, elapsed 163.3 min
+oracle: 30 done, 358.3 s each, elapsed 179.1 min
+oracle: 40 done, 366.2 s each, elapsed 244.2 min
+oracle: finished 40 new in 244.2 min
