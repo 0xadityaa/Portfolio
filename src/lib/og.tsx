@@ -26,7 +26,7 @@ export function renderOgImage({ title, kicker }: { title: string; kicker?: strin
         <div
           style={{
             display: "flex",
-            fontSize: title.length > 48 ? 64 : 80,
+            fontSize: title.length > 72 ? 56 : title.length > 48 ? 64 : 80,
             fontWeight: 600,
             letterSpacing: "-0.03em",
             lineHeight: 1.1,

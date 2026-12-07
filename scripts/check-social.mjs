@@ -32,6 +32,9 @@ const DM_BAIT_PATTERNS = [
   /\bdrop a\b[^\n.!?]{0,30}\bdm\b/i,
 ];
 
+/** Openers that put the experimenter before the reader. */
+const LAB_NOTEBOOK_OPENER = /^(in my (simulation|test|experiment|benchmark)|i expected|i guessed|i simulated)\b/i;
+
 /** Approximate X weighted character count (URLs count as 23 chars). */
 export function xWeightedLength(text) {
   const withoutUrls = String(text || "").replace(/https?:\/\/\S+/g, "X".repeat(23));
@@ -76,6 +79,11 @@ export function validateSocialPayload(payload) {
   }
 
   const kind = payload.kind || "post";
+  if (kind === "question") {
+    // Asking a small audience for their data reads as an empty room (11 views a question, Dec 2026).
+    errors.push("question: question-only posts are retired; state the finding and let replies ask");
+    return errors;
+  }
   if (kind === "x_article") {
     const md = String(payload.articleMarkdown || "").trim();
     if (!md) {
@@ -110,8 +118,19 @@ export function validateSocialPayload(payload) {
     if (index === 0 && kind !== "reply" && /https?:\/\/\S+/i.test(str)) {
       errors.push(`${label}: external link belongs in a follow-up reply, never in posts[0]`);
     }
+    if (index === 0 && kind !== "reply" && LAB_NOTEBOOK_OPENER.test(str)) {
+      errors.push(`${label}: opens like a lab notebook; lead with the reader's stake or the finding, then say what you ran`);
+    }
     checkProseText(str, label, errors, { allowDashesInQuotes: false });
   });
+
+  if (kind === "thread" && posts.length > 1) {
+    const sentences = posts.join(" ").split(/(?<=[.!?])\s+/).filter((t) => /\w/.test(t));
+    const short = sentences.filter((t) => t.split(/\s+/).length <= 4).length;
+    if (sentences.length >= 6 && short / sentences.length > 0.4) {
+      errors.push(`${kind}: ${short} of ${sentences.length} sentences are four words or fewer; join the fragments into sentences`);
+    }
+  }
 
   if (payload.substackNote) {
     const note = String(payload.substackNote).trim();
@@ -154,6 +173,15 @@ function runSelfTest() {
     articleMarkdown: "# Title\n\nThis uses an em dash — bad.",
   });
   if (badDash.length === 0) throw new Error("Expected em dash in x_article to fail");
+
+  const badOpener = validateSocialPayload({
+    kind: "post",
+    posts: ["In my simulation, a 0.5B judge picked A every time."],
+  });
+  if (badOpener.length === 0) throw new Error("Expected lab-notebook opener to fail");
+
+  const badQuestion = validateSocialPayload({ kind: "question", posts: ["How big is your eval set?"] });
+  if (badQuestion.length === 0) throw new Error("Expected question-only post to fail");
 
   console.log("social:check self-test passed.");
 }

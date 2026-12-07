@@ -1,5 +1,6 @@
 ---
 title: Is Cheap Code Actually Cheap?
+socialTitle: 'AI makes code cheaper to write and more expensive to own'
 publishedAt: '2026-12-02T13:00:00Z'
 summary: >-
   Efficient engines made Britain burn more coal. Cheap AI code follows the same

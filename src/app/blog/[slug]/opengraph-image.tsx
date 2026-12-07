@@ -16,7 +16,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const post = await getPost(slug);
 
   return renderOgImage({
-    title: post?.metadata.title ?? "Blog",
+    title: post?.metadata.socialTitle ?? post?.metadata.title ?? "Blog",
     kicker: post ? formatDate(post.metadata.publishedAt) : undefined,
   });
 }

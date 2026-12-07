@@ -34,7 +34,7 @@ function wrapLines(text, maxChars = 42, maxLines = 3) {
 }
 
 /**
- * Build a minimalist 16:9 dark charcoal (#272725), ivory (#FAF9F5), clay (#DB8061)
+ * Build a minimalist 16:9 dark charcoal (#30302E), ivory (#FAF9F5), clay (#D97757)
  * cover/data card SVG carrying one big finding + optional comparison bars.
  */
 export function buildDataCardSvg({
@@ -50,7 +50,7 @@ export function buildDataCardSvg({
       const y = 390 + idx * 62;
       const pct = Math.max(4, Math.min(100, Number(bar.pct ?? 50)));
       const width = Math.round((760 * pct) / 100);
-      const fill = bar.highlight ? "#DB8061" : "#B5B3AA";
+      const fill = bar.highlight ? "#D97757" : "#B5B3AA";
       return `
         <text x="64" y="${y}" font-family="DM Sans, Helvetica, Arial, sans-serif" font-size="22" fill="#FAF9F5">${escapeXml(bar.label)}</text>
         <text x="1136" y="${y}" text-anchor="end" font-family="DM Mono, Menlo, monospace" font-size="22" fill="${fill}">${escapeXml(bar.valueText)}</text>
@@ -61,9 +61,9 @@ export function buildDataCardSvg({
     .join("");
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
-  <rect width="1200" height="675" fill="#272725"/>
+  <rect width="1200" height="675" fill="#30302E"/>
   <rect x="24" y="24" width="1152" height="627" rx="20" fill="#31312F" stroke="#474743" stroke-width="2"/>
-  <text x="64" y="135" font-family="Newsreader, Georgia, serif" font-weight="600" font-size="52" fill="#DB8061">${escapeXml(heroStat)}</text>
+  <text x="64" y="135" font-family="Newsreader, Georgia, serif" font-weight="600" font-size="52" fill="#D97757">${escapeXml(heroStat)}</text>
   ${titleLines
     .map(
       (line, i) =>
@@ -96,7 +96,7 @@ export function renderSvgToPng({ svgPath = null, svgString = null, outPath }) {
 
   const resvg = new Resvg(xml, {
     fitTo: { mode: "width", value: 1200 },
-    background: "#272725",
+    background: "#30302E",
   });
   const pngBuffer = resvg.render().asPng();
   fs.mkdirSync(path.dirname(outPath), { recursive: true });

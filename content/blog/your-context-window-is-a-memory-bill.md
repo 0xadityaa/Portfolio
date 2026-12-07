@@ -1,5 +1,6 @@
 ---
 title: What Does Context Really Cost?
+socialTitle: 'One 128k-token prompt needs more GPU memory than the Llama 3.1 8B serving it'
 publishedAt: '2026-11-26T23:24:51.429Z'
 updated: '2026-11-27'
 summary: >-
