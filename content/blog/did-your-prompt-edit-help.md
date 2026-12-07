@@ -1,5 +1,6 @@
 ---
 title: Did Your Prompt Edit Help?
+socialTitle: "A whitespace-only prompt edit gained 3 of 300 cases. My real edit gained 7 and broke 6"
 publishedAt: '2027-02-01'
 summary: >-
   A whitespace-only prompt edit netted +3 cases of 300 (p = 0.38). Two actual edits netted +6 and +7. Calling a 2-point change takes about 1,000 cases.
@@ -10,15 +11,13 @@ tags:
 draft: true
 ---
 
-I added one sentence of category definitions to a prompt and accuracy went from 67.0% to 69.3% on 300 news articles. Seven more cases right. Ship it?
+A prompt edit that changed only whitespace netted +3 cases out of 300 (p = 0.38). The edit I meant, one sentence of category definitions, took accuracy from 67.0% to 69.3% on 300 news articles: seven more cases right, +7 net (p = 0.17). A persona edit netted +6 (p = 0.11).
 
-Then I ran a control, the same prompt with doubled spaces and a trailing newline, a change no reader would notice. It netted +3 cases (p = 0.38). The definitions edit netted +7 (p = 0.17) and a persona edit +6 (p = 0.11). At 300 cases I can't tell the two edits from the one that changed nothing.
-
-Look underneath the total. The definitions edit fixed 13 cases and broke 6, and five of the 6 it broke were ordinary World stories (Iraq, Lebanon, Israel, Afghanistan, a coup crackdown) that the model now filed under Business. If your eval reports one accuracy number, those 6 are invisible.
-
-This is a sequel to [Is Your Eval Too Small?](/blog/your-eval-set-is-too-small-to-tell), which simulated a noisy 3-point gain. This time I used real outputs and counted the flips.
+The whitespace edit was a control, the same prompt with doubled spaces and a trailing newline, a change no reader would notice. At 300 cases I can't tell either real edit from it, and under the total the definitions edit fixed 13 cases and broke 6. Five of the 6 it broke were ordinary World stories (Iraq, Lebanon, Israel, Afghanistan, a coup crackdown) that the model now filed under Business, and if your eval reports one accuracy number, those 6 are invisible.
 
 **A 2-point prompt edit is a handful of cases moving each way. A whitespace-only edit scored +3 at p = 0.38, so 300 cases can't separate the edits from a no-op, and calling a 2-point change takes about 1,000. Diff the suite case by case: the broken list is what the average hides.**
+
+This is a sequel to [Is Your Eval Too Small?](/blog/your-eval-set-is-too-small-to-tell), which simulated a noisy 3-point gain. This time I used real outputs and counted the flips.
 
 ## The short version
 

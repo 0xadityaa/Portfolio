@@ -1,59 +1,48 @@
-## Thread
+## Card
+Two big numbers side by side on a #30302E background with #FAF9F5 text, 1200x675, no title text: "+3" in #FAF9F5 labelled "whitespace-only edit, p = 0.38" and "+7" in clay (#D97757) labelled "definitions edit, p = 0.17", with the line "cases gained out of 300" under both. Reuse the fixed and broken bars from public/images/blog/prompt-edit-flips.svg as a small strip at the bottom.
 
-A prompt edit that changed only whitespace netted +3 cases on 300 articles (p = 0.38). Two actual edits netted +6 and +7 (p = 0.11 and 0.17).
+## Launch thread
+Add a trailing newline to your prompt and re-run your eval. Mine moved +3 cases of 300 (p = 0.38). My real edit, a sentence of category definitions, moved +7 (p = 0.17), and at 300 cases I can't tell the two apart.
 
-At 300 cases I can't tell them from a no-op.
-
-[image: /images/blog/prompt-edit-flips.svg]
+[image: the card]
 ---
-The definitions edit went from 67.0% to 69.3%: 13 cases fixed, 6 broken. Five of the 6 were ordinary World stories (Iraq, Lebanon, Israel, Afghanistan) now filed under Business.
-
-A +2.3 average hid Technology up 11 and World down 4.
+The real edit fixed 13 cases and broke 6. Five of the 6 were ordinary World stories (Iraq, Lebanon, Israel) that the model now filed under Business, and a single accuracy number hides all six.
 ---
-A persona edit netted +2.0 points: 8 fixed, 2 broken. Only 2 cases flipped under both edits, so two similar scores were two different sets of cases. The baseline re-run matched on all 300, so the text moved the answers.
+Only 2 cases flipped under both the definitions edit and a persona edit, so two similar scores were two different sets of cases. The flips are the questions the model was barely deciding: the median gap between its top two labels is 0.40 on flips and 2.38 on cases that held.
 ---
-I tested four arms with no multiple-comparison correction. Only the stub prompt clears even a Bonferroni cutoff: 17.7 points lost, 6 fixed, 59 broken. 100 cases catch that 98% of the time. Small changes are the expensive ones.
----
-Sample size: N is about 7.85 x flip rate / net change squared (80% power, two-sided alpha 0.05). At 3 to 6% flips and +2 points, that is 650 to 1,000 cases.
+Power: a 300-case suite detects the definitions and persona edits 28% and 37% of the time. About 1,000 cases gets 80% and 93%. A stub prompt that lost 17.7 points is caught at 100 cases (98%), so big regressions are cheap to see and small gains are expensive.
 
-Full post: <BLOG_URL>
-Code and data: https://github.com/0xadityaa/Portfolio/tree/main/content/research/did-your-prompt-edit-help
+## Link reply
+The flip counts, the control and the sample-size table for your own suite: <BLOG_URL> and https://github.com/0xadityaa/Portfolio/tree/main/content/research/did-your-prompt-edit-help
 
-## Singles
+## Long post (for when X Premium is active)
+A prompt edit that changed only whitespace netted +3 cases out of 300 (p = 0.38). The edit I meant, one sentence of category definitions, netted +7 (p = 0.17) and a persona edit +6 (p = 0.11), so at 300 cases I can't tell either real edit from a no-op.
 
-A prompt edit that changed only whitespace netted +3 cases out of 300 (p = 0.38). Two actual edits netted +6 and +7 (p = 0.11 and 0.17).
+I ran Qwen2.5-0.5B on 300 AG News articles and counted flips against the baseline prompt, which scored 67.0%.
 
-A 300-case eval can't tell them from a no-op.
----
-13 fixed, 6 broken, net +7.
+→ Whitespace only: 4 fixed, 1 broken, net +3
+→ Definitions: 13 fixed, 6 broken, net +7, and 5 of the 6 were World stories filed under Business
+→ Persona: 8 fixed, 2 broken, net +6
+→ Only 2 cases flipped under both real edits, so two similar scores were two different sets of cases
 
-That is what a 2.3-point prompt change looked like on 300 articles with a 0.5B model. McNemar p = 0.17, so I can't tell it from luck.
----
-A 300-case test catches my +2-point prompt edit 28% of the time, even when the measured effect is the true one. At 1,000 cases it catches it 80%.
----
-Prompt edit A: +2.0 points. Prompt edit B: +2.3 points. Cases that flipped under both: 2.
+A 300-case suite detects these edits 28% and 37% of the time. About 1,000 cases gets 80% and 93%.
 
-Same score change, different cases.
----
-A stub prompt lost 17.7 points on a 0.5B model: 59 cases broken, 6 fixed. 100 cases catch it 98% of the time. A 2-point change needs about 1,000.
+This is one small model on logit scoring, so the exact counts will differ for yours; diff your own suite case by case before and after a prompt change, and read the broken list first.
 
-## Link post
+## X Article
+Title: Your Prompt Edit Is Probably Noise
+Host post: You changed a prompt, the eval went up two points, and you shipped it.
+A whitespace-only change moved my 300-case eval by +3 and my real edit by +7. Here is how to count flips and size the test.
 
-A whitespace-only prompt edit netted +3 cases at p = 0.38, the same range as two actual edits. Calling a 2-point change takes about 1,000 cases, and the broken list is the part the average hides.
-
-<BLOG_URL>
-[image: /images/blog/prompt-edit-power.svg]
-
-## Question
-
-When you edit a prompt, do you look at which individual cases flipped, or only at the overall score, and how many cases is your suite?
+## Follow-ups
+1. (+7 days) Is it just run-to-run noise? I re-ran the baseline from scratch and all 300 predictions matched. The flips come from the prompt text, so a rewrite and a no-op can both move cases.
+2. (+14 days) Rule for prompt evals: cases needed is about 8 times the flip rate divided by the net change squared. At a few percent of flips and a 2-point change, that is 650 to 1,000 cases.
 
 ## Substack Note
+A prompt edit that changed only whitespace, doubled spaces and a trailing newline, netted +3 cases out of 300 (p = 0.38). The edit I meant, one sentence of category definitions, took accuracy from 67.0% to 69.3%, which is +7 (p = 0.17). A persona edit netted +6 (p = 0.11). At 300 cases I can't tell either real edit from a no-op.
 
-I changed a prompt by doubling the spaces after full stops and adding a trailing newline, an edit no reader would notice. On 300 news articles a 0.5B model netted +3 cases (4 fixed, 1 broken, McNemar p = 0.38). Adding category definitions netted +7 (p = 0.17) and a persona +6 (p = 0.11). At 300 cases I can't tell the two edits from the one that changed nothing.
+Under the total, the definitions edit fixed 13 cases and broke 6, and five of the 6 were ordinary World stories the model now filed under Business. A suite that reports one accuracy number hides them.
 
-Underneath, the definitions edit fixed 13 cases and broke 6, and five of the 6 were ordinary World stories now filed under Business. Only 2 cases flipped under both edits, so similar scores were different sets of cases.
-
-The rule I use now: cases needed is about 7.85 x flip rate divided by net change squared. At a few percent of flips and a 2-point change, that is 650 to 1,000 cases. Diff your suite case by case and read the broken list.
+To call a 2-point change at 80% power you need about 1,000 cases, and a 300-case test detects these edits 28% and 37% of the time. The post has the flip counts and a sample-size table.
 
 <BLOG_URL>
