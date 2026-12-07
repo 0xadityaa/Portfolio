@@ -14,13 +14,11 @@ crosspost_issue: 'https://github.com/0xadityaa/Portfolio/issues/147'
 devto_url: 'https://dev.to/0xadityaa/is-your-eval-too-small-436g'
 ---
 
-Picture this: you spend an afternoon tweaking a prompt, run your 100-example eval suite, and watch accuracy jump from 80% to 83%. Three whole points. You merge the PR.
+**Your 100-example eval says the new prompt is 3 points better, 80% to 83%, and it cannot tell that gain from luck.** In 5,000 simulated runs where the new prompt truly was 3 points better, it scored higher 68% of the time, tied 6%, and scored lower 26%. Only 7% of those runs cleared a 95% confidence interval above zero.
 
-The question I wanted to answer: **did you improve anything, or did you get lucky?**
+To catch a 3-point gap reliably you need about 2,700 examples per system, or about 1,350 shared examples if you run both systems on the same ones. That is the cheapest fix available, and it is the part of this post most worth stealing.
 
-To find out, I ran a [simulation](https://github.com/0xadityaa/Portfolio/blob/main/content/research/your-eval-set-is-too-small-to-tell/simulate.py) where System B is 3 points better than System A (true accuracy 83% vs 80%, using seeded [NumPy](https://numpy.org/doc/stable/reference/random/generator.html) draws across 5,000 runs per sample size, from 25 to 1,000 examples). On a 100-example eval, the truly better system tied or looked *worse* **one run in three**. The raw numbers are in [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/your-eval-set-is-too-small-to-tell/output.txt) and [`results.json`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/your-eval-set-is-too-small-to-tell/results.json), and the write-up is the [README](https://github.com/0xadityaa/Portfolio/blob/main/content/research/your-eval-set-is-too-small-to-tell/README.md).
-
-**A 50 to 100 example eval cannot tell a real 3-point gain from noise, and running both systems on the same examples is the cheapest fix available.** It doesn't make 100 examples enough, but it stretches each example further.
+I ran a [simulation](https://github.com/0xadityaa/Portfolio/blob/main/content/research/your-eval-set-is-too-small-to-tell/simulate.py) where System B is 3 points better than System A (true accuracy 83% vs 80%, using seeded [NumPy](https://numpy.org/doc/stable/reference/random/generator.html) draws across 5,000 runs per sample size, from 25 to 1,000 examples). On a 100-example eval, the truly better system tied or looked *worse* **one run in three**. The raw numbers are in [`output.txt`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/your-eval-set-is-too-small-to-tell/output.txt) and [`results.json`](https://github.com/0xadityaa/Portfolio/blob/main/content/research/your-eval-set-is-too-small-to-tell/results.json), and the write-up is the [README](https://github.com/0xadityaa/Portfolio/blob/main/content/research/your-eval-set-is-too-small-to-tell/README.md). **A 50 to 100 example eval cannot tell a real 3-point gain from noise.** Pairing doesn't make 100 examples enough, but it stretches each example further.
 
 ## The short version
 
