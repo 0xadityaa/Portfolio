@@ -1,14 +1,16 @@
 ---
 title: Is a Cascade Worth It?
-socialTitle: "A small model in front of a big one saved 4% of compute and cost 3.6 accuracy points"
-publishedAt: '2027-01-18'
+socialTitle: >-
+  A small model in front of a big one saved 4% of compute and cost 3.6 accuracy
+  points
+publishedAt: '2027-01-06T14:00:00Z'
 summary: >-
-  A 0.5B-first cascade on 112 trivia questions saved at most 4% of compute for a 3.6-point loss, and its confidence picked no better than chance.
+  A 0.5B-first cascade on 112 trivia questions saved at most 4% of compute for a
+  3.6-point loss, and its confidence picked no better than chance.
 tags:
   - ai
   - llm
   - cost
-draft: true
 ---
 
 Qwen2.5-0.5B costs 29% of a Qwen2.5-1.5B call before it says a word, so a cascade that asks the small model first only costs less than always calling the 1.5B if it escalates fewer than 71% of questions. I replayed one on 112 trivia questions, with the 1.5B taking over when the 0.5B isn't sure. At a confidence threshold of 0.1 it saved 10% of the compute and lost 5.4 points of accuracy. Sending each question straight to one model or the other, no cascade at all, was 3.2 points ahead at the same compute.
