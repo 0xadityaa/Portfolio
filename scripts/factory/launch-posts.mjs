@@ -10,8 +10,8 @@
  *   D0    12:00  X Article (cover = card PNG, figures uploaded as PNG embeds)
  *   D0    17:00  Launch thread + link reply, card on post 1, Substack Note
  *   D0+2  09:30  Long post (single X post)
- *   D0+7  09:30  Follow-up 1
- *   D0+14 09:30  Follow-up 2
+ *   D0+7  19:00  Follow-up 1
+ *   D0+14 19:00  Follow-up 2
  *
  * A piece is final once it has a draft id or a skip reason. Skips caused by an API error
  * are marked `retry` and tried again on the next run; to retry any other skip, delete its
@@ -332,7 +332,7 @@ function planPost(post, social, now) {
   ];
   if (social.longPost) pieces.push({ piece: "long", when: at(2, "09:30"), kind: "long", posts: [fill(social.longPost)] });
   for (const f of social.followUps.slice(0, 2)) {
-    if (f.text) pieces.push({ piece: `followup-${f.index}`, when: at(f.days, "09:30"), kind: "post", posts: [fill(f.text)] });
+    if (f.text) pieces.push({ piece: `followup-${f.index}`, when: at(f.days, "19:00"), kind: "post", posts: [fill(f.text)] });
   }
   return pieces.map((p) => ({ ...p, past: p.when.getTime() <= now.getTime() + 60_000 }));
 }

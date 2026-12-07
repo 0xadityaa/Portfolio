@@ -51,8 +51,8 @@ Monetization comes strictly from writing and publishing across X and Substack (n
 | D0 12:00 | X Article: the blog body converted for X (math as plain text, tables as bullets, figures as uploaded PNGs), card PNG as the cover |
 | D0 17:00 | Launch thread with the card on post 1, the link reply last, and the Substack Note |
 | D0+2 09:30 | Long post, one X post |
-| D0+7 09:30 | Follow-up 1 |
-| D0+14 09:30 | Follow-up 2 |
+| D0+7 19:00 | Follow-up 1 |
+| D0+14 19:00 | Follow-up 2 |
 
 Every X payload passes `validateSocialPayload` first; a piece that fails is skipped and the errors are recorded. `content/analytics/launches.json` keeps the draft ids, scheduled times and skipped pieces per slug, so a piece is never scheduled twice. To redo a skipped piece, delete its entry there. Pieces skipped for an API error retry on the next run. Preview with `node scripts/factory/launch-posts.mjs --dry-run [--slug <slug>] [--dump-dir <dir>]`.
 

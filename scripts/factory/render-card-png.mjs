@@ -48,7 +48,7 @@ export function buildDataCardSvg({
     .slice(0, 3)
     .map((bar, idx) => {
       const y = 390 + idx * 62;
-      const pct = Math.max(4, Math.min(100, Number(bar.pct ?? 50)));
+      const pct = Math.max(0, Math.min(100, Number(bar.pct ?? 50)));
       const width = Math.round((760 * pct) / 100);
       const fill = bar.highlight ? "#D97757" : "#B5B3AA";
       return `
