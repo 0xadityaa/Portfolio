@@ -98,15 +98,20 @@ jobs:
       - name: Run social & post linters
         run: npm run posts:check && npm run social:check
 
+      # Reserves the launch slots days ahead, so nextOptimalSlot (4.5h spacing from scheduled drafts) works around them.
+      - name: Schedule launches for upcoming posts
+        run: node scripts/factory/launch-posts.mjs ${{ steps.cfg.outputs.dry_flag }}
+
       - name: Execute content factory cycle
         run: node scripts/factory/orchestrate-cycle.mjs --mode "${{ steps.cfg.outputs.mode }}" ${{ steps.cfg.outputs.dry_flag }}
 
       - name: Persist updated analytics & Substack drafts
-        if: steps.cfg.outputs.dry_flag == ''
+        # always(): a failed cycle must still record launches already scheduled, or the next run schedules them twice.
+        if: always() && steps.cfg.outputs.dry_flag == ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add content/analytics/ content/substack/ 2>/dev/null || true
+          git add content/analytics/launches.json content/analytics/ content/substack/ 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore(factory): record ${{ steps.cfg.outputs.mode }} cycle"
             git pull --rebase origin main
