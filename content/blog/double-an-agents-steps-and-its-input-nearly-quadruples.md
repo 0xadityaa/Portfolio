@@ -1,16 +1,16 @@
 ---
 title: Why Do Agent Costs Explode?
-socialTitle: 'Clearing old tool results made a cached agent run 4x pricier'
-publishedAt: '2026-11-14'
+socialTitle: Clearing old tool results made a cached agent run 4x pricier
+publishedAt: '2026-12-16T14:00:00Z'
 summary: >-
-  In the model, 10x the agent steps meant 55x the input tokens. Caching cut the bill 92%, but a per-step clear on top of it cost 4x more than caching alone.
+  In the model, 10x the agent steps meant 55x the input tokens. Caching cut the
+  bill 92%, but a per-step clear on top of it cost 4x more than caching alone.
 tags:
   - ai
   - llm
   - agents
   - cost
   - caching
-draft: true
 ---
 Double an agent's steps and its input tokens nearly quadruple: 3.4 times from 25 to 50 steps, 3.7 times from 50 to 100. Ten times the steps cost 55 times the input, 0.18 million tokens at 10 steps against 10.1 million at 100, in a cost model of an agent loop.
 
