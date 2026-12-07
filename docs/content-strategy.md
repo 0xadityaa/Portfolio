@@ -5,7 +5,7 @@ How Aditya's writing gets read, packaged, distributed, and monetized across `0xa
 ## Baseline & setup status (2026-12-07)
 
 - **X (`@0xadityaa`):** Early-stage account with X Premium active (`is_blue_verified: true`, 34 followers on 2026-12-06). Goal: reach **500 verified followers** for X Original Content Rewards.
-- **Public vs private repos:** `0xadityaa/Portfolio` (site, analytics ledger, automation) is meant to be private; it is public from 2026-12-07 until January 2027 to avoid the private Actions minutes quota. Public article links and reproducible benchmark artifacts live at `https://github.com/0xadityaa/blogs`, synced automatically via `.github/workflows/sync-blogs.yml`.
+- **Public vs private repos:** `0xadityaa/Portfolio` (site, analytics ledger, automation) is meant to be private; it is public from 2026-12-07 until January 2027. Public article links and reproducible benchmark artifacts live at `https://github.com/0xadityaa/blogs`, synced by the `Pipeline` workflow.
 - **Flagship "Start Here" post:** `scripts/factory/publish-start-here.mjs` builds and publishes/schedules a 4-card conversion post showcasing core benchmarks (`23,895` MCP tokens, `48.8%` step-14 loop decay, `2.8 req/hr` cache break-even, `17 -> 10.8M` int4 perplexity) with `0xadityaa.dev/blog`, `github.com/0xadityaa/blogs`, and `substack.com/@0xadityaa` links in the reply.
 - **Substack pack & capture:** `npm run substack:pack` (`scripts/factory/export-substack-pack.mjs`) builds Substack-ready `issue.md` files and 1200px PNG figures in `content/substack/`, while every blog post page carries a Server-Component subscribe card linking `https://substack.com/@0xadityaa` and `/rss.xml`.
 
@@ -41,12 +41,11 @@ Track weekly: followers and verified followers, verified impressions over the tr
 
 ## 24/7 Serverless Autonomous Loop
 
-- **Edge Pulse (`workers/content-pulse/`):** Cloudflare Worker cron (`*/30 * * * *`) watches HN/ArXiv AI breakouts and dispatches `content-factory-pulse` to private `0xadityaa/Portfolio` GitHub Actions (`GITHUB_DISPATCH_TOKEN` PAT required).
-- **Multi-Provider Factory (`.github/workflows/content-factory.yml`):**
+- **Multi-Provider Factory (`.github/workflows/pipeline.yml`):**
   1. `scripts/factory/radar.mjs` scans the 35-account Blue-verified-weighted watchlist in `content/analytics/vip-watchlist.json` (plus `author_verified` and builder-tier boosts from `enrichWithFxTwitter`), niche search outliers (`V/F > 15x`, `Bm/L > 1.3`), HN, ArXiv, and optional Grok (`XAI_API_KEY`).
   2. **Claude Pro / Gemini Pro / OpenCode Go (`scripts/factory/cli-llm.mjs`)** use 3-way bidirectional fallbacks (`claude <-> gemini <-> opencode`, plus `runCliJson` fallback on non-JSON quota banners) so no step stalls on a 5-hour quota window.
   3. **Node Publisher & Safety Gates** validate via `npm run social:check`, upload PNG media, schedule Typefully `x` / `x_article` / `substack` slots, and send rate-capped VIP replies (`scripts/factory/x-client.mjs`).
-- **Self-Evolution (`.github/workflows/content-evolve.yml`):** Daily `scripts/factory/evolve.mjs` updates `content/analytics/ledger.json`, recalculates `strategy-weights.json` by `Bookmarks/View` and `Bookmarks/Likes`, queues 5 fresh variations for any `>=3x` outlier (`outlier-queue.json`), and queues 60-day winner reruns.
+- **Self-Evolution (evening Pipeline run):** Daily `scripts/factory/evolve.mjs` updates `content/analytics/ledger.json`, recalculates `strategy-weights.json` by `Bookmarks/View` and `Bookmarks/Likes`, queues 5 fresh variations for any `>=3x` outlier (`outlier-queue.json`), and queues 60-day winner reruns.
 
 ### Launch sequence
 
@@ -68,7 +67,7 @@ The launcher runs before `orchestrate-cycle.mjs`, and `nextOptimalSlot` keeps 4.
 
 Every Toronto day centers on **one focus topic and live post** chosen by `content/analytics/daily-plan.json` (generated nightly by `scripts/factory/review-day.mjs`, or deterministically via `scripts/factory/daily-plan.mjs`).
 
-- **Schedule:** `.github/workflows/content-factory.yml` runs 5 daily cycles at `07:33`, `10:33`, `13:33`, `16:33`, and `20:33` EST (plus pulse dispatches and the Tuesday pillar run). Each cycle schedules at most one planned factory post (keeping >= 2h spacing from launches and other drafts), sends up to 4 outbound VIP replies, and runs `scripts/factory/engage.mjs` to answer mentions and thread replies.
+- **Schedule:** `.github/workflows/pipeline.yml` runs four times a day at `07:30`, `11:30`, `15:30` and `19:30` EST (the Tuesday pillar post is part of the first). Each run schedules at most one planned factory post (keeping >= 2h spacing from launches and other drafts), sends up to 4 outbound VIP replies, and runs `scripts/factory/engage.mjs` to answer mentions and thread replies.
 - **Format mix:** factory posts rotate across `short` (<= 280 weighted X chars), `long` (700 to 1,500 chars on X Premium), `thread` (3 to 7 posts), `carousel` (1 to 3 tight lines with 2 to 4 rendered PNG figures/cards), `quote`, and `article` (X Article, capped at 1 extra per week outside launches). Substack Notes ship once daily (when no launch thread already carries one) as either text-only `note` or single-image `note_image`. No X format appears more than twice per day, and every two-day rolling window includes at least one visual (`carousel` or `thread`) and one text (`short` or `long`).
 - **Hard ceilings:** at most 4 factory X posts/day, 24 outbound replies/day (4/cycle), and 15 reply-backs/day (`engage.mjs`, max 5/run and max 2/conversation/day; pure thanks acknowledgements receive a like). Substack Notes schedule automatically via Typefully, while full Substack issues and Substack comment replies stay manual because Substack has no publishing or comments API.
-- **Nightly review & evolution:** `.github/workflows/content-evolve.yml` runs at `23:41` EST (`docs/review-loop.md`), syncing recent bookmarks (`x-bookmarks` signal only), refreshing FxTwitter metrics, updating topic/hook/format weights (<= +-15%/day in `[0.5, 2.5]`), and writing the next day's plan.
+- **Nightly review & evolution:** the `19:30` EST Pipeline run does it (`docs/review-loop.md`), syncing recent bookmarks (`x-bookmarks` signal only), refreshing FxTwitter metrics, updating topic/hook/format weights (<= +-15%/day in `[0.5, 2.5]`), and writing the next day's plan.

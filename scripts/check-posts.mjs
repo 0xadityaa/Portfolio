@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Checks every post against the rules in docs/blog/style.md that a machine can
- * judge. Runs in CI on pull requests. `node scripts/check-posts.mjs`
+ * judge. Runs in the Vercel build. `node scripts/check-posts.mjs`
  */
 import { loadPosts } from "./lib/posts.mjs";
 

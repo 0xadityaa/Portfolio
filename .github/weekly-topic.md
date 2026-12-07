@@ -9,4 +9,4 @@ Reply with any of:
 
 Ideas waiting in the backlog: [issues labelled `blog:topic`](../issues?q=is%3Aissue+is%3Aopen+label%3Ablog%3Atopic)
 
-**To start the draft**, mention `@claude` in your reply (needs the Claude GitHub app, see `docs/publishing.md`), or open Claude Code in the repo and say "write this week's post from issue #N". Either way the agent follows `docs/blog/workflow.md` and opens a pull request for you to review. Nothing is published until you comment `/publish <date>` on that pull request.
+**To start the draft**, add the `claude` label (needs the Claude GitHub app, see `docs/publishing.md`), or open Claude Code in the repo and say "write this week's post from issue #N". Either way the agent follows `docs/blog/workflow.md` and opens a pull request for you to review. It publishes on the `Publish:` date in that pull request unless you label it `hold`.

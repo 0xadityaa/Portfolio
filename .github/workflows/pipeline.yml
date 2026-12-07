@@ -1,0 +1,234 @@
+name: Pipeline
+# The only scheduled workflow. Four runs a day, one job each; every run does all
+# the work that is due, in order. Nothing runs per push, pull request or comment
+# (Vercel runs the PR checks, see vercel.json). Add work as a step here, not as a
+# new workflow. Times are Toronto standard time; they shift 1h later in summer.
+#   07:30  publish, syndicate, factory (+ topic issue Mon, pillar post Tue)
+#   11:30  publish, syndicate, factory
+#   15:30  publish, factory
+#   19:30  publish, factory, nightly review
+on:
+  schedule:
+    - cron: "30 12 * * *"
+    - cron: "30 16 * * *"
+    - cron: "30 20 * * *"
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+    inputs:
+      task:
+        description: What to run
+        type: choice
+        options: [all, publish, syndicate, factory, review]
+        default: all
+      dry_run:
+        description: Report what would happen without publishing or committing
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+# One run at a time, which also keeps calls on the X session sequential.
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      TYPEFULLY_API_KEY: ${{ secrets.TYPEFULLY_API_KEY }}
+      X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
+      X_CT0: ${{ secrets.X_CT0 }}
+      XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+    steps:
+      - name: Decide what is due
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+          TASK: ${{ inputs.task }}
+          DRY: ${{ inputs.dry_run }}
+        run: |
+          publish=false syndicate=false factory=false review=false topic=false pillar=false flag=
+          if [ "$EVENT" = "schedule" ]; then
+            publish=true factory=true
+            case "$CRON" in
+              "30 12 * * *")
+                syndicate=true
+                [ "$(date -u +%u)" = 1 ] && topic=true
+                [ "$(date -u +%u)" = 2 ] && pillar=true ;;
+              "30 16 * * *") syndicate=true ;;
+              "30 0 * * *") review=true ;;
+            esac
+          else
+            case "$TASK" in
+              all) publish=true syndicate=true factory=true review=true ;;
+              publish) publish=true ;;
+              syndicate) syndicate=true ;;
+              factory) factory=true ;;
+              review) review=true ;;
+            esac
+            [ "$DRY" = "true" ] && flag=--dry-run
+          fi
+          for k in publish syndicate factory review topic pillar flag; do
+            echo "$k=${!k}" >> "$GITHUB_OUTPUT"
+          done
+          echo "week=$(date -u +%G-%V)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Restore dependencies and agent CLIs
+        id: cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            node_modules
+            ~/.agent-cli
+          key: pipeline-${{ runner.os }}-${{ steps.plan.outputs.week }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          npm install --force --no-save --no-audit --no-fund
+          npm install -g --prefix "$HOME/.agent-cli" --no-audit --no-fund @anthropic-ai/claude-code @google/gemini-cli opencode-ai
+
+      - name: Set up credentials
+        id: ready
+        env:
+          GEMINI_CREDS: ${{ secrets.GEMINI_OAUTH_CREDS_JSON }}
+          OPENCODE_AUTH: ${{ secrets.OPENCODE_AUTH_JSON }}
+        run: |
+          echo "$HOME/.agent-cli/bin" >> "$GITHUB_PATH"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          umask 077
+          mkdir -p "$HOME/.gemini" "$HOME/.local/share/opencode" "$HOME/.config/typefully"
+          if [ -n "$GEMINI_CREDS" ]; then
+            printf '%s' "$GEMINI_CREDS" > "$HOME/.gemini/oauth_creds.json"
+            printf '%s\n' '{"selectedAuthType":"oauth-personal","security":{"auth":{"selectedType":"oauth-personal"}}}' > "$HOME/.gemini/settings.json"
+          fi
+          if [ -n "$OPENCODE_AUTH" ]; then
+            printf '%s' "$OPENCODE_AUTH" > "$HOME/.local/share/opencode/auth.json"
+          fi
+          if [ -n "$TYPEFULLY_API_KEY" ]; then
+            node -e 'const fs=require("fs");fs.writeFileSync(process.env.HOME+"/.config/typefully/config.json", JSON.stringify({apiKey: process.env.TYPEFULLY_API_KEY, defaultSocialSetId: "364514"}));'
+          fi
+
+      # Publish runs first: it switches branches, and later steps need the merged posts.
+      - name: Publish due posts
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && steps.plan.outputs.publish == 'true' }}
+        run: |
+          node scripts/auto-publish.mjs ${{ steps.plan.outputs.flag }}
+          git checkout -q main
+          git pull -q --ff-only origin main
+
+      - name: Open this week's topic issue
+        if: ${{ !cancelled() && steps.plan.outputs.topic == 'true' }}
+        run: |
+          if [ -n "$(gh issue list --label blog:topic-needed --state open --json number --jq '.[].number')" ]; then
+            echo "Last week's topic issue is still open. Not opening another."
+            exit 0
+          fi
+          gh issue create \
+            --title "Blog post for the week of $(date -u +%Y-%m-%d)" \
+            --label blog:topic-needed \
+            --assignee "${{ github.repository_owner }}" \
+            --body-file .github/weekly-topic.md
+
+      - name: Cross-post live posts
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && steps.plan.outputs.syndicate == 'true' }}
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          MEDIUM_INTEGRATION_TOKEN: ${{ secrets.MEDIUM_INTEGRATION_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          CROSSPOST_SINCE: ${{ vars.CROSSPOST_SINCE }}
+          CROSSPOST_MAX: ${{ vars.CROSSPOST_MAX }}
+        run: node scripts/crosspost.mjs ${{ steps.plan.outputs.flag }}
+
+      - name: Mirror to the public blogs repo
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && steps.plan.outputs.syndicate == 'true' }}
+        env:
+          BLOGS_DEPLOY_KEY: ${{ secrets.BLOGS_DEPLOY_KEY }}
+          FLAG: ${{ steps.plan.outputs.flag }}
+        run: |
+          if [ -n "$FLAG" ]; then node scripts/sync-public-blogs.mjs --dry-run; exit 0; fi
+          KEY_PATH="$RUNNER_TEMP/blogs_deploy_key"
+          (umask 077; printf '%s\n' "$BLOGS_DEPLOY_KEY" > "$KEY_PATH")
+          export GIT_SSH_COMMAND="ssh -i $KEY_PATH -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          git clone --depth 1 git@github.com:0xadityaa/blogs.git "$RUNNER_TEMP/public-blogs"
+          git -C "$RUNNER_TEMP/public-blogs" checkout -B main
+          node scripts/sync-public-blogs.mjs --target-dir "$RUNNER_TEMP/public-blogs"
+          cd "$RUNNER_TEMP/public-blogs"
+          if [ -n "$(git status --porcelain)" ]; then
+            git add -A
+            git commit -m "chore(sync): mirror blog posts and research artifacts"
+            git push -u origin main
+          fi
+          rm -f "$KEY_PATH"
+
+      # Reserves launch slots days ahead, so factory posts are spaced around them.
+      - name: Schedule launches
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && steps.plan.outputs.factory == 'true' }}
+        run: |
+          npm run posts:check
+          npm run social:check
+          node scripts/factory/launch-posts.mjs ${{ steps.plan.outputs.flag }}
+
+      - name: Pillar post
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && steps.plan.outputs.pillar == 'true' }}
+        run: node scripts/factory/orchestrate-cycle.mjs --mode pillar ${{ steps.plan.outputs.flag }}
+
+      - name: Factory cycle
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && steps.plan.outputs.factory == 'true' }}
+        run: node scripts/factory/orchestrate-cycle.mjs --mode daily ${{ steps.plan.outputs.flag }}
+
+      - name: Reply back to mentions and threads
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && steps.plan.outputs.factory == 'true' }}
+        run: node scripts/factory/engage.mjs ${{ steps.plan.outputs.flag }}
+
+      - name: Nightly review and evolution
+        if: ${{ !cancelled() && steps.ready.outcome == 'success' && steps.plan.outputs.review == 'true' }}
+        env:
+          FLAG: ${{ steps.plan.outputs.flag }}
+        run: |
+          if [ -z "$FLAG" ]; then
+            (
+              git clone --quiet https://github.com/pxnz3r/x-mcp.git "$RUNNER_TEMP/x-mcp" &&
+              git -C "$RUNNER_TEMP/x-mcp" checkout --quiet 5bdd24148590e726d2c2e753815864eb5ab57070 &&
+              npm --prefix "$RUNNER_TEMP/x-mcp" install --omit=dev --no-audit --no-fund --silent &&
+              node "$RUNNER_TEMP/x-mcp/src/cli.js" sync --pages 2 --json > /dev/null &&
+              node "$RUNNER_TEMP/x-mcp/src/cli.js" list --json --limit 40 > "$RUNNER_TEMP/bookmarks-latest.json"
+            ) || echo "Bookmark sync failed; reviewing without it."
+          fi
+          node scripts/factory/evolve.mjs $FLAG
+          if [ -s "$RUNNER_TEMP/bookmarks-latest.json" ]; then
+            export REVIEW_BOOKMARKS_JSON="$RUNNER_TEMP/bookmarks-latest.json"
+          fi
+          node scripts/factory/review-day.mjs $FLAG
+
+      # always(): a failed run must still record what was already scheduled, or the next run repeats it.
+      - name: Save state
+        if: ${{ always() && steps.ready.outcome == 'success' && steps.plan.outputs.flag == '' }}
+        run: |
+          # One path at a time: a single missing path makes the whole `git add` fail.
+          for p in content/analytics content/substack content/blog; do
+            if [ -e "$p" ]; then git add "$p"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(pipeline): record run"
+            git pull --rebase --autostash origin main
+            git push
+          fi

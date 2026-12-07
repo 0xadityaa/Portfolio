@@ -1,6 +1,6 @@
 # Nightly Review Loop
 
-Automated end-of-day analytics, bookmark classification, weight evolution, and next-day planning for `@0xadityaa`. Implemented in `scripts/factory/review-day.mjs` and scheduled nightly alongside `scripts/factory/evolve.mjs` via `.github/workflows/content-evolve.yml`.
+Automated end-of-day analytics, bookmark classification, weight evolution, and next-day planning for `@0xadityaa`. Implemented in `scripts/factory/review-day.mjs` and run nightly after `scripts/factory/evolve.mjs` by the evening run of `.github/workflows/pipeline.yml`.
 
 ## Schedule
 
@@ -25,7 +25,7 @@ Automated end-of-day analytics, bookmark classification, weight evolution, and n
 - **Weight bounds:** Every weight in `topic_weights`, `hook_weights`, and `format_weights` can move at most `+-15%` per Toronto day from `day_start` and stays clamped inside `[0.5, 2.5]`. New keys cannot be invented by the model.
 - **Hard ceilings:** `daily-plan.json` is sanitized to <= 4 factory posts/day, hours `7..21` Toronto, >= 2h spacing around launches, max 2 posts of one format/day, at least one `carousel`/`thread` and one `short`/`long` per rolling 2-day window, <= 24 outbound replies/day, and <= 15 reply-backs/day.
 - **Launch override:** If tomorrow is a blog launch day (`publishedAt`) or scheduled relaunch (`content/analytics/relaunch-queue.json`), `focus.slug` is forced to that live post. Future unpublished drafts are never selected.
-- **Fallback:** Nightly review calls `runCliJson("claude", ...)` via `scripts/factory/cli-llm.mjs`, falling back automatically across `claude -> gemini -> opencode` if a CLI hits a 5-hour quota window or returns non-JSON text. `.github/workflows/content-evolve.yml` installs all three CLIs and hydrates Gemini/OpenCode credentials so fallback runs succeed in Actions too. If all three CLIs fail (`REVIEW_STUB_LLM=fail|junk`), `review-day.mjs` writes a deterministic fallback plan via `defaultPlan` (`scripts/factory/daily-plan.mjs`) so the next day's factory never stalls.
+- **Fallback:** Nightly review calls `runCliJson("claude", ...)` via `scripts/factory/cli-llm.mjs`, falling back automatically across `claude -> gemini -> opencode` if a CLI hits a 5-hour quota window or returns non-JSON text. `.github/workflows/pipeline.yml` installs all three CLIs and hydrates Gemini/OpenCode credentials so fallback runs succeed in Actions too. If all three CLIs fail (`REVIEW_STUB_LLM=fail|junk`), `review-day.mjs` writes a deterministic fallback plan via `defaultPlan` (`scripts/factory/daily-plan.mjs`) so the next day's factory never stalls.
 
 ## Manual Override
 
