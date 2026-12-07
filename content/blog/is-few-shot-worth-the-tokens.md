@@ -1,14 +1,16 @@
 ---
 title: Is Few-Shot Worth the Tokens?
-socialTitle: "Eight few-shot examples cost 418 extra tokens per request and bought 3 points of noise"
-publishedAt: '2027-01-21'
+socialTitle: >-
+  Eight few-shot examples cost 418 extra tokens per request and bought 3 points
+  of noise
+publishedAt: '2027-01-08T14:00:00Z'
 summary: >-
-  Eight examples added 3 points, inside the noise, for 418 extra tokens a query on a 0.5B model. A mismatched chat template broke where the answer is read.
+  Eight examples added 3 points, inside the noise, for 418 extra tokens a query
+  on a 0.5B model. A mismatched chat template broke where the answer is read.
 tags:
   - ai
   - llm
   - prompting
-draft: true
 ---
 
 Eight examples made my prompt 5.5 times longer and raised Qwen2.5-0.5B's accuracy on AG News from 66% to 69%, a gain inside the noise of 100 articles. A mismatched chat template did something louder: it broke the spot where I read the answer, and accuracy fell to 25%.
