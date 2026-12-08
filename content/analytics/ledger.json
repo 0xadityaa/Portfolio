@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T02:30:30.863Z",
+  "updatedAt": "2026-12-08T05:19:28.543Z",
   "account": {
     "handle": "0xadityaa",
     "followers": 33,
@@ -102,6 +102,32 @@
       "plan_date": "2026-12-07",
       "topic": "microservices",
       "created_at": "2026-12-08T02:29:56.083Z",
+      "needs_approval": true
+    },
+    {
+      "id": "reply-draft:2130148980667646269",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "the isError point is underrated. if a failed query comes back as plain text, the agent reads the error as an answer and builds on it. then you get confident wrong output instead of a retry.",
+      "target_tweet_id": "2130148980667646269",
+      "target_author": "arpit_bhayani",
+      "focus_slug": "every-mcp-server-taxes-every-prompt",
+      "plan_date": "2026-12-08",
+      "topic": "ai",
+      "created_at": "2026-12-08T05:19:14.449Z",
+      "needs_approval": true
+    },
+    {
+      "id": "reply-draft:2130114071387369931",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "reasoning tokens are billed as output, and they can dwarf the visible answer. on a hard prompt the hidden part is often most of the bill. does the display show the count per call, or just the stream?",
+      "target_tweet_id": "2130114071387369931",
+      "target_author": "simonw",
+      "focus_slug": "every-mcp-server-taxes-every-prompt",
+      "plan_date": "2026-12-08",
+      "topic": "llm",
+      "created_at": "2026-12-08T05:19:16.677Z",
       "needs_approval": true
     }
   ]
