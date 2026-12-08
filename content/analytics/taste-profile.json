@@ -1,12 +1,44 @@
 {
-  "updatedAt": null,
+  "updatedAt": "2026-12-08T11:04:50.501Z",
   "window_days": 14,
-  "topics": {},
-  "formats": {},
-  "hooks": {},
-  "top_authors": [],
+  "topics": {
+    "agent-memory-harnesses": 0.25,
+    "mcp-context-cost": 0.05,
+    "llm-evals-reliability": 0.025,
+    "other": 0.675
+  },
+  "formats": {
+    "article": 0.175,
+    "short": 0.45,
+    "carousel": 0.25,
+    "long": 0.125
+  },
+  "hooks": {
+    "other": 0.925,
+    "reader_wallet_stake": 0.05,
+    "from_scratch_build": 0.025
+  },
+  "top_authors": [
+    "boyney123",
+    "pauliusztin_",
+    "readswithravi",
+    "vineerpasam",
+    "miguelrodrov",
+    "gradient_222",
+    "shengkunye",
+    "Saboo_Shubham_",
+    "nichochar",
+    "loganzev",
+    "shannholmberg",
+    "rryssf"
+  ],
   "following_snapshot": [],
-  "taste_deltas_applied": [],
-  "confidence": 0,
-  "last_update_date": null
+  "taste_deltas_applied": [
+    "2026-12-08: topic_weights.agent-memory-harnesses: 1.4 -> 1.408",
+    "2026-12-08: format_weights.short: 1 -> 1.032",
+    "2026-12-08: format_weights.carousel: 1 -> 1.012",
+    "2026-12-08: format_weights.article: 1 -> 1.005"
+  ],
+  "confidence": 1,
+  "last_update_date": "2026-12-08"
 }

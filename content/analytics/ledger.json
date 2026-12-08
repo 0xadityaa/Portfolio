@@ -1,12 +1,30 @@
 {
-  "updatedAt": "2026-12-08T06:52:14.511Z",
+  "updatedAt": "2026-12-08T11:04:50.464Z",
   "account": {
     "handle": "0xadityaa",
-    "followers": 33,
-    "following": 108,
+    "followers": 35,
+    "following": 110,
     "baseline_38_posts_views": 1054,
     "baseline_bookmarks": 0,
-    "substack_subscribers": 0
+    "substack_subscribers": 0,
+    "history": [
+      {
+        "date": "2026-12-08",
+        "followers": 35,
+        "following": 110,
+        "verified_followers": null,
+        "posts": 0,
+        "replies": 0,
+        "reply_backs": 0,
+        "views": 0,
+        "likes": 0,
+        "bookmarks": 0,
+        "notes": [
+          "verified-follower count not collected (the SDK's follower list omits the verification flag)",
+          "profile carries the Premium check"
+        ]
+      }
+    ]
   },
   "items": [
     {
@@ -17,7 +35,19 @@
       "topic": "llm-evals-reliability",
       "hook_style": "decision_threshold",
       "scheduled_for": "2026-12-07T19:12:00.000Z",
-      "created_at": "2026-12-07T01:41:50.488Z"
+      "created_at": "2026-12-07T01:41:50.488Z",
+      "tweet_id": "2130017503183278342",
+      "url": "https://x.com/0xadityaa/status/2130017503183278342",
+      "metrics": {
+        "views": 22,
+        "likes": 1,
+        "bookmarks": 0,
+        "replies": 1,
+        "retweets": 0,
+        "bm_per_view": 0,
+        "bm_per_like": 0,
+        "checked_at": "2026-12-08T11:04:48.895Z"
+      }
     },
     {
       "id": "reply:2129753229462475207",
@@ -27,7 +57,17 @@
       "target_tweet_id": "2129721041362784583",
       "target_author": "hu_intheworld",
       "topic": "llm",
-      "created_at": "2026-12-07T01:41:53.633Z"
+      "created_at": "2026-12-07T01:41:53.633Z",
+      "metrics": {
+        "views": 12,
+        "likes": 1,
+        "bookmarks": 0,
+        "replies": 0,
+        "retweets": 0,
+        "bm_per_view": 0,
+        "bm_per_like": 0,
+        "checked_at": "2026-12-08T11:04:49.267Z"
+      }
     },
     {
       "id": "reply:2129753618790371543",
@@ -37,7 +77,17 @@
       "target_tweet_id": "2129347584938688905",
       "target_author": "mathieu_brglt",
       "topic": "microservices",
-      "created_at": "2026-12-07T01:43:26.441Z"
+      "created_at": "2026-12-07T01:43:26.441Z",
+      "metrics": {
+        "views": 0,
+        "likes": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "retweets": 0,
+        "bm_per_view": 0,
+        "bm_per_like": 0,
+        "checked_at": "2026-12-08T11:04:49.637Z"
+      }
     },
     {
       "id": "reply:2129754007656923391",
@@ -47,7 +97,17 @@
       "target_tweet_id": "2129721349061144696",
       "target_author": "ashtonchew",
       "topic": "ai",
-      "created_at": "2026-12-07T01:44:59.168Z"
+      "created_at": "2026-12-07T01:44:59.168Z",
+      "metrics": {
+        "views": 13,
+        "likes": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "retweets": 0,
+        "bm_per_view": 0,
+        "bm_per_like": 0,
+        "checked_at": "2026-12-08T11:04:50.014Z"
+      }
     },
     {
       "id": "start-here-1796616825855",
@@ -61,7 +121,17 @@
       "url": "https://x.com/0xadityaa/status/2129792780792992140",
       "scheduled_at": "2026-12-07T04:18:31.690Z",
       "created_at": "2026-12-07T04:13:45.855Z",
-      "tweet_id": "2129792780792992140"
+      "tweet_id": "2129792780792992140",
+      "metrics": {
+        "views": 53,
+        "likes": 2,
+        "bookmarks": 0,
+        "replies": 1,
+        "retweets": 0,
+        "bm_per_view": 0,
+        "bm_per_like": 0,
+        "checked_at": "2026-12-08T11:04:50.396Z"
+      }
     },
     {
       "id": "tf:12495438",

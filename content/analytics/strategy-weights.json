@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-06T14:30:00Z",
+  "updatedAt": "2026-12-08T11:04:50.464Z",
   "topic_weights": {
-    "agent-memory-harnesses": 1.4,
+    "agent-memory-harnesses": 1.408,
     "mcp-context-cost": 1.35,
     "llm-evals-reliability": 1.25,
     "inference-caching-cost": 1.2,
     "docs-for-agents": 1.15,
-    "distributed-systems": 1.0
+    "distributed-systems": 1
   },
   "hook_weights": {
     "number_contrast": 1.3,
@@ -18,7 +18,7 @@
     "definition_plus_answer": 1.1,
     "post_teardown": 1.05,
     "time_bound_clock": 1.2,
-    "end_thread_peer_question": 1.0
+    "end_thread_peer_question": 1
   },
   "slot_hours_toronto": [
     9,
@@ -36,13 +36,46 @@
     "human_approval_for_replies": true
   },
   "format_weights": {
-    "short": 1.0,
-    "long": 1.0,
-    "thread": 1.0,
-    "carousel": 1.0,
-    "quote": 1.0,
-    "article": 1.0,
-    "note": 1.0,
-    "note_image": 1.0
+    "short": 1.032,
+    "long": 1,
+    "thread": 1,
+    "carousel": 1.012,
+    "quote": 1,
+    "article": 1.005,
+    "note": 1,
+    "note_image": 1
+  },
+  "day_start": {
+    "date": "2026-12-08",
+    "topic_weights": {
+      "agent-memory-harnesses": 1.4,
+      "mcp-context-cost": 1.35,
+      "llm-evals-reliability": 1.25,
+      "inference-caching-cost": 1.2,
+      "docs-for-agents": 1.15,
+      "distributed-systems": 1
+    },
+    "hook_weights": {
+      "number_contrast": 1.3,
+      "reader_wallet_stake": 1.35,
+      "counterintuitive_measurement": 1.2,
+      "myth_plus_count": 1.15,
+      "decision_threshold": 1.1,
+      "from_scratch_build": 1.25,
+      "definition_plus_answer": 1.1,
+      "post_teardown": 1.05,
+      "time_bound_clock": 1.2,
+      "end_thread_peer_question": 1
+    },
+    "format_weights": {
+      "short": 1,
+      "long": 1,
+      "thread": 1,
+      "carousel": 1,
+      "quote": 1,
+      "article": 1,
+      "note": 1,
+      "note_image": 1
+    }
   }
 }

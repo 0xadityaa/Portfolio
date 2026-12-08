@@ -1,0 +1,247 @@
+{
+  "date": "2026-12-08",
+  "mode": "llm",
+  "plan_source": "daily-plan.mjs",
+  "generatedAt": "2026-12-08T11:04:50.464Z",
+  "snapshot": {
+    "date": "2026-12-08",
+    "followers": 35,
+    "following": 110,
+    "verified_followers": null,
+    "posts": 0,
+    "replies": 0,
+    "reply_backs": 0,
+    "views": 0,
+    "likes": 0,
+    "bookmarks": 0,
+    "notes": [
+      "verified-follower count not collected (the SDK's follower list omits the verification flag)",
+      "profile carries the Premium check"
+    ]
+  },
+  "stats": {
+    "totals": {
+      "posts": 0,
+      "launch_pieces": 0,
+      "factory_posts": 0,
+      "replies": 0,
+      "reply_backs": 0,
+      "views": 0,
+      "likes": 0,
+      "bookmarks": 0,
+      "replies_received": 0,
+      "bm_per_1k_views": 0
+    },
+    "by_format": {},
+    "by_hook_style": {},
+    "by_topic": {},
+    "by_source": {},
+    "reply_yield": {
+      "sent": 0,
+      "likes": 0,
+      "replies_earned": 0,
+      "views": 0,
+      "by_author": {}
+    },
+    "reply_back_count": 0,
+    "best_post": null,
+    "worst_post": null,
+    "follower_delta_1d": null,
+    "follower_delta_7d": null,
+    "progress": {
+      "target_verified_followers": 500,
+      "verified_followers": null,
+      "followers": 35,
+      "pct_of_target": null,
+      "followers_pct_of_target_upper_bound": 7,
+      "remaining_verified": null
+    },
+    "ledger_followers": 35
+  },
+  "bookmark_signals": {
+    "new_count": 40,
+    "total_seen": 40,
+    "by_format": {
+      "article": 7,
+      "short": 18,
+      "carousel": 10,
+      "long": 5
+    },
+    "by_hook": {
+      "other": 37,
+      "reader_wallet_stake": 2,
+      "from_scratch_build": 1
+    },
+    "by_topic": {
+      "agent-memory-harnesses": 10,
+      "mcp-context-cost": 2,
+      "llm-evals-reliability": 1,
+      "other": 27
+    },
+    "authors": [
+      "boyney123",
+      "pauliusztin_",
+      "readswithravi",
+      "vineerpasam",
+      "miguelrodrov",
+      "gradient_222",
+      "shengkunye",
+      "Saboo_Shubham_",
+      "nichochar",
+      "loganzev",
+      "shannholmberg",
+      "rryssf"
+    ]
+  },
+  "taste_profile": {
+    "updatedAt": "2026-12-08T11:04:50.501Z",
+    "window_days": 14,
+    "topics": {
+      "agent-memory-harnesses": 0.25,
+      "mcp-context-cost": 0.05,
+      "llm-evals-reliability": 0.025,
+      "other": 0.675
+    },
+    "formats": {
+      "article": 0.175,
+      "short": 0.45,
+      "carousel": 0.25,
+      "long": 0.125
+    },
+    "hooks": {
+      "other": 0.925,
+      "reader_wallet_stake": 0.05,
+      "from_scratch_build": 0.025
+    },
+    "top_authors": [
+      "boyney123",
+      "pauliusztin_",
+      "readswithravi",
+      "vineerpasam",
+      "miguelrodrov",
+      "gradient_222",
+      "shengkunye",
+      "Saboo_Shubham_",
+      "nichochar",
+      "loganzev",
+      "shannholmberg",
+      "rryssf"
+    ],
+    "following_snapshot": [],
+    "taste_deltas_applied": [
+      "2026-12-08: topic_weights.agent-memory-harnesses: 1.4 -> 1.408",
+      "2026-12-08: format_weights.short: 1 -> 1.032",
+      "2026-12-08: format_weights.carousel: 1 -> 1.012",
+      "2026-12-08: format_weights.article: 1 -> 1.005"
+    ],
+    "confidence": 1,
+    "last_update_date": "2026-12-08"
+  },
+  "items": [],
+  "review": {
+    "what_worked": [
+      "Nothing to measure: zero posts, replies, and views were logged for 2026-12-08, so no format, hook, or topic can be called a winner."
+    ],
+    "what_didnt": [
+      "No activity was recorded and no plan ran, so the day produced no data. This looks like a pipeline or logging gap, or an idle day, and it should be checked.",
+      "With 35 followers and no follower delta, any conclusion about growth would be noise."
+    ],
+    "lessons": [
+      "Zero data means weights stay put. Do not infer anything from an empty day.",
+      "Tomorrow is the launch of is-temperature-zero-deterministic, so lead with a concrete measurable claim from that post and keep every piece pointed at it.",
+      "Spend the replies on the small-breakout and anchor VIPs, where a reply can reach new readers. Aim for substantive replies, not volume.",
+      "Include at least one carousel and one short or long across today and tomorrow, as the hard limits require. Use the slots that the launch pieces leave free.",
+      "Treat the bookmark signals as priors only. Saves lean toward short and carousel formats and agent-memory topics, but 40 saves from 12 authors is too small a sample to act on."
+    ],
+    "weight_changes": {
+      "topic_weights": {},
+      "hook_weights": {},
+      "format_weights": {}
+    },
+    "plan": {
+      "focus": {
+        "slug": "is-temperature-zero-deterministic",
+        "topic": "llm-evals-reliability",
+        "reason": "Tomorrow is the launch day for this post, so the focus slug is fixed. Reliability and measurement fit the evals topic weight.",
+        "angle": "Setting temperature to zero does not make an LLM deterministic, and the cost shows up when you rely on it in tests and evals."
+      },
+      "factory_posts": [
+        {
+          "hour": 14,
+          "format": "carousel",
+          "hook_style": "counterintuitive_measurement",
+          "angle": "Walk through why temperature zero still gives different outputs across runs, one cause per slide, ending on what to do about it in an eval harness."
+        }
+      ],
+      "substack_note": {
+        "hour": 10,
+        "kind": "note",
+        "angle": "One short observation: a test that passes at temperature zero can still be flaky, and what to check first."
+      },
+      "reply_budget": 6,
+      "reply_back_budget": 12,
+      "vip_focus": [
+        "simonw",
+        "hwchase17",
+        "_avichawla",
+        "pauliusztin_",
+        "boyney123",
+        "arjunkmrm",
+        "samzliu",
+        "wjayesh"
+      ]
+    },
+    "watchlist_add": [],
+    "watchlist_drop": []
+  },
+  "plan": {
+    "version": 1,
+    "date": "2026-12-09",
+    "generatedAt": "2026-12-08T11:04:59.716Z",
+    "generatedBy": "review-day",
+    "focus": {
+      "slug": "is-temperature-zero-deterministic",
+      "topic": "llm-evals-reliability",
+      "reason": "launch day",
+      "angle": "Setting temperature to zero does not make an LLM deterministic, and the cost shows up when you rely on it in tests and evals."
+    },
+    "factory_posts": [
+      {
+        "hour": 14,
+        "format": "short",
+        "hook_style": "counterintuitive_measurement",
+        "angle": "Walk through why temperature zero still gives different outputs across runs, one cause per slide, ending on what to do about it in an eval harness."
+      }
+    ],
+    "substack_note": {
+      "hour": 10,
+      "kind": "note",
+      "angle": "One short observation: a test that passes at temperature zero can still be flaky, and what to check first."
+    },
+    "reply_budget": 6,
+    "reply_back_budget": 12,
+    "vip_focus": [
+      "simonw",
+      "hwchase17",
+      "_avichawla",
+      "pauliusztin_",
+      "boyney123",
+      "arjunkmrm"
+    ],
+    "lessons": [
+      "Zero data means weights stay put. Do not infer anything from an empty day.",
+      "Tomorrow is the launch of is-temperature-zero-deterministic, so lead with a concrete measurable claim from that post and keep every piece pointed at it.",
+      "Spend the replies on the small-breakout and anchor VIPs, where a reply can reach new readers. Aim for substantive replies, not volume.",
+      "Include at least one carousel and one short or long across today and tomorrow, as the hard limits require. Use the slots that the launch pieces leave free.",
+      "Treat the bookmark signals as priors only. Saves lean toward short and carousel formats and agent-memory topics, but 40 saves from 12 authors is too small a sample to act on."
+    ]
+  },
+  "applied": [
+    "guardrail: format mix: carousel became short to keep short/long in rotation",
+    "taste: topic_weights.agent-memory-harnesses: 1.4 -> 1.408",
+    "taste: format_weights.short: 1 -> 1.032",
+    "taste: format_weights.carousel: 1 -> 1.012",
+    "taste: format_weights.article: 1 -> 1.005"
+  ],
+  "notes": []
+}

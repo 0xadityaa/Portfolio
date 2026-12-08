@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "date": "2026-12-09",
+  "generatedAt": "2026-12-08T11:04:59.716Z",
+  "generatedBy": "review-day",
+  "focus": {
+    "slug": "is-temperature-zero-deterministic",
+    "topic": "llm-evals-reliability",
+    "reason": "launch day",
+    "angle": "Setting temperature to zero does not make an LLM deterministic, and the cost shows up when you rely on it in tests and evals."
+  },
+  "factory_posts": [
+    {
+      "hour": 14,
+      "format": "short",
+      "hook_style": "counterintuitive_measurement",
+      "angle": "Walk through why temperature zero still gives different outputs across runs, one cause per slide, ending on what to do about it in an eval harness."
+    }
+  ],
+  "substack_note": {
+    "hour": 10,
+    "kind": "note",
+    "angle": "One short observation: a test that passes at temperature zero can still be flaky, and what to check first."
+  },
+  "reply_budget": 6,
+  "reply_back_budget": 12,
+  "vip_focus": [
+    "simonw",
+    "hwchase17",
+    "_avichawla",
+    "pauliusztin_",
+    "boyney123",
+    "arjunkmrm"
+  ],
+  "lessons": [
+    "Zero data means weights stay put. Do not infer anything from an empty day.",
+    "Tomorrow is the launch of is-temperature-zero-deterministic, so lead with a concrete measurable claim from that post and keep every piece pointed at it.",
+    "Spend the replies on the small-breakout and anchor VIPs, where a reply can reach new readers. Aim for substantive replies, not volume.",
+    "Include at least one carousel and one short or long across today and tomorrow, as the hard limits require. Use the slots that the launch pieces leave free.",
+    "Treat the bookmark signals as priors only. Saves lean toward short and carousel formats and agent-memory topics, but 40 saves from 12 authors is too small a sample to act on."
+  ]
+}
