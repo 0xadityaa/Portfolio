@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T04:19:29.504Z",
+  "updatedAt": "2026-12-08T02:30:30.863Z",
   "account": {
     "handle": "0xadityaa",
     "followers": 33,
@@ -62,6 +62,47 @@
       "scheduled_at": "2026-12-07T04:18:31.690Z",
       "created_at": "2026-12-07T04:13:45.855Z",
       "tweet_id": "2129792780792992140"
+    },
+    {
+      "id": "tf:12495438",
+      "kind": "x_article",
+      "format": "article",
+      "typefully_draft_id": 12495438,
+      "topic": "llm-evals-reliability",
+      "series": "your eval is lying",
+      "hook_style": "number_contrast",
+      "focus_slug": "why-agent-memory-fails-after-retrieval",
+      "plan_date": "2026-12-07",
+      "plan_index": 0,
+      "has_substack_note": false,
+      "scheduled_for": "2026-12-08T14:12:00.000Z",
+      "created_at": "2026-12-08T02:28:33.632Z"
+    },
+    {
+      "id": "reply-draft:2130052230506275106",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "reranking is where the p99 hides. diversity passes like MMR are O(k²) over candidates, so cap the ranked set before it, not after. a few hundred in, the rerank cost is basically free.",
+      "target_tweet_id": "2130052230506275106",
+      "target_author": "pauliusztin_",
+      "focus_slug": "why-agent-memory-fails-after-retrieval",
+      "plan_date": "2026-12-07",
+      "topic": "architecture",
+      "created_at": "2026-12-08T02:29:51.505Z",
+      "needs_approval": true
+    },
+    {
+      "id": "reply-draft:2129984464352690333",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "skills on the same server also dodge version drift. a skill in a separate repo keeps telling the model to call a tool you renamed last week, and nothing errors, the agent just flails",
+      "target_tweet_id": "2129984464352690333",
+      "target_author": "fastmcp",
+      "focus_slug": "why-agent-memory-fails-after-retrieval",
+      "plan_date": "2026-12-07",
+      "topic": "microservices",
+      "created_at": "2026-12-08T02:29:56.083Z",
+      "needs_approval": true
     }
   ]
 }

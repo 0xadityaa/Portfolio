@@ -10,6 +10,9 @@ tags:
   - agents
   - memory
   - retrieval
+devto_url: >-
+  https://dev.to/0xadityaa/your-agent-found-the-memory-and-still-missed-27-to-89-from-one-date-3p59
+crosspost_issue: 'https://github.com/0xadityaa/Portfolio/issues/190'
 ---
 
 Your memory layer can fetch the exact right note and still hand your user a wrong answer. In a 400-question [LoCoMo](https://arxiv.org/abs/2402.17753) run against [Hivemind](https://gethivemind.xyz), my hybrid search hit the supporting turn 72.0% of the time in both passes, yet temporal accuracy jumped from 27.3% to 88.9% without changing a single retrieved memory.
