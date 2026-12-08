@@ -205,7 +205,39 @@
       },
       "skipped": {},
       "updatedAt": "2026-12-08T02:28:33.526Z"
+    },
+    "double-an-agents-steps-and-its-input-nearly-quadruples": {
+      "publishedAt": "2026-12-16T14:00:00Z",
+      "pieces": {
+        "article": {
+          "draftId": 12519470,
+          "scheduledFor": "2026-12-16T17:00:00.000Z",
+          "title": "launch / double-an-agents-steps-and-its-input-nearly-quadruples / article"
+        },
+        "thread": {
+          "draftId": 12519473,
+          "scheduledFor": "2026-12-16T22:00:00.000Z",
+          "title": "launch / double-an-agents-steps-and-its-input-nearly-quadruples / thread"
+        },
+        "long": {
+          "draftId": 12519475,
+          "scheduledFor": "2026-12-18T14:30:00.000Z",
+          "title": "launch / double-an-agents-steps-and-its-input-nearly-quadruples / long"
+        },
+        "followup-1": {
+          "draftId": 12519476,
+          "scheduledFor": "2026-12-24T00:00:00.000Z",
+          "title": "launch / double-an-agents-steps-and-its-input-nearly-quadruples / followup-1"
+        },
+        "followup-2": {
+          "draftId": 12519477,
+          "scheduledFor": "2026-12-31T00:00:00.000Z",
+          "title": "launch / double-an-agents-steps-and-its-input-nearly-quadruples / followup-2"
+        }
+      },
+      "skipped": {},
+      "updatedAt": "2026-12-08T23:43:40.474Z"
     }
   },
-  "updatedAt": "2026-12-08T02:28:33.526Z"
+  "updatedAt": "2026-12-08T23:43:40.474Z"
 }

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08T11:04:50.464Z",
+  "updatedAt": "2026-12-08T23:45:27.377Z",
   "account": {
     "handle": "0xadityaa",
     "followers": 35,
@@ -198,6 +198,48 @@
       "plan_date": "2026-12-08",
       "topic": "llm",
       "created_at": "2026-12-08T05:19:16.677Z",
+      "needs_approval": true
+    },
+    {
+      "id": "tf:12519510",
+      "kind": "post",
+      "format": "long",
+      "typefully_draft_id": 12519510,
+      "target_tweet_id": null,
+      "topic": "mcp-context-cost",
+      "series": "the token bill",
+      "hook_style": "from_scratch_build",
+      "focus_slug": "every-mcp-server-taxes-every-prompt",
+      "plan_date": "2026-12-08",
+      "plan_index": 0,
+      "has_substack_note": false,
+      "scheduled_for": "2026-12-09T00:12:00.000Z",
+      "created_at": "2026-12-08T23:43:40.590Z"
+    },
+    {
+      "id": "reply-draft:2130356115888066938",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "lazy loading tool defs is the real win. ten MCP servers push about 24k tokens into every request, 92% of a short prompt. but \"pay\" as a command still needs the approval gate outside the model",
+      "target_tweet_id": "2130356115888066938",
+      "target_author": "HalseyHuth",
+      "focus_slug": "every-mcp-server-taxes-every-prompt",
+      "plan_date": "2026-12-08",
+      "topic": "mcp",
+      "created_at": "2026-12-08T23:44:41.337Z",
+      "needs_approval": true
+    },
+    {
+      "id": "reply-draft:2130316973280268542",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "agents acting as you is worse than the credential leak. the reviewer can't tell who wrote it, and the audit log says a human did. give the agent its own identity and a proxy that holds the secrets.",
+      "target_tweet_id": "2130316973280268542",
+      "target_author": "insecureagents",
+      "focus_slug": "every-mcp-server-taxes-every-prompt",
+      "plan_date": "2026-12-08",
+      "topic": "ai",
+      "created_at": "2026-12-08T23:45:19.466Z",
       "needs_approval": true
     }
   ]
