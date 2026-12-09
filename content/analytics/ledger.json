@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T02:00:15.767Z",
+  "updatedAt": "2026-12-09T04:59:27.526Z",
   "account": {
     "handle": "0xadityaa",
     "followers": 35,
@@ -253,6 +253,19 @@
       "plan_date": "2026-12-08",
       "topic": "architecture",
       "created_at": "2026-12-09T02:00:04.167Z",
+      "needs_approval": true
+    },
+    {
+      "id": "reply-draft:2130381209163170159",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "judge scores drift with the judge model too. swap the judge version and last month's 'improvement' can vanish. pin the judge and re-score a frozen set of old runs before you trust any trend",
+      "target_tweet_id": "2130381209163170159",
+      "target_author": "zachlloydtweets",
+      "focus_slug": "every-mcp-server-taxes-every-prompt",
+      "plan_date": "2026-12-08",
+      "topic": "llm",
+      "created_at": "2026-12-09T04:59:19.481Z",
       "needs_approval": true
     }
   ]
