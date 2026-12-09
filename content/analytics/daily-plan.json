@@ -1,26 +1,26 @@
 {
   "version": 1,
-  "date": "2026-12-09",
-  "generatedAt": "2026-12-08T11:04:59.716Z",
+  "date": "2026-12-10",
+  "generatedAt": "2026-12-09T11:47:47.870Z",
   "generatedBy": "review-day",
   "focus": {
-    "slug": "is-temperature-zero-deterministic",
-    "topic": "llm-evals-reliability",
-    "reason": "launch day",
-    "angle": "Setting temperature to zero does not make an LLM deterministic, and the cost shows up when you rely on it in tests and evals."
+    "slug": "prompt-caching-rewards-boring-prompts",
+    "topic": "inference-caching-cost",
+    "reason": "relaunch day",
+    "angle": "Prompt caching only pays off when the stable prefix stays byte-identical, so a prompt that changes a little each call quietly pays full price."
   },
   "factory_posts": [
     {
-      "hour": 14,
-      "format": "short",
-      "hook_style": "counterintuitive_measurement",
-      "angle": "Walk through why temperature zero still gives different outputs across runs, one cause per slide, ending on what to do about it in an eval harness."
+      "hour": 15,
+      "format": "carousel",
+      "hook_style": "reader_wallet_stake",
+      "angle": "One slide per way a prompt prefix breaks the cache, such as timestamps, reordered tools and user names up top, ending on a rule for keeping the prefix stable."
     }
   ],
   "substack_note": {
     "hour": 10,
     "kind": "note",
-    "angle": "One short observation: a test that passes at temperature zero can still be flaky, and what to check first."
+    "angle": "One short observation: a cache hit depends on the first bytes of the prompt, so move anything that changes to the end and check the hit rate before blaming the model."
   },
   "reply_budget": 6,
   "reply_back_budget": 12,
@@ -29,14 +29,14 @@
     "hwchase17",
     "_avichawla",
     "pauliusztin_",
-    "boyney123",
-    "arjunkmrm"
+    "arjunkmrm",
+    "mathieu_brglt"
   ],
   "lessons": [
-    "Zero data means weights stay put. Do not infer anything from an empty day.",
-    "Tomorrow is the launch of is-temperature-zero-deterministic, so lead with a concrete measurable claim from that post and keep every piece pointed at it.",
-    "Spend the replies on the small-breakout and anchor VIPs, where a reply can reach new readers. Aim for substantive replies, not volume.",
-    "Include at least one carousel and one short or long across today and tomorrow, as the hard limits require. Use the slots that the launch pieces leave free.",
-    "Treat the bookmark signals as priors only. Saves lean toward short and carousel formats and agent-memory topics, but 40 saves from 12 authors is too small a sample to act on."
+    "Zero posts and zero views today means no signal. Leave weights alone and do not infer anything from the empty day.",
+    "Follower count rose 38 with a delta of 3 despite no activity, so treat it as noise from a tiny sample, not evidence for any format or topic.",
+    "Tomorrow is a relaunch of prompt-caching-rewards-boring-prompts, so lead with one concrete measurable claim from that post and point every piece at it.",
+    "Put the replies on small-breakout and anchor VIPs where a substantive reply can reach new readers, and favour quality over volume.",
+    "Bookmark signals lean toward short formats and agent-memory topics, but 3 new saves is far too small a sample to act on. Use a carousel in the free slot to satisfy the format limits."
   ]
 }

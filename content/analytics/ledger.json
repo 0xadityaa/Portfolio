@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-09T04:59:27.526Z",
+  "updatedAt": "2026-12-09T11:47:41.025Z",
   "account": {
     "handle": "0xadityaa",
-    "followers": 35,
+    "followers": 38,
     "following": 110,
     "baseline_38_posts_views": 1054,
     "baseline_bookmarks": 0,
@@ -11,6 +11,22 @@
       {
         "date": "2026-12-08",
         "followers": 35,
+        "following": 110,
+        "verified_followers": null,
+        "posts": 0,
+        "replies": 0,
+        "reply_backs": 0,
+        "views": 0,
+        "likes": 0,
+        "bookmarks": 0,
+        "notes": [
+          "verified-follower count not collected (the SDK's follower list omits the verification flag)",
+          "profile carries the Premium check"
+        ]
+      },
+      {
+        "date": "2026-12-09",
+        "followers": 38,
         "following": 110,
         "verified_followers": null,
         "posts": 0,
@@ -39,14 +55,14 @@
       "tweet_id": "2130017503183278342",
       "url": "https://x.com/0xadityaa/status/2130017503183278342",
       "metrics": {
-        "views": 22,
+        "views": 24,
         "likes": 1,
         "bookmarks": 0,
         "replies": 1,
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-08T11:04:48.895Z"
+        "checked_at": "2026-12-09T11:47:38.987Z"
       }
     },
     {
@@ -59,14 +75,14 @@
       "topic": "llm",
       "created_at": "2026-12-07T01:41:53.633Z",
       "metrics": {
-        "views": 12,
+        "views": 13,
         "likes": 1,
         "bookmarks": 0,
         "replies": 0,
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-08T11:04:49.267Z"
+        "checked_at": "2026-12-09T11:47:39.443Z"
       }
     },
     {
@@ -86,7 +102,7 @@
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-08T11:04:49.637Z"
+        "checked_at": "2026-12-09T11:47:39.822Z"
       }
     },
     {
@@ -106,7 +122,7 @@
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-08T11:04:50.014Z"
+        "checked_at": "2026-12-09T11:47:40.204Z"
       }
     },
     {
@@ -130,7 +146,7 @@
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-08T11:04:50.396Z"
+        "checked_at": "2026-12-09T11:47:40.591Z"
       }
     },
     {
@@ -214,7 +230,19 @@
       "plan_index": 0,
       "has_substack_note": false,
       "scheduled_for": "2026-12-09T00:12:00.000Z",
-      "created_at": "2026-12-08T23:43:40.590Z"
+      "created_at": "2026-12-08T23:43:40.590Z",
+      "tweet_id": "2130455388428673227",
+      "url": "https://x.com/0xadityaa/status/2130455388428673227",
+      "metrics": {
+        "views": 51,
+        "likes": 2,
+        "bookmarks": 0,
+        "replies": 4,
+        "retweets": 0,
+        "bm_per_view": 0,
+        "bm_per_like": 0,
+        "checked_at": "2026-12-09T11:47:40.969Z"
+      }
     },
     {
       "id": "reply-draft:2130356115888066938",
@@ -267,6 +295,22 @@
       "topic": "llm",
       "created_at": "2026-12-09T04:59:19.481Z",
       "needs_approval": true
+    },
+    {
+      "id": "tf:12530775",
+      "kind": "post",
+      "format": "short",
+      "typefully_draft_id": 12530775,
+      "target_tweet_id": null,
+      "topic": "llm-evals-reliability",
+      "series": "your eval is lying",
+      "hook_style": "counterintuitive_measurement",
+      "focus_slug": "five-percent-a-day-sounds-gentle",
+      "plan_date": "2026-12-09",
+      "plan_index": 0,
+      "has_substack_note": false,
+      "scheduled_for": "2026-12-09T19:12:00.000Z",
+      "created_at": "2026-12-09T11:46:22.180Z"
     }
   ]
 }

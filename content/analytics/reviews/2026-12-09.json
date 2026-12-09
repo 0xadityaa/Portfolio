@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-09",
+  "mode": "llm",
+  "plan_source": "daily-plan.mjs",
+  "generatedAt": "2026-12-09T11:47:41.025Z",
+  "snapshot": {
+    "date": "2026-12-09",
+    "followers": 38,
+    "following": 110,
+    "verified_followers": null,
+    "posts": 0,
+    "replies": 0,
+    "reply_backs": 0,
+    "views": 0,
+    "likes": 0,
+    "bookmarks": 0,
+    "notes": [
+      "verified-follower count not collected (the SDK's follower list omits the verification flag)",
+      "profile carries the Premium check"
+    ]
+  },
+  "stats": {
+    "totals": {
+      "posts": 0,
+      "launch_pieces": 0,
+      "factory_posts": 0,
+      "replies": 0,
+      "reply_backs": 0,
+      "views": 0,
+      "likes": 0,
+      "bookmarks": 0,
+      "replies_received": 0,
+      "bm_per_1k_views": 0
+    },
+    "by_format": {},
+    "by_hook_style": {},
+    "by_topic": {},
+    "by_source": {},
+    "reply_yield": {
+      "sent": 0,
+      "likes": 0,
+      "replies_earned": 0,
+      "views": 0,
+      "by_author": {}
+    },
+    "reply_back_count": 0,
+    "best_post": null,
+    "worst_post": null,
+    "follower_delta_1d": 3,
+    "follower_delta_7d": 3,
+    "progress": {
+      "target_verified_followers": 500,
+      "verified_followers": null,
+      "followers": 38,
+      "pct_of_target": null,
+      "followers_pct_of_target_upper_bound": 7.6,
+      "remaining_verified": null
+    },
+    "ledger_followers": 38
+  },
+  "bookmark_signals": {
+    "new_count": 3,
+    "total_seen": 43,
+    "by_format": {
+      "short": 3
+    },
+    "by_hook": {
+      "other": 3
+    },
+    "by_topic": {
+      "agent-memory-harnesses": 3
+    },
+    "authors": [
+      "ClaudeDevs",
+      "LangChain"
+    ]
+  },
+  "taste_profile": {
+    "updatedAt": "2026-12-09T11:47:41.055Z",
+    "window_days": 14,
+    "topics": {
+      "agent-memory-harnesses": 0.475,
+      "mcp-context-cost": 0.035,
+      "llm-evals-reliability": 0.017,
+      "other": 0.472
+    },
+    "formats": {
+      "article": 0.122,
+      "short": 0.615,
+      "carousel": 0.175,
+      "long": 0.087
+    },
+    "hooks": {
+      "other": 0.948,
+      "reader_wallet_stake": 0.035,
+      "from_scratch_build": 0.017
+    },
+    "top_authors": [
+      "ClaudeDevs",
+      "LangChain"
+    ],
+    "following_snapshot": [],
+    "taste_deltas_applied": [
+      "2026-12-08: topic_weights.agent-memory-harnesses: 1.4 -> 1.408",
+      "2026-12-08: format_weights.short: 1 -> 1.032",
+      "2026-12-08: format_weights.carousel: 1 -> 1.012",
+      "2026-12-08: format_weights.article: 1 -> 1.005",
+      "2026-12-09: topic_weights.agent-memory-harnesses: 1.408 -> 1.439",
+      "2026-12-09: format_weights.short: 1.032 -> 1.081",
+      "2026-12-09: format_weights.carousel: 1.012 -> 1.017"
+    ],
+    "confidence": 1,
+    "last_update_date": "2026-12-09"
+  },
+  "items": [],
+  "review": {
+    "what_worked": [],
+    "what_didnt": [],
+    "lessons": [
+      "Zero posts and zero views today means no signal. Leave weights alone and do not infer anything from the empty day.",
+      "Follower count rose 38 with a delta of 3 despite no activity, so treat it as noise from a tiny sample, not evidence for any format or topic.",
+      "Tomorrow is a relaunch of prompt-caching-rewards-boring-prompts, so lead with one concrete measurable claim from that post and point every piece at it.",
+      "Put the replies on small-breakout and anchor VIPs where a substantive reply can reach new readers, and favour quality over volume.",
+      "Bookmark signals lean toward short formats and agent-memory topics, but 3 new saves is far too small a sample to act on. Use a carousel in the free slot to satisfy the format limits."
+    ],
+    "weight_changes": {
+      "topic_weights": {},
+      "hook_weights": {},
+      "format_weights": {}
+    },
+    "plan": {
+      "focus": {
+        "slug": "prompt-caching-rewards-boring-prompts",
+        "topic": "inference-caching-cost",
+        "reason": "relaunch day",
+        "angle": "Prompt caching only pays off when the stable prefix stays byte-identical, so a prompt that changes a little each call quietly pays full price."
+      },
+      "factory_posts": [
+        {
+          "hour": 15,
+          "format": "carousel",
+          "hook_style": "reader_wallet_stake",
+          "angle": "One slide per way a prompt prefix breaks the cache, such as timestamps, reordered tools and user names up top, ending on a rule for keeping the prefix stable."
+        }
+      ],
+      "substack_note": {
+        "hour": 10,
+        "kind": "note",
+        "angle": "One short observation: a cache hit depends on the first bytes of the prompt, so move anything that changes to the end and check the hit rate before blaming the model."
+      },
+      "reply_budget": 6,
+      "reply_back_budget": 12,
+      "vip_focus": [
+        "simonw",
+        "hwchase17",
+        "_avichawla",
+        "pauliusztin_",
+        "arjunkmrm",
+        "mathieu_brglt"
+      ]
+    },
+    "watchlist_add": [],
+    "watchlist_drop": []
+  },
+  "plan": {
+    "version": 1,
+    "date": "2026-12-10",
+    "generatedAt": "2026-12-09T11:47:47.870Z",
+    "generatedBy": "review-day",
+    "focus": {
+      "slug": "prompt-caching-rewards-boring-prompts",
+      "topic": "inference-caching-cost",
+      "reason": "relaunch day",
+      "angle": "Prompt caching only pays off when the stable prefix stays byte-identical, so a prompt that changes a little each call quietly pays full price."
+    },
+    "factory_posts": [
+      {
+        "hour": 15,
+        "format": "carousel",
+        "hook_style": "reader_wallet_stake",
+        "angle": "One slide per way a prompt prefix breaks the cache, such as timestamps, reordered tools and user names up top, ending on a rule for keeping the prefix stable."
+      }
+    ],
+    "substack_note": {
+      "hour": 10,
+      "kind": "note",
+      "angle": "One short observation: a cache hit depends on the first bytes of the prompt, so move anything that changes to the end and check the hit rate before blaming the model."
+    },
+    "reply_budget": 6,
+    "reply_back_budget": 12,
+    "vip_focus": [
+      "simonw",
+      "hwchase17",
+      "_avichawla",
+      "pauliusztin_",
+      "arjunkmrm",
+      "mathieu_brglt"
+    ],
+    "lessons": [
+      "Zero posts and zero views today means no signal. Leave weights alone and do not infer anything from the empty day.",
+      "Follower count rose 38 with a delta of 3 despite no activity, so treat it as noise from a tiny sample, not evidence for any format or topic.",
+      "Tomorrow is a relaunch of prompt-caching-rewards-boring-prompts, so lead with one concrete measurable claim from that post and point every piece at it.",
+      "Put the replies on small-breakout and anchor VIPs where a substantive reply can reach new readers, and favour quality over volume.",
+      "Bookmark signals lean toward short formats and agent-memory topics, but 3 new saves is far too small a sample to act on. Use a carousel in the free slot to satisfy the format limits."
+    ]
+  },
+  "applied": [
+    "taste: topic_weights.agent-memory-harnesses: 1.408 -> 1.439",
+    "taste: format_weights.short: 1.032 -> 1.081",
+    "taste: format_weights.carousel: 1.012 -> 1.017"
+  ],
+  "notes": []
+}
