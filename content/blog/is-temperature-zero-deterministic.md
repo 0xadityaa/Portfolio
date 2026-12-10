@@ -13,6 +13,9 @@ tags:
   - sampling
   - determinism
   - ai
+devto_url: >-
+  https://dev.to/0xadityaa/if-your-tests-assume-temperature-0-repeats-bf16-batching-changed-75-of-200-outputs-5hio
+crosspost_issue: 'https://github.com/0xadityaa/Portfolio/issues/191'
 ---
 
 I asked a small model for the capital of Australia at temperature 0, a hundred times. It said Sydney a hundred times. Perfectly consistent, perfectly wrong.
