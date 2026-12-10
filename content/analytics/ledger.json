@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T06:23:27.516Z",
+  "updatedAt": "2026-12-10T08:59:21.955Z",
   "account": {
     "handle": "0xadityaa",
     "followers": 38,
@@ -353,6 +353,32 @@
       "plan_date": "2026-12-10",
       "topic": "ai",
       "created_at": "2026-12-10T06:23:22.350Z",
+      "needs_approval": true
+    },
+    {
+      "id": "reply-draft:2130925265610211795",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "the filter part bites hardest. post-filtering at ef_search=40 with a tenant owning 1% of the index leaves you ~0 eligible hits in the candidate list, so recall collapses while latency looks great",
+      "target_tweet_id": "2130925265610211795",
+      "target_author": "_avichawla",
+      "focus_slug": "prompt-caching-rewards-boring-prompts",
+      "plan_date": "2026-12-10",
+      "topic": "ai",
+      "created_at": "2026-12-10T08:59:12.446Z",
+      "needs_approval": true
+    },
+    {
+      "id": "reply-draft:2130840885923565868",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "35B-A3B only activates 3B per token, but you still pay memory for all 35B of weights plus KV cache that grows with context. so the 50GB is the floor, a long prompt pushes it higher",
+      "target_tweet_id": "2130840885923565868",
+      "target_author": "simonw",
+      "focus_slug": "prompt-caching-rewards-boring-prompts",
+      "plan_date": "2026-12-10",
+      "topic": "ai",
+      "created_at": "2026-12-10T08:59:14.936Z",
       "needs_approval": true
     }
   ]
