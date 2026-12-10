@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T03:30:56.153Z",
+  "updatedAt": "2026-12-10T06:23:27.516Z",
   "account": {
     "handle": "0xadityaa",
     "followers": 38,
@@ -311,6 +311,49 @@
       "has_substack_note": false,
       "scheduled_for": "2026-12-09T19:12:00.000Z",
       "created_at": "2026-12-09T11:46:22.180Z"
+    },
+    {
+      "id": "tf:12552013",
+      "kind": "post",
+      "format": "carousel",
+      "typefully_draft_id": 12552013,
+      "target_tweet_id": null,
+      "topic": "inference-caching-cost",
+      "series": "the cheap model trap",
+      "hook_style": "reader_wallet_stake",
+      "focus_slug": "prompt-caching-rewards-boring-prompts",
+      "plan_date": "2026-12-10",
+      "plan_index": 0,
+      "has_substack_note": true,
+      "substack_note_kind": "note",
+      "scheduled_for": "2026-12-10T19:12:00.000Z",
+      "created_at": "2026-12-10T06:22:09.094Z"
+    },
+    {
+      "id": "reply-draft:2130831125681693005",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "small models fail on schema drift more than SQL syntax. feed the table DDL plus 3 sample rows in the prompt, not just column names, and a 4B stops guessing at join keys and value formats",
+      "target_tweet_id": "2130831125681693005",
+      "target_author": "simonw",
+      "focus_slug": "prompt-caching-rewards-boring-prompts",
+      "plan_date": "2026-12-10",
+      "topic": "llm",
+      "created_at": "2026-12-10T06:23:08.758Z",
+      "needs_approval": true
+    },
+    {
+      "id": "reply-draft:2130889970227585461",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "persistent is the catch. an agent that keeps retrying a failing tool call in Slack burns tokens each loop, and the thread looks busy. cap retries and make it say when it's stuck",
+      "target_tweet_id": "2130889970227585461",
+      "target_author": "samecrowder",
+      "focus_slug": "prompt-caching-rewards-boring-prompts",
+      "plan_date": "2026-12-10",
+      "topic": "ai",
+      "created_at": "2026-12-10T06:23:22.350Z",
+      "needs_approval": true
     }
   ]
 }
