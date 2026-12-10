@@ -1,0 +1,296 @@
+{
+  "date": "2026-12-10",
+  "mode": "llm",
+  "plan_source": "daily-plan.mjs",
+  "generatedAt": "2026-12-10T14:40:51.400Z",
+  "snapshot": {
+    "date": "2026-12-10",
+    "followers": 39,
+    "following": 109,
+    "verified_followers": null,
+    "posts": 1,
+    "replies": 0,
+    "reply_backs": 0,
+    "views": 5,
+    "likes": 0,
+    "bookmarks": 0,
+    "notes": [
+      "verified-follower count not collected (the SDK's follower list omits the verification flag)",
+      "profile carries the Premium check"
+    ]
+  },
+  "stats": {
+    "totals": {
+      "posts": 1,
+      "launch_pieces": 1,
+      "factory_posts": 0,
+      "replies": 0,
+      "reply_backs": 0,
+      "views": 5,
+      "likes": 0,
+      "bookmarks": 0,
+      "replies_received": 0,
+      "bm_per_1k_views": 0
+    },
+    "by_format": {
+      "long": {
+        "n": 1,
+        "views": 5,
+        "likes": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "bm_per_1k_views": 0
+      }
+    },
+    "by_hook_style": {},
+    "by_topic": {
+      "every-mcp-server-taxes-every-prompt": {
+        "n": 1,
+        "views": 5,
+        "likes": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "bm_per_1k_views": 0
+      }
+    },
+    "by_source": {
+      "launch:long": {
+        "n": 1,
+        "views": 5,
+        "likes": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "bm_per_1k_views": 0
+      }
+    },
+    "reply_yield": {
+      "sent": 0,
+      "likes": 0,
+      "replies_earned": 0,
+      "views": 0,
+      "by_author": {}
+    },
+    "reply_back_count": 0,
+    "best_post": {
+      "url": "https://x.com/0xadityaa/status/2131033706752287159",
+      "source": "launch",
+      "piece": "long",
+      "preview": "Ten MCP servers add 23,895 tokens to every request, before you type a word.\n\nI started 11 popular...",
+      "views": 5,
+      "likes": 0,
+      "replies": 0,
+      "retweets": 0,
+      "bookmarks": 0,
+      "bm_per_1k_views": 0,
+      "checked_at": "2026-12-10T14:40:52.247Z"
+    },
+    "worst_post": null,
+    "follower_delta_1d": 1,
+    "follower_delta_7d": 4,
+    "progress": {
+      "target_verified_followers": 500,
+      "verified_followers": null,
+      "followers": 39,
+      "pct_of_target": null,
+      "followers_pct_of_target_upper_bound": 7.8,
+      "remaining_verified": null
+    },
+    "ledger_followers": 39
+  },
+  "bookmark_signals": {
+    "new_count": 4,
+    "total_seen": 47,
+    "by_format": {
+      "article": 1,
+      "short": 2,
+      "long": 1
+    },
+    "by_hook": {
+      "other": 3,
+      "reader_wallet_stake": 1
+    },
+    "by_topic": {
+      "agent-memory-harnesses": 3,
+      "other": 1
+    },
+    "authors": [
+      "DbrxMosaicAI",
+      "tivollem",
+      "poteto",
+      "aiDotEngineer"
+    ]
+  },
+  "taste_profile": {
+    "updatedAt": "2026-12-10T14:40:51.427Z",
+    "window_days": 14,
+    "topics": {
+      "agent-memory-harnesses": 0.557,
+      "mcp-context-cost": 0.025,
+      "llm-evals-reliability": 0.012,
+      "other": 0.405
+    },
+    "formats": {
+      "article": 0.16,
+      "short": 0.581,
+      "carousel": 0.122,
+      "long": 0.136
+    },
+    "hooks": {
+      "other": 0.889,
+      "reader_wallet_stake": 0.1,
+      "from_scratch_build": 0.012
+    },
+    "top_authors": [
+      "DbrxMosaicAI",
+      "tivollem",
+      "poteto",
+      "aiDotEngineer"
+    ],
+    "following_snapshot": [],
+    "taste_deltas_applied": [
+      "2026-12-08: topic_weights.agent-memory-harnesses: 1.4 -> 1.408",
+      "2026-12-08: format_weights.short: 1 -> 1.032",
+      "2026-12-08: format_weights.carousel: 1 -> 1.012",
+      "2026-12-08: format_weights.article: 1 -> 1.005",
+      "2026-12-09: topic_weights.agent-memory-harnesses: 1.408 -> 1.439",
+      "2026-12-09: format_weights.short: 1.032 -> 1.081",
+      "2026-12-09: format_weights.carousel: 1.012 -> 1.017",
+      "2026-12-10: topic_weights.agent-memory-harnesses: 1.439 -> 1.478",
+      "2026-12-10: format_weights.short: 0.919 -> 0.942",
+      "2026-12-10: format_weights.article: 1.005 -> 1.008"
+    ],
+    "confidence": 1,
+    "last_update_date": "2026-12-10"
+  },
+  "items": [
+    {
+      "tweet_id": "2131033706752287159",
+      "url": "https://x.com/0xadityaa/status/2131033706752287159",
+      "kind": "launch",
+      "source": "launch",
+      "piece": "long",
+      "slug": "every-mcp-server-taxes-every-prompt",
+      "title": "launch / every-mcp-server-taxes-every-prompt / long",
+      "preview": "Ten MCP servers add 23,895 tokens to every request, before you type a word.\n\nI started 11 popular...",
+      "format": "long",
+      "hook_style": null,
+      "topic": "every-mcp-server-taxes-every-prompt",
+      "published_at": "2026-12-10T14:30:03.341Z",
+      "typefully_draft_id": 12464933,
+      "metrics": {
+        "views": 5,
+        "likes": 0,
+        "replies": 0,
+        "retweets": 0,
+        "bookmarks": 0,
+        "bm_per_1k_views": 0,
+        "checked_at": "2026-12-10T14:40:52.247Z"
+      }
+    }
+  ],
+  "review": {
+    "what_worked": [
+      "The long-format launch of every-mcp-server-taxes-every-prompt opened with a concrete number (23,895 tokens across ten MCP servers) and is live, so the pipeline ran end to end.",
+      "Follower delta of +1 for the day and +4 over 7 days, with 39 followers total, is a small positive trend. The sample is too small to credit it to any format or topic."
+    ],
+    "what_didnt": [
+      "The single post got 5 views, 0 likes, 0 bookmarks and 0 replies. At this size that is not evidence the topic or hook failed, only that reach was minimal.",
+      "No replies or reply-backs went out today, so the reply budget was unused and no reply yield can be measured.",
+      "The planned 15:00 carousel on prompt-caching (reader_wallet_stake) shows no factory post in the stats, so it either did not publish or was not recorded."
+    ],
+    "lessons": [
+      "One post with 5 views is no signal. Leave weights essentially unchanged and do not rank formats or topics from it.",
+      "Tomorrow is a launch of exact-match-would-fail-the-humans-too. Lead with one concrete measurable claim from that post and point every piece at it.",
+      "Check why the planned carousel did not run, and use the free slot for a carousel so the format limits are met across today and tomorrow.",
+      "Spend the replies on small-breakout and anchor VIPs with substantive replies that add a number or a specific observation. Quality over volume.",
+      "Saves lean toward agent-memory topics and short formats, but 4 new saves is too small a sample to act on. Use them as a prior only."
+    ],
+    "weight_changes": {
+      "topic_weights": {},
+      "hook_weights": {},
+      "format_weights": {}
+    },
+    "plan": {
+      "focus": {
+        "slug": "exact-match-would-fail-the-humans-too",
+        "topic": "llm-evals-reliability",
+        "reason": "Launch day for this post, so every piece points at it.",
+        "angle": "Exact-match grading marks correct answers wrong, so a score drop can mean the grader is broken and not the model."
+      },
+      "factory_posts": [
+        {
+          "hour": 14,
+          "format": "carousel",
+          "hook_style": "counterintuitive_measurement",
+          "angle": "One slide per way exact-match grading fails a correct answer, such as casing, whitespace, units and synonyms, ending on a rule for choosing a looser check before trusting the score."
+        }
+      ],
+      "substack_note": {
+        "hour": 10,
+        "kind": "note",
+        "angle": "One short observation: before you blame the model for a lower eval score, read ten of the answers it was marked wrong on and see how many a person would accept."
+      },
+      "reply_budget": 6,
+      "reply_back_budget": 12,
+      "vip_focus": [
+        "simonw",
+        "hwchase17",
+        "_avichawla",
+        "pauliusztin_",
+        "arjunkmrw",
+        "mathieu_brglt"
+      ],
+      "lessons_note": "vip handles must come from the watchlist"
+    },
+    "watchlist_add": [],
+    "watchlist_drop": []
+  },
+  "plan": {
+    "version": 1,
+    "date": "2026-12-11",
+    "generatedAt": "2026-12-10T14:41:00.774Z",
+    "generatedBy": "review-day",
+    "focus": {
+      "slug": "exact-match-would-fail-the-humans-too",
+      "topic": "llm-evals-reliability",
+      "reason": "launch day",
+      "angle": "Exact-match grading marks correct answers wrong, so a score drop can mean the grader is broken and not the model."
+    },
+    "factory_posts": [
+      {
+        "hour": 14,
+        "format": "long",
+        "hook_style": "counterintuitive_measurement",
+        "angle": "One slide per way exact-match grading fails a correct answer, such as casing, whitespace, units and synonyms, ending on a rule for choosing a looser check before trusting the score."
+      }
+    ],
+    "substack_note": {
+      "hour": 10,
+      "kind": "note",
+      "angle": "One short observation: before you blame the model for a lower eval score, read ten of the answers it was marked wrong on and see how many a person would accept."
+    },
+    "reply_budget": 6,
+    "reply_back_budget": 12,
+    "vip_focus": [
+      "simonw",
+      "hwchase17",
+      "_avichawla",
+      "pauliusztin_",
+      "mathieu_brglt"
+    ],
+    "lessons": [
+      "One post with 5 views is no signal. Leave weights essentially unchanged and do not rank formats or topics from it.",
+      "Tomorrow is a launch of exact-match-would-fail-the-humans-too. Lead with one concrete measurable claim from that post and point every piece at it.",
+      "Check why the planned carousel did not run, and use the free slot for a carousel so the format limits are met across today and tomorrow.",
+      "Spend the replies on small-breakout and anchor VIPs with substantive replies that add a number or a specific observation. Quality over volume.",
+      "Saves lean toward agent-memory topics and short formats, but 4 new saves is too small a sample to act on. Use them as a prior only."
+    ]
+  },
+  "applied": [
+    "guardrail: format mix: carousel became long to keep short/long in rotation",
+    "taste: topic_weights.agent-memory-harnesses: 1.439 -> 1.478",
+    "taste: format_weights.short: 0.919 -> 0.942",
+    "taste: format_weights.article: 1.005 -> 1.008"
+  ],
+  "notes": []
+}

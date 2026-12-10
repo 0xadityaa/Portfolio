@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-10T08:59:21.955Z",
+  "updatedAt": "2026-12-10T14:40:51.400Z",
   "account": {
     "handle": "0xadityaa",
-    "followers": 38,
-    "following": 110,
+    "followers": 39,
+    "following": 109,
     "baseline_38_posts_views": 1054,
     "baseline_bookmarks": 0,
     "substack_subscribers": 0,
@@ -39,6 +39,22 @@
           "verified-follower count not collected (the SDK's follower list omits the verification flag)",
           "profile carries the Premium check"
         ]
+      },
+      {
+        "date": "2026-12-10",
+        "followers": 39,
+        "following": 109,
+        "verified_followers": null,
+        "posts": 1,
+        "replies": 0,
+        "reply_backs": 0,
+        "views": 5,
+        "likes": 0,
+        "bookmarks": 0,
+        "notes": [
+          "verified-follower count not collected (the SDK's follower list omits the verification flag)",
+          "profile carries the Premium check"
+        ]
       }
     ]
   },
@@ -62,7 +78,7 @@
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-09T11:47:38.987Z"
+        "checked_at": "2026-12-10T14:40:48.767Z"
       }
     },
     {
@@ -75,14 +91,14 @@
       "topic": "llm",
       "created_at": "2026-12-07T01:41:53.633Z",
       "metrics": {
-        "views": 13,
+        "views": 15,
         "likes": 1,
         "bookmarks": 0,
         "replies": 0,
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-09T11:47:39.443Z"
+        "checked_at": "2026-12-10T14:40:49.177Z"
       }
     },
     {
@@ -102,7 +118,7 @@
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-09T11:47:39.822Z"
+        "checked_at": "2026-12-10T14:40:49.599Z"
       }
     },
     {
@@ -122,7 +138,7 @@
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-09T11:47:40.204Z"
+        "checked_at": "2026-12-10T14:40:50.026Z"
       }
     },
     {
@@ -139,14 +155,14 @@
       "created_at": "2026-12-07T04:13:45.855Z",
       "tweet_id": "2129792780792992140",
       "metrics": {
-        "views": 53,
+        "views": 54,
         "likes": 2,
         "bookmarks": 0,
         "replies": 1,
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-09T11:47:40.591Z"
+        "checked_at": "2026-12-10T14:40:50.452Z"
       }
     },
     {
@@ -234,14 +250,14 @@
       "tweet_id": "2130455388428673227",
       "url": "https://x.com/0xadityaa/status/2130455388428673227",
       "metrics": {
-        "views": 51,
+        "views": 66,
         "likes": 2,
         "bookmarks": 0,
-        "replies": 4,
+        "replies": 5,
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-09T11:47:40.969Z"
+        "checked_at": "2026-12-10T14:40:50.933Z"
       }
     },
     {
@@ -310,7 +326,19 @@
       "plan_index": 0,
       "has_substack_note": false,
       "scheduled_for": "2026-12-09T19:12:00.000Z",
-      "created_at": "2026-12-09T11:46:22.180Z"
+      "created_at": "2026-12-09T11:46:22.180Z",
+      "tweet_id": "2130742279442956412",
+      "url": "https://x.com/0xadityaa/status/2130742279442956412",
+      "metrics": {
+        "views": 12,
+        "likes": 0,
+        "bookmarks": 0,
+        "replies": 1,
+        "retweets": 0,
+        "bm_per_view": 0,
+        "bm_per_like": 0,
+        "checked_at": "2026-12-10T14:40:51.351Z"
+      }
     },
     {
       "id": "tf:12552013",
@@ -379,6 +407,19 @@
       "plan_date": "2026-12-10",
       "topic": "ai",
       "created_at": "2026-12-10T08:59:14.936Z",
+      "needs_approval": true
+    },
+    {
+      "id": "reply-draft:2130968405012623570",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "agent behaviour is the real cost. a 95% per step agent that loops finishes 14 steps only half the time, and the failed runs leave junk behind. checkpoints and cleanup per step beat more VMs",
+      "target_tweet_id": "2130968405012623570",
+      "target_author": "wjayesh",
+      "focus_slug": "prompt-caching-rewards-boring-prompts",
+      "plan_date": "2026-12-10",
+      "topic": "llm",
+      "created_at": "2026-12-10T14:40:37.058Z",
       "needs_approval": true
     }
   ]

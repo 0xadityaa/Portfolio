@@ -1,26 +1,26 @@
 {
   "version": 1,
-  "date": "2026-12-10",
-  "generatedAt": "2026-12-09T11:47:47.870Z",
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-10T14:41:00.774Z",
   "generatedBy": "review-day",
   "focus": {
-    "slug": "prompt-caching-rewards-boring-prompts",
-    "topic": "inference-caching-cost",
-    "reason": "relaunch day",
-    "angle": "Prompt caching only pays off when the stable prefix stays byte-identical, so a prompt that changes a little each call quietly pays full price."
+    "slug": "exact-match-would-fail-the-humans-too",
+    "topic": "llm-evals-reliability",
+    "reason": "launch day",
+    "angle": "Exact-match grading marks correct answers wrong, so a score drop can mean the grader is broken and not the model."
   },
   "factory_posts": [
     {
-      "hour": 15,
-      "format": "carousel",
-      "hook_style": "reader_wallet_stake",
-      "angle": "One slide per way a prompt prefix breaks the cache, such as timestamps, reordered tools and user names up top, ending on a rule for keeping the prefix stable."
+      "hour": 14,
+      "format": "long",
+      "hook_style": "counterintuitive_measurement",
+      "angle": "One slide per way exact-match grading fails a correct answer, such as casing, whitespace, units and synonyms, ending on a rule for choosing a looser check before trusting the score."
     }
   ],
   "substack_note": {
     "hour": 10,
     "kind": "note",
-    "angle": "One short observation: a cache hit depends on the first bytes of the prompt, so move anything that changes to the end and check the hit rate before blaming the model."
+    "angle": "One short observation: before you blame the model for a lower eval score, read ten of the answers it was marked wrong on and see how many a person would accept."
   },
   "reply_budget": 6,
   "reply_back_budget": 12,
@@ -29,14 +29,13 @@
     "hwchase17",
     "_avichawla",
     "pauliusztin_",
-    "arjunkmrm",
     "mathieu_brglt"
   ],
   "lessons": [
-    "Zero posts and zero views today means no signal. Leave weights alone and do not infer anything from the empty day.",
-    "Follower count rose 38 with a delta of 3 despite no activity, so treat it as noise from a tiny sample, not evidence for any format or topic.",
-    "Tomorrow is a relaunch of prompt-caching-rewards-boring-prompts, so lead with one concrete measurable claim from that post and point every piece at it.",
-    "Put the replies on small-breakout and anchor VIPs where a substantive reply can reach new readers, and favour quality over volume.",
-    "Bookmark signals lean toward short formats and agent-memory topics, but 3 new saves is far too small a sample to act on. Use a carousel in the free slot to satisfy the format limits."
+    "One post with 5 views is no signal. Leave weights essentially unchanged and do not rank formats or topics from it.",
+    "Tomorrow is a launch of exact-match-would-fail-the-humans-too. Lead with one concrete measurable claim from that post and point every piece at it.",
+    "Check why the planned carousel did not run, and use the free slot for a carousel so the format limits are met across today and tomorrow.",
+    "Spend the replies on small-breakout and anchor VIPs with substantive replies that add a number or a specific observation. Quality over volume.",
+    "Saves lean toward agent-memory topics and short formats, but 4 new saves is too small a sample to act on. Use them as a prior only."
   ]
 }

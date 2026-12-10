@@ -269,7 +269,39 @@
       },
       "skipped": {},
       "updatedAt": "2026-12-10T03:30:14.323Z"
+    },
+    "chunk-size-is-a-hyperparameter-you-never-tuned": {
+      "publishedAt": "2026-12-18T14:00:00Z",
+      "pieces": {
+        "article": {
+          "draftId": 12563472,
+          "scheduledFor": "2026-12-18T17:00:00.000Z",
+          "title": "launch / chunk-size-is-a-hyperparameter-you-never-tuned / article"
+        },
+        "thread": {
+          "draftId": 12563473,
+          "scheduledFor": "2026-12-18T22:00:00.000Z",
+          "title": "launch / chunk-size-is-a-hyperparameter-you-never-tuned / thread"
+        },
+        "long": {
+          "draftId": 12563474,
+          "scheduledFor": "2026-12-20T14:30:00.000Z",
+          "title": "launch / chunk-size-is-a-hyperparameter-you-never-tuned / long"
+        },
+        "followup-1": {
+          "draftId": 12563475,
+          "scheduledFor": "2026-12-26T00:00:00.000Z",
+          "title": "launch / chunk-size-is-a-hyperparameter-you-never-tuned / followup-1"
+        },
+        "followup-2": {
+          "draftId": 12563476,
+          "scheduledFor": "2027-01-02T00:00:00.000Z",
+          "title": "launch / chunk-size-is-a-hyperparameter-you-never-tuned / followup-2"
+        }
+      },
+      "skipped": {},
+      "updatedAt": "2026-12-10T14:40:02.748Z"
     }
   },
-  "updatedAt": "2026-12-10T03:30:14.323Z"
+  "updatedAt": "2026-12-10T14:40:02.748Z"
 }
