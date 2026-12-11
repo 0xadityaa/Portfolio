@@ -1,27 +1,32 @@
 {
-  "updatedAt": "2026-12-10T14:40:51.427Z",
+  "updatedAt": "2026-12-11T15:30:14.093Z",
   "window_days": 14,
   "topics": {
     "agent-memory-harnesses": 0.557,
-    "mcp-context-cost": 0.025,
-    "llm-evals-reliability": 0.012,
-    "other": 0.405
+    "mcp-context-cost": 0.017,
+    "llm-evals-reliability": 0.008,
+    "other": 0.417
   },
   "formats": {
-    "article": 0.16,
-    "short": 0.581,
-    "carousel": 0.122,
-    "long": 0.136
+    "article": 0.245,
+    "short": 0.507,
+    "carousel": 0.085,
+    "long": 0.162
   },
   "hooks": {
-    "other": 0.889,
-    "reader_wallet_stake": 0.1,
-    "from_scratch_build": 0.012
+    "other": 0.822,
+    "reader_wallet_stake": 0.17,
+    "from_scratch_build": 0.008
   },
   "top_authors": [
-    "DbrxMosaicAI",
-    "tivollem",
-    "poteto",
+    "GoogleCloudTech",
+    "SzymonRybczak",
+    "lgrammel",
+    "SohirMaskey",
+    "arpit_bhayani",
+    "ThisathKR",
+    "pauliusztin_",
+    "boyney123",
     "aiDotEngineer"
   ],
   "following_snapshot": [],
@@ -35,8 +40,12 @@
     "2026-12-09: format_weights.carousel: 1.012 -> 1.017",
     "2026-12-10: topic_weights.agent-memory-harnesses: 1.439 -> 1.478",
     "2026-12-10: format_weights.short: 0.919 -> 0.942",
-    "2026-12-10: format_weights.article: 1.005 -> 1.008"
+    "2026-12-10: format_weights.article: 1.005 -> 1.008",
+    "2026-12-11: topic_weights.agent-memory-harnesses: 1.478 -> 1.517",
+    "2026-12-11: hook_weights.reader_wallet_stake: 1.296 -> 1.303",
+    "2026-12-11: format_weights.short: 0.887 -> 0.906",
+    "2026-12-11: format_weights.article: 1.008 -> 1.02"
   ],
   "confidence": 1,
-  "last_update_date": "2026-12-10"
+  "last_update_date": "2026-12-11"
 }

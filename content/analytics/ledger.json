@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-11T10:33:20.852Z",
+  "updatedAt": "2026-12-11T15:30:14.053Z",
   "account": {
     "handle": "0xadityaa",
     "followers": 39,
-    "following": 109,
+    "following": 110,
     "baseline_38_posts_views": 1054,
     "baseline_bookmarks": 0,
     "substack_subscribers": 0,
@@ -55,6 +55,22 @@
           "verified-follower count not collected (the SDK's follower list omits the verification flag)",
           "profile carries the Premium check"
         ]
+      },
+      {
+        "date": "2026-12-11",
+        "followers": 39,
+        "following": 110,
+        "verified_followers": null,
+        "posts": 1,
+        "replies": 0,
+        "reply_backs": 0,
+        "views": 9,
+        "likes": 0,
+        "bookmarks": 0,
+        "notes": [
+          "verified-follower count not collected (the SDK's follower list omits the verification flag)",
+          "profile carries the Premium check"
+        ]
       }
     ]
   },
@@ -71,14 +87,14 @@
       "tweet_id": "2130017503183278342",
       "url": "https://x.com/0xadityaa/status/2130017503183278342",
       "metrics": {
-        "views": 24,
+        "views": 25,
         "likes": 1,
         "bookmarks": 0,
         "replies": 1,
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-10T14:40:48.767Z"
+        "checked_at": "2026-12-11T15:30:06.119Z"
       }
     },
     {
@@ -98,7 +114,7 @@
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-10T14:40:49.177Z"
+        "checked_at": "2026-12-11T15:30:07.081Z"
       }
     },
     {
@@ -118,7 +134,7 @@
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-10T14:40:49.599Z"
+        "checked_at": "2026-12-11T15:30:08.540Z"
       }
     },
     {
@@ -138,7 +154,7 @@
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-10T14:40:50.026Z"
+        "checked_at": "2026-12-11T15:30:09.921Z"
       }
     },
     {
@@ -155,14 +171,14 @@
       "created_at": "2026-12-07T04:13:45.855Z",
       "tweet_id": "2129792780792992140",
       "metrics": {
-        "views": 54,
+        "views": 55,
         "likes": 2,
         "bookmarks": 0,
         "replies": 1,
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-10T14:40:50.452Z"
+        "checked_at": "2026-12-11T15:30:10.747Z"
       }
     },
     {
@@ -250,14 +266,14 @@
       "tweet_id": "2130455388428673227",
       "url": "https://x.com/0xadityaa/status/2130455388428673227",
       "metrics": {
-        "views": 66,
+        "views": 74,
         "likes": 2,
         "bookmarks": 0,
         "replies": 5,
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-10T14:40:50.933Z"
+        "checked_at": "2026-12-11T15:30:11.289Z"
       }
     },
     {
@@ -330,14 +346,14 @@
       "tweet_id": "2130742279442956412",
       "url": "https://x.com/0xadityaa/status/2130742279442956412",
       "metrics": {
-        "views": 12,
-        "likes": 0,
+        "views": 19,
+        "likes": 1,
         "bookmarks": 0,
         "replies": 1,
         "retweets": 0,
         "bm_per_view": 0,
         "bm_per_like": 0,
-        "checked_at": "2026-12-10T14:40:51.351Z"
+        "checked_at": "2026-12-11T15:30:12.650Z"
       }
     },
     {
@@ -355,7 +371,19 @@
       "has_substack_note": true,
       "substack_note_kind": "note",
       "scheduled_for": "2026-12-10T19:12:00.000Z",
-      "created_at": "2026-12-10T06:22:09.094Z"
+      "created_at": "2026-12-10T06:22:09.094Z",
+      "tweet_id": "2131104675118379016",
+      "url": "https://x.com/0xadityaa/status/2131104675118379016",
+      "metrics": {
+        "views": 10,
+        "likes": 1,
+        "bookmarks": 0,
+        "replies": 1,
+        "retweets": 0,
+        "bm_per_view": 0,
+        "bm_per_like": 0,
+        "checked_at": "2026-12-11T15:30:13.986Z"
+      }
     },
     {
       "id": "reply-draft:2130831125681693005",
@@ -501,6 +529,19 @@
       "plan_date": "2026-12-11",
       "topic": "llm",
       "created_at": "2026-12-11T10:33:15.359Z",
+      "needs_approval": true
+    },
+    {
+      "id": "reply-draft:2131380987364057404",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "public benchmarks tell you which models to try, not which one survives your tool calls. a model that tops the board can still fumble your schema by step 8, so score full runs on 20 of your own traces",
+      "target_tweet_id": "2131380987364057404",
+      "target_author": "pauliusztin_",
+      "focus_slug": "exact-match-would-fail-the-humans-too",
+      "plan_date": "2026-12-11",
+      "topic": "llm",
+      "created_at": "2026-12-11T15:29:51.099Z",
       "needs_approval": true
     }
   ]

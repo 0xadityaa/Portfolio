@@ -1,0 +1,308 @@
+{
+  "date": "2026-12-11",
+  "mode": "llm",
+  "plan_source": "daily-plan.mjs",
+  "generatedAt": "2026-12-11T15:30:14.053Z",
+  "snapshot": {
+    "date": "2026-12-11",
+    "followers": 39,
+    "following": 110,
+    "verified_followers": null,
+    "posts": 1,
+    "replies": 0,
+    "reply_backs": 0,
+    "views": 9,
+    "likes": 0,
+    "bookmarks": 0,
+    "notes": [
+      "verified-follower count not collected (the SDK's follower list omits the verification flag)",
+      "profile carries the Premium check"
+    ]
+  },
+  "stats": {
+    "totals": {
+      "posts": 1,
+      "launch_pieces": 1,
+      "factory_posts": 0,
+      "replies": 0,
+      "reply_backs": 0,
+      "views": 9,
+      "likes": 0,
+      "bookmarks": 0,
+      "replies_received": 0,
+      "bm_per_1k_views": 0
+    },
+    "by_format": {
+      "long": {
+        "n": 1,
+        "views": 9,
+        "likes": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "bm_per_1k_views": 0
+      }
+    },
+    "by_hook_style": {},
+    "by_topic": {
+      "is-temperature-zero-deterministic": {
+        "n": 1,
+        "views": 9,
+        "likes": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "bm_per_1k_views": 0
+      }
+    },
+    "by_source": {
+      "launch:long": {
+        "n": 1,
+        "views": 9,
+        "likes": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "bm_per_1k_views": 0
+      }
+    },
+    "reply_yield": {
+      "sent": 0,
+      "likes": 0,
+      "replies_earned": 0,
+      "views": 0,
+      "by_author": {}
+    },
+    "reply_back_count": 0,
+    "best_post": {
+      "url": "https://x.com/0xadityaa/status/2131396108857565328",
+      "source": "launch",
+      "piece": "long",
+      "preview": "Temperature 0 is not deterministic once your prompt shares a batch.\n\nI ran Qwen2.5-0.5B-Instruct on...",
+      "views": 9,
+      "likes": 0,
+      "replies": 0,
+      "retweets": 0,
+      "bookmarks": 0,
+      "bm_per_1k_views": 0,
+      "checked_at": "2026-12-11T15:30:15.825Z"
+    },
+    "worst_post": null,
+    "follower_delta_1d": 0,
+    "follower_delta_7d": 4,
+    "progress": {
+      "target_verified_followers": 500,
+      "verified_followers": null,
+      "followers": 39,
+      "pct_of_target": null,
+      "followers_pct_of_target_upper_bound": 7.8,
+      "remaining_verified": null
+    },
+    "ledger_followers": 39
+  },
+  "bookmark_signals": {
+    "new_count": 9,
+    "total_seen": 56,
+    "by_format": {
+      "article": 4,
+      "short": 3,
+      "long": 2
+    },
+    "by_hook": {
+      "other": 6,
+      "reader_wallet_stake": 3
+    },
+    "by_topic": {
+      "agent-memory-harnesses": 5,
+      "other": 4
+    },
+    "authors": [
+      "GoogleCloudTech",
+      "SzymonRybczak",
+      "lgrammel",
+      "SohirMaskey",
+      "arpit_bhayani",
+      "ThisathKR",
+      "pauliusztin_",
+      "boyney123",
+      "aiDotEngineer"
+    ]
+  },
+  "taste_profile": {
+    "updatedAt": "2026-12-11T15:30:14.093Z",
+    "window_days": 14,
+    "topics": {
+      "agent-memory-harnesses": 0.557,
+      "mcp-context-cost": 0.017,
+      "llm-evals-reliability": 0.008,
+      "other": 0.417
+    },
+    "formats": {
+      "article": 0.245,
+      "short": 0.507,
+      "carousel": 0.085,
+      "long": 0.162
+    },
+    "hooks": {
+      "other": 0.822,
+      "reader_wallet_stake": 0.17,
+      "from_scratch_build": 0.008
+    },
+    "top_authors": [
+      "GoogleCloudTech",
+      "SzymonRybczak",
+      "lgrammel",
+      "SohirMaskey",
+      "arpit_bhayani",
+      "ThisathKR",
+      "pauliusztin_",
+      "boyney123",
+      "aiDotEngineer"
+    ],
+    "following_snapshot": [],
+    "taste_deltas_applied": [
+      "2026-12-08: topic_weights.agent-memory-harnesses: 1.4 -> 1.408",
+      "2026-12-08: format_weights.short: 1 -> 1.032",
+      "2026-12-08: format_weights.carousel: 1 -> 1.012",
+      "2026-12-08: format_weights.article: 1 -> 1.005",
+      "2026-12-09: topic_weights.agent-memory-harnesses: 1.408 -> 1.439",
+      "2026-12-09: format_weights.short: 1.032 -> 1.081",
+      "2026-12-09: format_weights.carousel: 1.012 -> 1.017",
+      "2026-12-10: topic_weights.agent-memory-harnesses: 1.439 -> 1.478",
+      "2026-12-10: format_weights.short: 0.919 -> 0.942",
+      "2026-12-10: format_weights.article: 1.005 -> 1.008",
+      "2026-12-11: topic_weights.agent-memory-harnesses: 1.478 -> 1.517",
+      "2026-12-11: hook_weights.reader_wallet_stake: 1.296 -> 1.303",
+      "2026-12-11: format_weights.short: 0.887 -> 0.906",
+      "2026-12-11: format_weights.article: 1.008 -> 1.02"
+    ],
+    "confidence": 1,
+    "last_update_date": "2026-12-11"
+  },
+  "items": [
+    {
+      "tweet_id": "2131396108857565328",
+      "url": "https://x.com/0xadityaa/status/2131396108857565328",
+      "kind": "launch",
+      "source": "launch",
+      "piece": "long",
+      "slug": "is-temperature-zero-deterministic",
+      "title": "launch / is-temperature-zero-deterministic / long",
+      "preview": "Temperature 0 is not deterministic once your prompt shares a batch.\n\nI ran Qwen2.5-0.5B-Instruct on...",
+      "format": "long",
+      "hook_style": null,
+      "topic": "is-temperature-zero-deterministic",
+      "published_at": "2026-12-11T14:30:07.032Z",
+      "typefully_draft_id": 12464637,
+      "metrics": {
+        "views": 9,
+        "likes": 0,
+        "replies": 0,
+        "retweets": 0,
+        "bookmarks": 0,
+        "bm_per_1k_views": 0,
+        "checked_at": "2026-12-11T15:30:15.825Z"
+      }
+    }
+  ],
+  "review": {
+    "what_worked": [
+      "The launch post for is-temperature-zero-deterministic went out and has a concrete, measurable hook (Qwen2.5-0.5B-Instruct, batch effects). That is a good template for future launches.",
+      "The follower count rose by 4 over 7 days, so the account is not stalled, though the cause cannot be traced to any single piece."
+    ],
+    "what_didnt": [
+      "The planned 14:00 long factory post did not run, so factory_posts is 0 and the day had only the launch piece.",
+      "No replies or reply-backs were sent, so the VIP plan produced no yield and no new reader reach.",
+      "9 views, 0 likes, and 0 saves on one post is too small a sample to say anything about the format, topic, or hook."
+    ],
+    "lessons": [
+      "One post with 9 views is no signal. Keep weights essentially unchanged and do not rank formats or topics from it.",
+      "Tomorrow has no launch or relaunch, so point the focus at exact-match-would-fail-the-humans-too and lead with one concrete, measurable claim from it.",
+      "The carousel has been missing for several days. Put one carousel in the free slot so the carousel or thread limit is met across today and tomorrow.",
+      "Send the replies to small-breakout and anchor VIPs, and add a specific number or observation in each one. Quality over volume.",
+      "Saves lean toward agent-memory topics and short formats, but 9 new saves is too small a sample to act on. Use them as a prior only."
+    ],
+    "weight_changes": {
+      "topic_weights": {},
+      "hook_weights": {},
+      "format_weights": {}
+    },
+    "plan": {
+      "focus": {
+        "slug": "exact-match-would-fail-the-humans-too",
+        "topic": "llm-evals-reliability",
+        "reason": "No launch is scheduled for 2026-12-12 and the post launched without much reach, so keep pushing it with a different format.",
+        "angle": "Exact-match grading marks correct answers wrong, so a score drop can mean the grader is broken and not the model."
+      },
+      "factory_posts": [
+        {
+          "hour": 13,
+          "format": "carousel",
+          "hook_style": "counterintuitive_measurement",
+          "angle": "One slide per way exact-match grading fails a correct answer, such as casing, whitespace, units and synonyms, ending on a rule for choosing a looser check before trusting the score."
+        }
+      ],
+      "substack_note": {
+        "hour": 10,
+        "kind": "note",
+        "angle": "One short observation: before you blame the model for a lower eval score, read ten of the answers it was marked wrong on and see how many a person would accept."
+      },
+      "reply_budget": 6,
+      "reply_back_budget": 12,
+      "vip_focus": [
+        "simonw",
+        "hwchase17",
+        "_avichawla",
+        "pauliusztin_",
+        "mathieu_brglt"
+      ]
+    },
+    "watchlist_add": [],
+    "watchlist_drop": []
+  },
+  "plan": {
+    "version": 1,
+    "date": "2026-12-12",
+    "generatedAt": "2026-12-11T15:30:23.420Z",
+    "generatedBy": "review-day",
+    "focus": {
+      "slug": "exact-match-would-fail-the-humans-too",
+      "topic": "llm-evals-reliability",
+      "reason": "No launch is scheduled for 2026-12-12 and the post launched without much reach, ",
+      "angle": "Exact-match grading marks correct answers wrong, so a score drop can mean the grader is broken and not the model."
+    },
+    "factory_posts": [
+      {
+        "hour": 13,
+        "format": "carousel",
+        "hook_style": "counterintuitive_measurement",
+        "angle": "One slide per way exact-match grading fails a correct answer, such as casing, whitespace, units and synonyms, ending on a rule for choosing a looser check before trusting the score."
+      }
+    ],
+    "substack_note": {
+      "hour": 10,
+      "kind": "note",
+      "angle": "One short observation: before you blame the model for a lower eval score, read ten of the answers it was marked wrong on and see how many a person would accept."
+    },
+    "reply_budget": 6,
+    "reply_back_budget": 12,
+    "vip_focus": [
+      "simonw",
+      "hwchase17",
+      "_avichawla",
+      "pauliusztin_",
+      "mathieu_brglt"
+    ],
+    "lessons": [
+      "One post with 9 views is no signal. Keep weights essentially unchanged and do not rank formats or topics from it.",
+      "Tomorrow has no launch or relaunch, so point the focus at exact-match-would-fail-the-humans-too and lead with one concrete, measurable claim from it.",
+      "The carousel has been missing for several days. Put one carousel in the free slot so the carousel or thread limit is met across today and tomorrow.",
+      "Send the replies to small-breakout and anchor VIPs, and add a specific number or observation in each one. Quality over volume.",
+      "Saves lean toward agent-memory topics and short formats, but 9 new saves is too small a sample to act on. Use them as a prior only."
+    ]
+  },
+  "applied": [
+    "taste: topic_weights.agent-memory-harnesses: 1.478 -> 1.517",
+    "taste: hook_weights.reader_wallet_stake: 1.296 -> 1.303",
+    "taste: format_weights.short: 0.887 -> 0.906",
+    "taste: format_weights.article: 1.008 -> 1.02"
+  ],
+  "notes": []
+}
