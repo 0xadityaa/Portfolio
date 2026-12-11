@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T08:10:20.149Z",
+  "updatedAt": "2026-12-11T10:33:20.852Z",
   "account": {
     "handle": "0xadityaa",
     "followers": 39,
@@ -488,6 +488,19 @@
       "plan_date": "2026-12-11",
       "topic": "microservices",
       "created_at": "2026-12-11T08:10:12.110Z",
+      "needs_approval": true
+    },
+    {
+      "id": "reply-draft:2131171395484909869",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "trust in prod mostly comes down to one failure mode: the harness hands the agent every tool it has, so one injected doc can call anything. scoping tools per task beats scanning outputs after the fact",
+      "target_tweet_id": "2131171395484909869",
+      "target_author": "0xbyhow",
+      "focus_slug": "five-percent-a-day-sounds-gentle",
+      "plan_date": "2026-12-11",
+      "topic": "llm",
+      "created_at": "2026-12-11T10:33:15.359Z",
       "needs_approval": true
     }
   ]
