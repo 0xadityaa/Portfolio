@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T14:40:51.400Z",
+  "updatedAt": "2026-12-11T06:06:14.024Z",
   "account": {
     "handle": "0xadityaa",
     "followers": 39,
@@ -420,6 +420,35 @@
       "plan_date": "2026-12-10",
       "topic": "llm",
       "created_at": "2026-12-10T14:40:37.058Z",
+      "needs_approval": true
+    },
+    {
+      "id": "tf:12580542",
+      "kind": "post",
+      "format": "long",
+      "typefully_draft_id": 12580542,
+      "target_tweet_id": null,
+      "topic": "llm-evals-reliability",
+      "series": "your eval is lying",
+      "hook_style": "counterintuitive_measurement",
+      "focus_slug": "five-percent-a-day-sounds-gentle",
+      "plan_date": "2026-12-11",
+      "plan_index": 0,
+      "has_substack_note": false,
+      "scheduled_for": "2026-12-11T19:12:00.000Z",
+      "created_at": "2026-12-11T06:04:53.080Z"
+    },
+    {
+      "id": "reply-draft:2131139392089870720",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "the catch is generic types push the real distinctions into subtype fields nobody queries. retrieval over \"Object\" returns notes, repos and topics mixed, so you end up filtering on the subtype anyway",
+      "target_tweet_id": "2131139392089870720",
+      "target_author": "pauliusztin_",
+      "focus_slug": "five-percent-a-day-sounds-gentle",
+      "plan_date": "2026-12-11",
+      "topic": "architecture",
+      "created_at": "2026-12-11T06:05:59.922Z",
       "needs_approval": true
     }
   ]
