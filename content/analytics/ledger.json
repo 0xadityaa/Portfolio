@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T06:06:14.024Z",
+  "updatedAt": "2026-12-11T08:10:20.149Z",
   "account": {
     "handle": "0xadityaa",
     "followers": 39,
@@ -449,6 +449,45 @@
       "plan_date": "2026-12-11",
       "topic": "architecture",
       "created_at": "2026-12-11T06:05:59.922Z",
+      "needs_approval": true
+    },
+    {
+      "id": "reply-draft:2131299997039882668",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "shared channels get noisy fast. every agent that can reply to every message burns tokens on each turn, so the 'when should it respond' rule is the real cost control. default it to mention-only",
+      "target_tweet_id": "2131299997039882668",
+      "target_author": "_avichawla",
+      "focus_slug": "five-percent-a-day-sounds-gentle",
+      "plan_date": "2026-12-11",
+      "topic": "llm",
+      "created_at": "2026-12-11T08:10:04.054Z",
+      "needs_approval": true
+    },
+    {
+      "id": "reply-draft:2131174526633599465",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "replaying works until two branches both add migration 4. then the order is a guess and the second db gets a different schema. do you track applied migrations by name or by number?",
+      "target_tweet_id": "2131174526633599465",
+      "target_author": "simonw",
+      "focus_slug": "five-percent-a-day-sounds-gentle",
+      "plan_date": "2026-12-11",
+      "topic": "llm",
+      "created_at": "2026-12-11T08:10:06.994Z",
+      "needs_approval": true
+    },
+    {
+      "id": "reply-draft:2131144995277344933",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "the \"evals almost everywhere\" part worries me a bit. at 100 examples a real 3 point gain loses to the worse prompt 26% of the time. most of those evals can't tell anything yet",
+      "target_tweet_id": "2131144995277344933",
+      "target_author": "huntlovell",
+      "focus_slug": "five-percent-a-day-sounds-gentle",
+      "plan_date": "2026-12-11",
+      "topic": "microservices",
+      "created_at": "2026-12-11T08:10:12.110Z",
       "needs_approval": true
     }
   ]
