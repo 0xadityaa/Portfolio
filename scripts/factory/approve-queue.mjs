@@ -73,12 +73,33 @@ async function main() {
 
   if (args.includes("--list") || pending.length === 0 && !args.includes("--approve")) {
     if (pending.length === 0) {
-      console.log("No reply drafts awaiting approval.");
+      console.log("No X reply drafts awaiting approval.");
       return;
     }
+    console.log("X reply drafts (approve by code to schedule via Typefully):");
     for (const d of pending) {
       console.log(`[${shortCode(d)}] @${d.target_author} :: ${d.text}`);
       console.log(`    target: https://x.com/${d.target_author}/status/${d.target_tweet_id} | drafted: ${d.created_at}`);
+    }
+    const devto = (ledger.items || []).filter((i) => i.kind === "devto_reply_draft" && i.needs_approval && !i.pasted);
+    if (devto.length > 0) {
+      console.log("dev.to drafts (manual one-click paste; the key API cannot post comments):");
+      for (const d of devto) {
+        console.log(`[${d.target_comment_code}] @${d.target_author} :: ${d.text}`);
+        console.log(`    paste at: ${d.comment_url}`);
+      }
+    }
+    const subs = (ledger.items || []).filter((i) => i.kind === "substack_reply_draft" && i.needs_approval);
+    if (subs.length > 0) {
+      console.log("Substack drafts (manual one-click paste; no write API):");
+      for (const d of subs) {
+        console.log(`[substack-${d.target_comment_id}] ${d.text}`);
+        console.log(`    paste at: ${d.note_url}`);
+      }
+    }
+    const flagged = (ledger.items || []).filter((i) => i.kind === "substack_thread" && !i.dismissed);
+    for (const f of flagged) {
+      console.log(`Substack thread needs a signed-in read: ${f.note_url}`);
     }
     return;
   }
