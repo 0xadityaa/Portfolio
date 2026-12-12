@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T15:30:14.053Z",
+  "updatedAt": "2026-12-12T06:04:07.385Z",
   "account": {
     "handle": "0xadityaa",
     "followers": 39,
@@ -542,6 +542,49 @@
       "plan_date": "2026-12-11",
       "topic": "llm",
       "created_at": "2026-12-11T15:29:51.099Z",
+      "needs_approval": true
+    },
+    {
+      "id": "tf:12607225",
+      "kind": "post",
+      "format": "carousel",
+      "typefully_draft_id": 12607225,
+      "target_tweet_id": null,
+      "topic": "llm-evals-reliability",
+      "series": "your eval is lying",
+      "hook_style": "counterintuitive_measurement",
+      "focus_slug": "exact-match-would-fail-the-humans-too",
+      "plan_date": "2026-12-12",
+      "plan_index": 0,
+      "has_substack_note": true,
+      "substack_note_kind": "note",
+      "scheduled_for": "2026-12-12T18:12:00.000Z",
+      "created_at": "2026-12-12T06:02:32.485Z"
+    },
+    {
+      "id": "reply-draft:2131460172417843521",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "evals on the final answer miss most of it. a 95% per step agent only finishes 14 steps about half the time, so score whole runs and where they die, not single calls",
+      "target_tweet_id": "2131460172417843521",
+      "target_author": "hwchase17",
+      "focus_slug": "exact-match-would-fail-the-humans-too",
+      "plan_date": "2026-12-12",
+      "topic": "ai",
+      "created_at": "2026-12-12T06:03:55.767Z",
+      "needs_approval": true
+    },
+    {
+      "id": "reply-draft:2131470741837140339",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "human labels drift too. two annotators disagreeing on 20% of cases means your judge can't score above that ceiling. measure inter-annotator agreement first, then compare the judge to it",
+      "target_tweet_id": "2131470741837140339",
+      "target_author": "pauliusztin_",
+      "focus_slug": "exact-match-would-fail-the-humans-too",
+      "plan_date": "2026-12-12",
+      "topic": "llm",
+      "created_at": "2026-12-12T06:04:01.986Z",
       "needs_approval": true
     }
   ]

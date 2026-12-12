@@ -9,6 +9,9 @@ tags:
   - ai
   - evals
   - nlp
+devto_url: >-
+  https://dev.to/0xadityaa/if-your-eval-uses-exact-match-it-fails-18-of-correct-answers-242h
+crosspost_issue: 'https://github.com/0xadityaa/Portfolio/issues/192'
 ---
 
 Take a person who answered a question correctly and grade them with exact match. **18% of the time, the metric marks them wrong.** I scored people against other people to find that out.
