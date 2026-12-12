@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12T06:04:07.385Z",
+  "updatedAt": "2026-12-12T08:22:09.134Z",
   "account": {
     "handle": "0xadityaa",
     "followers": 39,
@@ -585,6 +585,19 @@
       "plan_date": "2026-12-12",
       "topic": "llm",
       "created_at": "2026-12-12T06:04:01.986Z",
+      "needs_approval": true
+    },
+    {
+      "id": "reply-draft:2131631103979008315",
+      "kind": "reply_draft",
+      "format": "reply",
+      "text": "the 2,000-token tool-output cap saving 14 to 26% is the cheap win. same story with MCP: ten servers add about 24k tokens of tool definitions to every call, and the harness resends them each turn",
+      "target_tweet_id": "2131631103979008315",
+      "target_author": "sermakarevich",
+      "focus_slug": "exact-match-would-fail-the-humans-too",
+      "plan_date": "2026-12-12",
+      "topic": "mcp",
+      "created_at": "2026-12-12T08:22:01.741Z",
       "needs_approval": true
     }
   ]
