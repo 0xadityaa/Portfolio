@@ -1,20 +1,20 @@
 {
-  "updatedAt": "2026-12-11T15:30:14.053Z",
+  "updatedAt": "2026-12-12T14:58:41.227Z",
   "topic_weights": {
-    "agent-memory-harnesses": 1.517,
-    "mcp-context-cost": 1.586,
+    "agent-memory-harnesses": 1.549,
+    "mcp-context-cost": 1.824,
     "llm-evals-reliability": 0.897,
-    "inference-caching-cost": 1.02,
+    "inference-caching-cost": 0.867,
     "docs-for-agents": 1.15,
     "distributed-systems": 1
   },
   "hook_weights": {
     "number_contrast": 1.3,
-    "reader_wallet_stake": 1.303,
-    "counterintuitive_measurement": 0.942,
+    "reader_wallet_stake": 1.292,
+    "counterintuitive_measurement": 0.928,
     "myth_plus_count": 1.15,
-    "decision_threshold": 0.887,
-    "from_scratch_build": 1.529,
+    "decision_threshold": 0.89,
+    "from_scratch_build": 1.758,
     "definition_plus_answer": 1.1,
     "post_teardown": 1.05,
     "time_bound_clock": 1.2,
@@ -36,45 +36,45 @@
     "human_approval_for_replies": true
   },
   "format_weights": {
-    "short": 0.906,
-    "long": 1.331,
+    "short": 0.858,
+    "long": 1.518,
     "thread": 1,
-    "carousel": 0.864,
+    "carousel": 0.752,
     "quote": 1,
-    "article": 1.02,
-    "note": 0.85,
+    "article": 1.035,
+    "note": 0.74,
     "note_image": 1
   },
   "day_start": {
-    "date": "2026-12-11",
+    "date": "2026-12-12",
     "topic_weights": {
-      "agent-memory-harnesses": 1.478,
-      "mcp-context-cost": 1.379,
-      "llm-evals-reliability": 0.904,
-      "inference-caching-cost": 1.2,
+      "agent-memory-harnesses": 1.517,
+      "mcp-context-cost": 1.586,
+      "llm-evals-reliability": 0.897,
+      "inference-caching-cost": 1.02,
       "docs-for-agents": 1.15,
       "distributed-systems": 1
     },
     "hook_weights": {
       "number_contrast": 1.3,
-      "reader_wallet_stake": 1.295,
-      "counterintuitive_measurement": 1.02,
+      "reader_wallet_stake": 1.303,
+      "counterintuitive_measurement": 0.942,
       "myth_plus_count": 1.15,
-      "decision_threshold": 0.839,
-      "from_scratch_build": 1.33,
+      "decision_threshold": 0.887,
+      "from_scratch_build": 1.529,
       "definition_plus_answer": 1.1,
       "post_teardown": 1.05,
       "time_bound_clock": 1.2,
       "end_thread_peer_question": 1
     },
     "format_weights": {
-      "short": 0.942,
-      "long": 1.157,
+      "short": 0.906,
+      "long": 1.331,
       "thread": 1,
-      "carousel": 1.017,
+      "carousel": 0.864,
       "quote": 1,
-      "article": 1.008,
-      "note": 1,
+      "article": 1.02,
+      "note": 0.85,
       "note_image": 1
     }
   }

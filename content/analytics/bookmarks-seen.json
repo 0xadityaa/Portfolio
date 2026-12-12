@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T15:30:14.092Z",
+  "updatedAt": "2026-12-12T14:58:41.255Z",
   "items": [
     {
       "id": "2129769417152323825",
@@ -448,6 +448,30 @@
       "hook_style": "other",
       "topic": "agent-memory-harnesses",
       "seen_at": "2026-12-11"
+    },
+    {
+      "id": "2131524177266180450",
+      "author": "TTrimoreau",
+      "format": "carousel",
+      "hook_style": "from_scratch_build",
+      "topic": "other",
+      "seen_at": "2026-12-12"
+    },
+    {
+      "id": "2131040019796132051",
+      "author": "maltekosub",
+      "format": "article",
+      "hook_style": "other",
+      "topic": "other",
+      "seen_at": "2026-12-12"
+    },
+    {
+      "id": "2131448634575376877",
+      "author": "alexandr_wang",
+      "format": "short",
+      "hook_style": "counterintuitive_measurement",
+      "topic": "agent-memory-harnesses",
+      "seen_at": "2026-12-12"
     }
   ]
 }

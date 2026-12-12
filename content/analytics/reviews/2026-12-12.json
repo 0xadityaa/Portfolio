@@ -1,0 +1,307 @@
+{
+  "date": "2026-12-12",
+  "mode": "llm",
+  "plan_source": "daily-plan.mjs",
+  "generatedAt": "2026-12-12T14:58:41.227Z",
+  "snapshot": {
+    "date": "2026-12-12",
+    "followers": 39,
+    "following": 110,
+    "verified_followers": null,
+    "posts": 1,
+    "replies": 0,
+    "reply_backs": 0,
+    "views": 8,
+    "likes": 0,
+    "bookmarks": 0,
+    "notes": [
+      "verified-follower count not collected (the SDK's follower list omits the verification flag)",
+      "profile carries the Premium check"
+    ]
+  },
+  "stats": {
+    "totals": {
+      "posts": 1,
+      "launch_pieces": 1,
+      "factory_posts": 0,
+      "replies": 0,
+      "reply_backs": 0,
+      "views": 8,
+      "likes": 0,
+      "bookmarks": 0,
+      "replies_received": 0,
+      "bm_per_1k_views": 0
+    },
+    "by_format": {
+      "long": {
+        "n": 1,
+        "views": 8,
+        "likes": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "bm_per_1k_views": 0
+      }
+    },
+    "by_hook_style": {},
+    "by_topic": {
+      "prompt-caching-rewards-boring-prompts": {
+        "n": 1,
+        "views": 8,
+        "likes": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "bm_per_1k_views": 0
+      }
+    },
+    "by_source": {
+      "launch:long": {
+        "n": 1,
+        "views": 8,
+        "likes": 0,
+        "bookmarks": 0,
+        "replies": 0,
+        "bm_per_1k_views": 0
+      }
+    },
+    "reply_yield": {
+      "sent": 0,
+      "likes": 0,
+      "replies_earned": 0,
+      "views": 0,
+      "by_author": {}
+    },
+    "reply_back_count": 0,
+    "best_post": {
+      "url": "https://x.com/0xadityaa/status/2131758474954743894",
+      "source": "launch",
+      "piece": "long",
+      "preview": "A prompt cache can cost more than no cache, and where your timestamp sits can cost you most of the...",
+      "views": 8,
+      "likes": 0,
+      "replies": 0,
+      "retweets": 0,
+      "bookmarks": 0,
+      "bm_per_1k_views": 0,
+      "checked_at": "2026-12-12T14:58:43.246Z"
+    },
+    "worst_post": null,
+    "follower_delta_1d": 0,
+    "follower_delta_7d": 4,
+    "progress": {
+      "target_verified_followers": 500,
+      "verified_followers": null,
+      "followers": 39,
+      "pct_of_target": null,
+      "followers_pct_of_target_upper_bound": 7.8,
+      "remaining_verified": null
+    },
+    "ledger_followers": 39
+  },
+  "bookmark_signals": {
+    "new_count": 3,
+    "total_seen": 59,
+    "by_format": {
+      "carousel": 1,
+      "article": 1,
+      "short": 1
+    },
+    "by_hook": {
+      "from_scratch_build": 1,
+      "other": 1,
+      "counterintuitive_measurement": 1
+    },
+    "by_topic": {
+      "other": 2,
+      "agent-memory-harnesses": 1
+    },
+    "authors": [
+      "TTrimoreau",
+      "maltekosub",
+      "alexandr_wang"
+    ]
+  },
+  "taste_profile": {
+    "updatedAt": "2026-12-12T14:58:41.255Z",
+    "window_days": 14,
+    "topics": {
+      "agent-memory-harnesses": 0.49,
+      "mcp-context-cost": 0.012,
+      "llm-evals-reliability": 0.006,
+      "other": 0.492
+    },
+    "formats": {
+      "article": 0.271,
+      "short": 0.455,
+      "carousel": 0.159,
+      "long": 0.113
+    },
+    "hooks": {
+      "other": 0.675,
+      "reader_wallet_stake": 0.119,
+      "from_scratch_build": 0.105,
+      "counterintuitive_measurement": 0.1
+    },
+    "top_authors": [
+      "TTrimoreau",
+      "maltekosub",
+      "alexandr_wang"
+    ],
+    "following_snapshot": [],
+    "taste_deltas_applied": [
+      "2026-12-08: topic_weights.agent-memory-harnesses: 1.4 -> 1.408",
+      "2026-12-08: format_weights.short: 1 -> 1.032",
+      "2026-12-08: format_weights.carousel: 1 -> 1.012",
+      "2026-12-08: format_weights.article: 1 -> 1.005",
+      "2026-12-09: topic_weights.agent-memory-harnesses: 1.408 -> 1.439",
+      "2026-12-09: format_weights.short: 1.032 -> 1.081",
+      "2026-12-09: format_weights.carousel: 1.012 -> 1.017",
+      "2026-12-10: topic_weights.agent-memory-harnesses: 1.439 -> 1.478",
+      "2026-12-10: format_weights.short: 0.919 -> 0.942",
+      "2026-12-10: format_weights.article: 1.005 -> 1.008",
+      "2026-12-11: topic_weights.agent-memory-harnesses: 1.478 -> 1.517",
+      "2026-12-11: hook_weights.reader_wallet_stake: 1.296 -> 1.303",
+      "2026-12-11: format_weights.short: 0.887 -> 0.906",
+      "2026-12-11: format_weights.article: 1.008 -> 1.02",
+      "2026-12-12: topic_weights.agent-memory-harnesses: 1.517 -> 1.549",
+      "2026-12-12: hook_weights.reader_wallet_stake: 1.29 -> 1.292",
+      "2026-12-12: format_weights.short: 0.841 -> 0.858",
+      "2026-12-12: format_weights.carousel: 0.75 -> 0.752",
+      "2026-12-12: format_weights.article: 1.02 -> 1.035"
+    ],
+    "confidence": 1,
+    "last_update_date": "2026-12-12"
+  },
+  "items": [
+    {
+      "tweet_id": "2131758474954743894",
+      "url": "https://x.com/0xadityaa/status/2131758474954743894",
+      "kind": "launch",
+      "source": "launch",
+      "piece": "long",
+      "slug": "prompt-caching-rewards-boring-prompts",
+      "title": "launch / prompt-caching-rewards-boring-prompts / long",
+      "preview": "A prompt cache can cost more than no cache, and where your timestamp sits can cost you most of the...",
+      "format": "long",
+      "hook_style": null,
+      "topic": "prompt-caching-rewards-boring-prompts",
+      "published_at": "2026-12-12T14:30:01.591Z",
+      "typefully_draft_id": 12464938,
+      "metrics": {
+        "views": 8,
+        "likes": 0,
+        "replies": 0,
+        "retweets": 0,
+        "bookmarks": 0,
+        "bm_per_1k_views": 0,
+        "checked_at": "2026-12-12T14:58:43.246Z"
+      }
+    }
+  ],
+  "review": {
+    "what_worked": [
+      "Nothing can be called a win. One long launch post got 8 views, 0 likes and 0 saves, which is too small a sample to rank anything.",
+      "Follower delta over 7 days is +4 (39 total), but 1 day is 0, so it cannot be tied to any post."
+    ],
+    "what_didnt": [
+      "The planned 13:00 carousel did not run, so factory_posts was 0 again and the carousel gap is now several days long.",
+      "Zero replies and zero reply-backs were sent despite a budget of 6 and 12, so no reach came from VIP engagement.",
+      "The launch long post reached only 8 views, in line with the last two days (5 and 9), so single posts are not breaking out on their own."
+    ],
+    "lessons": [
+      "8 views and 0 engagement is no signal. Keep weights essentially unchanged and do not rank formats, hooks or topics from it.",
+      "Tomorrow has no launch, so point the focus at exact-match-would-fail-the-humans-too and lead with one concrete, measurable claim, such as how many of ten marked-wrong answers a person would accept.",
+      "Schedule the carousel early in the day and keep it as the only factory post, so the carousel and short or long limits are met across today and tomorrow.",
+      "Do the replies first: send them to small-breakout and anchor VIPs with a specific number or observation in each. Reach is coming from replies, not from posts alone.",
+      "Saves lean toward agent-memory topics and short formats, but 3 new saves is too small a sample to act on. Use them as a prior only."
+    ],
+    "weight_changes": {
+      "topic_weights": {},
+      "hook_weights": {},
+      "format_weights": {}
+    },
+    "plan": {
+      "focus": {
+        "slug": "exact-match-would-fail-the-humans-too",
+        "topic": "llm-evals-reliability",
+        "reason": "No launch or relaunch is scheduled for 2026-12-13, and this post has had little reach so far, so it is the best candidate to push with a concrete claim.",
+        "angle": "Exact-match grading marks correct answers wrong, so a score drop can mean the grader is broken and not the model."
+      },
+      "factory_posts": [
+        {
+          "hour": 12,
+          "format": "carousel",
+          "hook_style": "counterintuitive_measurement",
+          "angle": "One slide per way exact-match grading fails a correct answer, such as casing, whitespace, units and synonyms, ending on a rule: read ten marked-wrong answers before you trust a score drop."
+        }
+      ],
+      "substack_note": {
+        "hour": 10,
+        "kind": "note",
+        "angle": "One short observation: before you blame the model for a lower eval score, read ten of the answers it was marked wrong on and see how many a person would accept."
+      },
+      "reply_budget": 6,
+      "reply_back_budget": 12,
+      "vip_focus": [
+        "simonw",
+        "hwchase17",
+        "_avichawla",
+        "pauliusztin_",
+        "mathieu_brglt",
+        "arjunkmrm"
+      ]
+    },
+    "watchlist_add": [],
+    "watchlist_drop": []
+  },
+  "plan": {
+    "version": 1,
+    "date": "2026-12-13",
+    "generatedAt": "2026-12-12T14:58:50.947Z",
+    "generatedBy": "review-day",
+    "focus": {
+      "slug": "exact-match-would-fail-the-humans-too",
+      "topic": "llm-evals-reliability",
+      "reason": "No launch or relaunch is scheduled for 2026-12-13, and this post has had little ",
+      "angle": "Exact-match grading marks correct answers wrong, so a score drop can mean the grader is broken and not the model."
+    },
+    "factory_posts": [
+      {
+        "hour": 12,
+        "format": "long",
+        "hook_style": "counterintuitive_measurement",
+        "angle": "One slide per way exact-match grading fails a correct answer, such as casing, whitespace, units and synonyms, ending on a rule: read ten marked-wrong answers before you trust a score drop."
+      }
+    ],
+    "substack_note": {
+      "hour": 10,
+      "kind": "note",
+      "angle": "One short observation: before you blame the model for a lower eval score, read ten of the answers it was marked wrong on and see how many a person would accept."
+    },
+    "reply_budget": 6,
+    "reply_back_budget": 12,
+    "vip_focus": [
+      "simonw",
+      "hwchase17",
+      "_avichawla",
+      "pauliusztin_",
+      "mathieu_brglt",
+      "arjunkmrm"
+    ],
+    "lessons": [
+      "8 views and 0 engagement is no signal. Keep weights essentially unchanged and do not rank formats, hooks or topics from it.",
+      "Tomorrow has no launch, so point the focus at exact-match-would-fail-the-humans-too and lead with one concrete, measurable claim, such as how many of ten marked-wrong answers a person would accept.",
+      "Schedule the carousel early in the day and keep it as the only factory post, so the carousel and short or long limits are met across today and tomorrow.",
+      "Do the replies first: send them to small-breakout and anchor VIPs with a specific number or observation in each. Reach is coming from replies, not from posts alone.",
+      "Saves lean toward agent-memory topics and short formats, but 3 new saves is too small a sample to act on. Use them as a prior only."
+    ]
+  },
+  "applied": [
+    "guardrail: format mix: carousel became long to keep short/long in rotation",
+    "taste: topic_weights.agent-memory-harnesses: 1.517 -> 1.549",
+    "taste: hook_weights.reader_wallet_stake: 1.29 -> 1.292",
+    "taste: format_weights.short: 0.841 -> 0.858",
+    "taste: format_weights.carousel: 0.75 -> 0.752",
+    "taste: format_weights.article: 1.02 -> 1.035"
+  ],
+  "notes": []
+}

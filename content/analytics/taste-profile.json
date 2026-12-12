@@ -1,33 +1,28 @@
 {
-  "updatedAt": "2026-12-11T15:30:14.093Z",
+  "updatedAt": "2026-12-12T14:58:41.255Z",
   "window_days": 14,
   "topics": {
-    "agent-memory-harnesses": 0.557,
-    "mcp-context-cost": 0.017,
-    "llm-evals-reliability": 0.008,
-    "other": 0.417
+    "agent-memory-harnesses": 0.49,
+    "mcp-context-cost": 0.012,
+    "llm-evals-reliability": 0.006,
+    "other": 0.492
   },
   "formats": {
-    "article": 0.245,
-    "short": 0.507,
-    "carousel": 0.085,
-    "long": 0.162
+    "article": 0.271,
+    "short": 0.455,
+    "carousel": 0.159,
+    "long": 0.113
   },
   "hooks": {
-    "other": 0.822,
-    "reader_wallet_stake": 0.17,
-    "from_scratch_build": 0.008
+    "other": 0.675,
+    "reader_wallet_stake": 0.119,
+    "from_scratch_build": 0.105,
+    "counterintuitive_measurement": 0.1
   },
   "top_authors": [
-    "GoogleCloudTech",
-    "SzymonRybczak",
-    "lgrammel",
-    "SohirMaskey",
-    "arpit_bhayani",
-    "ThisathKR",
-    "pauliusztin_",
-    "boyney123",
-    "aiDotEngineer"
+    "TTrimoreau",
+    "maltekosub",
+    "alexandr_wang"
   ],
   "following_snapshot": [],
   "taste_deltas_applied": [
@@ -44,8 +39,13 @@
     "2026-12-11: topic_weights.agent-memory-harnesses: 1.478 -> 1.517",
     "2026-12-11: hook_weights.reader_wallet_stake: 1.296 -> 1.303",
     "2026-12-11: format_weights.short: 0.887 -> 0.906",
-    "2026-12-11: format_weights.article: 1.008 -> 1.02"
+    "2026-12-11: format_weights.article: 1.008 -> 1.02",
+    "2026-12-12: topic_weights.agent-memory-harnesses: 1.517 -> 1.549",
+    "2026-12-12: hook_weights.reader_wallet_stake: 1.29 -> 1.292",
+    "2026-12-12: format_weights.short: 0.841 -> 0.858",
+    "2026-12-12: format_weights.carousel: 0.75 -> 0.752",
+    "2026-12-12: format_weights.article: 1.02 -> 1.035"
   ],
   "confidence": 1,
-  "last_update_date": "2026-12-11"
+  "last_update_date": "2026-12-12"
 }

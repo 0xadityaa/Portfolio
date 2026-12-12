@@ -1,20 +1,20 @@
 {
   "version": 1,
-  "date": "2026-12-12",
-  "generatedAt": "2026-12-11T15:30:23.420Z",
+  "date": "2026-12-13",
+  "generatedAt": "2026-12-12T14:58:50.947Z",
   "generatedBy": "review-day",
   "focus": {
     "slug": "exact-match-would-fail-the-humans-too",
     "topic": "llm-evals-reliability",
-    "reason": "No launch is scheduled for 2026-12-12 and the post launched without much reach, ",
+    "reason": "No launch or relaunch is scheduled for 2026-12-13, and this post has had little ",
     "angle": "Exact-match grading marks correct answers wrong, so a score drop can mean the grader is broken and not the model."
   },
   "factory_posts": [
     {
-      "hour": 13,
-      "format": "carousel",
+      "hour": 12,
+      "format": "long",
       "hook_style": "counterintuitive_measurement",
-      "angle": "One slide per way exact-match grading fails a correct answer, such as casing, whitespace, units and synonyms, ending on a rule for choosing a looser check before trusting the score."
+      "angle": "One slide per way exact-match grading fails a correct answer, such as casing, whitespace, units and synonyms, ending on a rule: read ten marked-wrong answers before you trust a score drop."
     }
   ],
   "substack_note": {
@@ -29,13 +29,14 @@
     "hwchase17",
     "_avichawla",
     "pauliusztin_",
-    "mathieu_brglt"
+    "mathieu_brglt",
+    "arjunkmrm"
   ],
   "lessons": [
-    "One post with 9 views is no signal. Keep weights essentially unchanged and do not rank formats or topics from it.",
-    "Tomorrow has no launch or relaunch, so point the focus at exact-match-would-fail-the-humans-too and lead with one concrete, measurable claim from it.",
-    "The carousel has been missing for several days. Put one carousel in the free slot so the carousel or thread limit is met across today and tomorrow.",
-    "Send the replies to small-breakout and anchor VIPs, and add a specific number or observation in each one. Quality over volume.",
-    "Saves lean toward agent-memory topics and short formats, but 9 new saves is too small a sample to act on. Use them as a prior only."
+    "8 views and 0 engagement is no signal. Keep weights essentially unchanged and do not rank formats, hooks or topics from it.",
+    "Tomorrow has no launch, so point the focus at exact-match-would-fail-the-humans-too and lead with one concrete, measurable claim, such as how many of ten marked-wrong answers a person would accept.",
+    "Schedule the carousel early in the day and keep it as the only factory post, so the carousel and short or long limits are met across today and tomorrow.",
+    "Do the replies first: send them to small-breakout and anchor VIPs with a specific number or observation in each. Reach is coming from replies, not from posts alone.",
+    "Saves lean toward agent-memory topics and short formats, but 3 new saves is too small a sample to act on. Use them as a prior only."
   ]
 }
